@@ -1,122 +1,224 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { useEffect, useMemo, useState } from 'react'
 import './App.css'
+import {
+  OT_BOOKS,
+  hashToPos,
+  loadData,
+  posKey,
+  posToHash,
+  refLabel,
+  verseText,
+  versesInRef,
+  type BibleData,
+} from './lib/bible'
 
-function App() {
-  const [count, setCount] = useState(0)
+const INITIAL_SHOWN = 8
+
+function useHash(): [string, (h: string) => void] {
+  const [hash, setHash] = useState(() => window.location.hash)
+  useEffect(() => {
+    const on = () => setHash(window.location.hash)
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
+  return [hash, (h) => { window.location.hash = h }]
+}
+
+export default function App() {
+  const [data, setData] = useState<BibleData | null>(null)
+  const [error, setError] = useState<string | null>(null)
+  const [hash, go] = useHash()
+
+  useEffect(() => {
+    loadData().then(setData).catch((e) => setError(String(e)))
+  }, [])
+
+  if (error) return <p className="status">Could not load the Bible data: {error}</p>
+  if (!data) return <p className="status">Loading the Bible…</p>
+  return <Reader data={data} hash={hash} go={go} />
+}
+
+function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: string) => void }) {
+  const { books } = data
+  const pos = useMemo(() => hashToPos(books, hash), [books, hash])
+  const chapters = books[pos.book].chapters
+  const verses = chapters[pos.chapter - 1]
+
+  useEffect(() => {
+    document.title = `${books[pos.book].name} ${pos.chapter} · Revelation Study`
+  }, [books, pos.book, pos.chapter])
+
+  const navigate = (book: number, chapter: number, verse?: number | null) =>
+    go(posToHash(books, { book, chapter, verse }))
+
+  const prev = pos.chapter > 1
+    ? [pos.book, pos.chapter - 1]
+    : pos.book > 0 ? [pos.book - 1, books[pos.book - 1].chapters.length] : null
+  const next = pos.chapter < chapters.length
+    ? [pos.book, pos.chapter + 1]
+    : pos.book < books.length - 1 ? [pos.book + 1, 1] : null
+
+  return (
+    <div className="app">
+      <header className="topbar">
+        <h1>Revelation Study</h1>
+        <div className="nav">
+          <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
+          <select
+            value={pos.book}
+            onChange={(e) => navigate(Number(e.target.value), 1)}
+            aria-label="Book"
+          >
+            <optgroup label="Old Testament">
+              {books.slice(0, OT_BOOKS).map((b, i) => <option key={b.abbr} value={i}>{b.name}</option>)}
+            </optgroup>
+            <optgroup label="New Testament">
+              {books.slice(OT_BOOKS).map((b, i) => <option key={b.abbr} value={i + OT_BOOKS}>{b.name}</option>)}
+            </optgroup>
+          </select>
+          <select
+            value={pos.chapter}
+            onChange={(e) => navigate(pos.book, Number(e.target.value))}
+            aria-label="Chapter"
+          >
+            {chapters.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
+          </select>
+          <button disabled={!next} onClick={() => next && navigate(next[0], next[1])} aria-label="Next chapter">›</button>
+        </div>
+      </header>
+
+      <main className="layout">
+        <section className="reading" aria-label="Chapter text">
+          <h2>{books[pos.book].name} {pos.chapter}</h2>
+          <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
+          <div>
+            {verses.map((text, i) => {
+              const v = i + 1
+              if (!text) return null
+              const selected = pos.verse === v
+              const toggle = () => navigate(pos.book, pos.chapter, selected ? null : v)
+              return (
+                <span
+                  key={v}
+                  className={`verse${selected ? ' selected' : ''}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={toggle}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault()
+                      toggle()
+                    }
+                  }}
+                >
+                  <sup>{v}</sup>{text}{' '}
+                </span>
+              )
+            })}
+          </div>
+        </section>
+
+        <aside className="panel" aria-label="Connections">
+          {pos.verse ? (
+            <Connections
+              key={posKey({ ...pos, verse: pos.verse })}
+              data={data}
+              pos={{ book: pos.book, chapter: pos.chapter, verse: pos.verse }}
+              go={go}
+            />
+          ) : (
+            <p className="empty">Select a verse to see its cross-references.</p>
+          )}
+        </aside>
+      </main>
+
+      <footer className="footer">
+        Text: World English Bible (public domain). Cross-references:{' '}
+        <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a>{' '}
+        (CC-BY), ranked by community votes.
+      </footer>
+    </div>
+  )
+}
+
+function Connections({
+  data,
+  pos,
+  go,
+}: {
+  data: BibleData
+  pos: { book: number; chapter: number; verse: number }
+  go: (h: string) => void
+}) {
+  const { books, xrefs } = data
+  const refs = xrefs[posKey(pos)] ?? []
+  const ot = refs.filter(([r]) => Number(r.split('.')[0]) < OT_BOOKS)
+  const nt = refs.filter(([r]) => Number(r.split('.')[0]) >= OT_BOOKS)
 
   return (
     <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
+      <h3>{books[pos.book].name} {pos.chapter}:{pos.verse}</h3>
+      <blockquote className="focus">{verseText(books, pos)}</blockquote>
+      {refs.length === 0 && <p className="empty">No cross-references for this verse.</p>}
+      <Group title="Old Testament" refs={ot} data={data} go={go} />
+      <Group title="New Testament" refs={nt} data={data} go={go} />
     </>
   )
 }
 
-export default App
+function Group({
+  title,
+  refs,
+  data,
+  go,
+}: {
+  title: string
+  refs: [string, number][]
+  data: BibleData
+  go: (h: string) => void
+}) {
+  const [all, setAll] = useState(false)
+  if (refs.length === 0) return null
+  const shown = all ? refs : refs.slice(0, INITIAL_SHOWN)
+  const { books } = data
+
+  return (
+    <section className="group">
+      <h4>{title} <span className="count">{refs.length}</span></h4>
+      {shown.map(([ref, votes]) => {
+        const vs = versesInRef(books, ref)
+        const first = vs[0]?.pos
+        return (
+          <article key={ref} className="xref">
+            <div className="xref-head">
+              {first ? (
+                <a
+                  href={posToHash(books, first)}
+                  onClick={(e) => { e.preventDefault(); go(posToHash(books, first)) }}
+                >
+                  {refLabel(books, ref)}
+                </a>
+              ) : (
+                <span>{refLabel(books, ref)}</span>
+              )}
+              <span className="votes" title="Community votes for this connection">{votes}</span>
+            </div>
+            <p className="xref-text">
+              {vs.slice(0, 12).map(({ pos: p, text }) => (
+                <span key={posKey(p)}>
+                  {vs.length > 1 && <sup>{p.verse}</sup>}{text}{' '}
+                </span>
+              ))}
+              {vs.length > 12 && <em>… ({vs.length - 12} more verses)</em>}
+            </p>
+          </article>
+        )
+      })}
+      {refs.length > INITIAL_SHOWN && (
+        <button className="more" onClick={() => setAll(!all)}>
+          {all ? 'Show fewer' : `Show ${refs.length - INITIAL_SHOWN} more`}
+        </button>
+      )}
+    </section>
+  )
+}
