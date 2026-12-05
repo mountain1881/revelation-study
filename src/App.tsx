@@ -91,6 +91,18 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
   const panelRef = useRef<HTMLElement>(null)
 
+  // The header and trail stay pinned while you read; the side panel sits just below them.
+  const headRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = headRef.current
+    if (!el) return
+    const set = () => document.documentElement.style.setProperty('--head-h', `${el.offsetHeight}px`)
+    set()
+    const ro = new ResizeObserver(set)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
   // On phones the connections open as a bottom sheet: keep the chosen verse
   // visible above it, and start each verse's panel at the top.
   useEffect(() => {
@@ -114,6 +126,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
   return (
     <div className="app">
+      <div className="sticky-head" ref={headRef}>
       <header className="topbar">
         <h1>Revelation Study</h1>
         <Search
@@ -176,6 +189,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </button>
         </nav>
       )}
+      </div>
 
       <main className={`layout${pos.verse ? ' sheet-open' : ''}`}>
         <section className="reading" aria-label="Chapter text">
