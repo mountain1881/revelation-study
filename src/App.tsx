@@ -13,6 +13,9 @@ import {
 } from './lib/bible'
 
 const INITIAL_SHOWN = 8
+const MAX_TRAIL = 30
+
+type TrailStop = { key: string; label: string; hash: string }
 
 function useHash(): [string, (h: string) => void] {
   const [hash, setHash] = useState(() => window.location.hash)
@@ -47,6 +50,31 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   useEffect(() => {
     document.title = `${books[pos.book].name} ${pos.chapter} · Revelation Study`
   }, [books, pos.book, pos.chapter])
+
+  // The trail lives only in memory: it resets on reload, nothing is saved.
+  const [trail, setTrail] = useState<TrailStop[]>([])
+  const activeKey = pos.verse ? posKey({ ...pos, verse: pos.verse }) : null
+  const currentStop = (): TrailStop | null =>
+    pos.verse
+      ? {
+          key: posKey({ ...pos, verse: pos.verse }),
+          label: `${books[pos.book].name} ${pos.chapter}:${pos.verse}`,
+          hash: posToHash(books, pos),
+        }
+      : null
+
+  useEffect(() => {
+    if (!activeKey) return
+    setTrail((t) => {
+      if (t.some((s) => s.key === activeKey)) return t
+      const stop = {
+        key: activeKey,
+        label: `${books[pos.book].name} ${pos.chapter}:${pos.verse}`,
+        hash: posToHash(books, pos),
+      }
+      return [...t, stop].slice(-MAX_TRAIL)
+    })
+  }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const navigate = (book: number, chapter: number, verse?: number | null) =>
     go(posToHash(books, { book, chapter, verse }))
@@ -86,6 +114,33 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           <button disabled={!next} onClick={() => next && navigate(next[0], next[1])} aria-label="Next chapter">›</button>
         </div>
       </header>
+
+      {trail.length > 0 && (
+        <nav className="trail" aria-label="Your trail">
+          <span className="trail-label">Trail</span>
+          <ol>
+            {trail.map((s, i) => (
+              <li key={s.key}>
+                <a
+                  href={s.hash}
+                  className={s.key === activeKey ? 'current' : ''}
+                  title={i === 0 ? 'Where you started' : undefined}
+                  onClick={(e) => { e.preventDefault(); go(s.hash) }}
+                >
+                  {i === 0 && <span className="flag">Start </span>}{s.label}
+                </a>
+              </li>
+            ))}
+          </ol>
+          <button
+            className="trail-clear"
+            title="Forget the trail and start fresh from this verse"
+            onClick={() => { const c = currentStop(); setTrail(c ? [c] : []) }}
+          >
+            Start over
+          </button>
+        </nav>
+      )}
 
       <main className="layout">
         <section className="reading" aria-label="Chapter text">

@@ -67,3 +67,22 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
   .reading { padding: 1.1rem 1.2rem; }
   .panel { position: static; max-height: none; }
 }
+
+.trail {
+  display: flex; align-items: center; gap: .6rem; padding: .45rem 1.5rem;
+  background: var(--accent-soft); border-bottom: 1px solid var(--line);
+  font-family: system-ui, sans-serif; font-size: .85rem;
+}
+.trail-label { text-transform: uppercase; letter-spacing: .08em; font-size: .72rem; color: var(--muted); flex: none; }
+.trail ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: nowrap; gap: .1rem; overflow-x: auto; flex: 1; scrollbar-width: thin; }
+.trail li { flex: none; white-space: nowrap; }
+.trail li + li::before { content: '→'; color: var(--muted); margin: 0 .4rem; }
+.trail a { text-decoration: none; padding: .1rem .4rem; border-radius: 4px; }
+.trail a:hover { background: var(--paper); }
+.trail a.current { background: var(--paper); font-weight: bold; box-shadow: 0 0 0 1px var(--accent); }
+.trail .flag { font-size: .7rem; text-transform: uppercase; color: var(--muted); letter-spacing: .05em; }
+.trail-clear {
+  flex: none; background: none; border: 1px solid var(--line); border-radius: 6px;
+  padding: .2rem .6rem; color: var(--accent); cursor: pointer; font-size: .8rem;
+}
+.trail-clear:hover { border-color: var(--accent); }
