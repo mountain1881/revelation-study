@@ -90,6 +90,12 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const panelRef = useRef<HTMLElement>(null)
+  const readingRef = useRef<HTMLElement>(null)
+
+  // On wide screens the chapter scrolls inside its own box; start each chapter at the top.
+  useEffect(() => {
+    readingRef.current?.scrollTo({ top: 0 })
+  }, [pos.book, pos.chapter])
 
   // The header and trail stay pinned while you read; the side panel sits just below them.
   const headRef = useRef<HTMLDivElement>(null)
@@ -192,7 +198,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       </div>
 
       <main className={`layout${pos.verse ? ' sheet-open' : ''}`}>
-        <section className="reading" aria-label="Chapter text">
+        <section ref={readingRef} className="reading" aria-label="Chapter text">
           <h2>{books[pos.book].name} {pos.chapter}</h2>
           <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
           <div>

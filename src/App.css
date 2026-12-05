@@ -139,3 +139,11 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
   .search { max-width: none; flex-basis: 100%; order: 3; }
   .search-results { left: 0; right: 0; width: auto; }
 }
+
+/* Wide screens: the chapter and the panel are matching pinned boxes that scroll inside themselves. */
+@media (min-width: 861px) {
+  .reading {
+    position: sticky; top: var(--head-h, 5.5rem);
+    max-height: calc(100vh - var(--head-h, 5.5rem) - 1rem); overflow-y: auto;
+  }
+}
