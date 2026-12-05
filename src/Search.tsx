@@ -12,8 +12,8 @@ const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
  *  (No lookbehind: older phone browsers can't parse it.) */
 function parseQuery(q: string): RegExp[] {
   const terms: string[] = []
-  for (const m of q.matchAll(/"([^"]+)"|(S+)/g)) terms.push((m[1] ?? m[2]).trim())
-  return terms.filter(Boolean).map((t) => new RegExp(`(^|[^\p{L}\p{N}])(${esc(t)})`, 'iu'))
+  for (const m of q.matchAll(/"([^"]+)"|(\S+)/g)) terms.push((m[1] ?? m[2]).trim())
+  return terms.filter(Boolean).map((t) => new RegExp(`(^|[^\\p{L}\\p{N}])(${esc(t)})`, 'iu'))
 }
 
 function highlight(text: string, res: RegExp[]): ReactNode {
