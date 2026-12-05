@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import {
   OT_BOOKS,
@@ -68,6 +68,19 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     })
   }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const panelRef = useRef<HTMLElement>(null)
+
+  // On phones the connections open as a bottom sheet: keep the chosen verse
+  // visible above it, and start each verse's panel at the top.
+  useEffect(() => {
+    panelRef.current?.scrollTo({ top: 0 })
+    if (!activeKey || !window.matchMedia('(max-width: 860px)').matches) return
+    const el = document.getElementById(`v-${pos.verse}`)
+    if (el && el.getBoundingClientRect().bottom > window.innerHeight * 0.42) {
+      el.scrollIntoView({ block: 'start' })
+    }
+  }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
+
   const navigate = (book: number, chapter: number, verse?: number | null) =>
     go(posToHash(books, { book, chapter, verse }))
 
@@ -134,7 +147,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         </nav>
       )}
 
-      <main className="layout">
+      <main className={`layout${pos.verse ? ' sheet-open' : ''}`}>
         <section className="reading" aria-label="Chapter text">
           <h2>{books[pos.book].name} {pos.chapter}</h2>
           <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
@@ -147,6 +160,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               return (
                 <span
                   key={v}
+                  id={`v-${v}`}
                   className={`verse${selected ? ' selected' : ''}`}
                   role="button"
                   tabIndex={0}
@@ -165,7 +179,16 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </div>
         </section>
 
-        <aside className="panel" aria-label="Connections">
+        <aside ref={panelRef} className={`panel${pos.verse ? ' open' : ''}`} aria-label="Connections">
+          {pos.verse && (
+            <button
+              className="panel-close"
+              aria-label="Close cross-references"
+              onClick={() => navigate(pos.book, pos.chapter, null)}
+            >
+              ✕
+            </button>
+          )}
           {pos.verse ? (
             <Connections
               key={posKey({ ...pos, verse: pos.verse })}
