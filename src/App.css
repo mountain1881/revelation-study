@@ -5,7 +5,7 @@
 .topbar {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
   gap: .75rem 1.5rem; padding: .75rem 1.5rem; background: var(--paper);
-  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2;
+  border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 4;
 }
 .topbar h1 { margin: 0; font-size: 1.15rem; color: var(--accent); letter-spacing: .02em; }
 .nav { display: flex; gap: .4rem; align-items: center; }
@@ -107,3 +107,33 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
   padding: .2rem .6rem; color: var(--accent); cursor: pointer; font-size: .8rem;
 }
 .trail-clear:hover { border-color: var(--accent); }
+
+.search { position: relative; flex: 1 1 14rem; max-width: 22rem; }
+.search input {
+  width: 100%; padding: .4rem .7rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--ink); font-size: .95rem;
+}
+.search input:focus { outline: none; border-color: var(--accent); }
+.search-results {
+  position: absolute; top: calc(100% + .5rem); right: 0; width: min(38rem, calc(100vw - 2rem));
+  max-height: 70vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: .6rem .9rem .9rem;
+}
+.search-head {
+  display: flex; align-items: center; gap: .6rem; position: sticky; top: -.6rem; background: var(--paper);
+  padding: .5rem 0; font-family: system-ui, sans-serif; font-size: .85rem; color: var(--muted);
+}
+.search-head span { flex: 1; }
+.search-head select { padding: .2rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.search-close { background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; }
+.search-results ul { list-style: none; margin: 0; padding: 0; }
+.search-results li a { display: block; padding: .45rem .5rem; border-radius: 6px; text-decoration: none; color: var(--ink); font-size: .95rem; line-height: 1.5; }
+.search-results li a:hover { background: var(--accent-soft); }
+.search-results li b { display: block; color: var(--accent); font-size: .85rem; }
+.search-results mark { background: var(--focus); color: inherit; border-radius: 2px; padding: 0 1px; }
+.search-tip { margin: .7rem 0 0; font-size: .78rem; color: var(--muted); font-family: system-ui, sans-serif; }
+
+@media (max-width: 860px) {
+  .search { max-width: none; flex-basis: 100%; order: 3; }
+  .search-results { left: 0; right: 0; width: auto; }
+}

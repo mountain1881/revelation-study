@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
+import Search from './Search'
 import {
   OT_BOOKS,
   REVELATION,
@@ -95,6 +96,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     <div className="app">
       <header className="topbar">
         <h1>Revelation Study</h1>
+        <Search books={books} go={go} />
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
           <select
