@@ -96,7 +96,15 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     <div className="app">
       <header className="topbar">
         <h1>Revelation Study</h1>
-        <Search books={books} go={go} />
+        <Search
+          books={books}
+          onPick={(book, chapter, verse) => {
+            // A search starts a new line of study: the picked verse becomes the trail's start.
+            const p = { book, chapter, verse }
+            setTrail([{ key: posKey(p), label: `${books[book].name} ${chapter}:${verse}`, hash: posToHash(books, p) }])
+            go(posToHash(books, p))
+          }}
+        />
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
           <select

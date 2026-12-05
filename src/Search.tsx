@@ -39,7 +39,13 @@ function highlight(text: string, res: RegExp[]): ReactNode {
   return parts
 }
 
-export default function Search({ books, go }: { books: Book[]; go: (h: string) => void }) {
+export default function Search({
+  books,
+  onPick,
+}: {
+  books: Book[]
+  onPick: (book: number, chapter: number, verse: number) => void
+}) {
   const [query, setQuery] = useState('')
   const [scope, setScope] = useState<Scope>('all')
   const [open, setOpen] = useState(false)
@@ -102,7 +108,7 @@ export default function Search({ books, go }: { books: Book[]; go: (h: string) =
               <li key={`${h.book}.${h.chapter}.${h.verse}`}>
                 <a
                   href={posToHash(books, h)}
-                  onClick={(e) => { e.preventDefault(); go(posToHash(books, h)); setOpen(false) }}
+                  onClick={(e) => { e.preventDefault(); onPick(h.book, h.chapter, h.verse); setOpen(false) }}
                 >
                   <b>{books[h.book].name} {h.chapter}:{h.verse}</b>
                   <span>{highlight(h.text, res)}</span>
