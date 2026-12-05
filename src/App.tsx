@@ -19,8 +19,27 @@ const MAX_TRAIL = 30
 
 type TrailStop = { key: string; label: string; hash: string }
 
+// Remembers your place and trail in this browser only (no account, nothing sent anywhere).
+const store = {
+  get<T>(key: string, fallback: T): T {
+    try {
+      const raw = window.localStorage.getItem(key)
+      return raw ? (JSON.parse(raw) as T) : fallback
+    } catch { return fallback }
+  },
+  set(key: string, value: unknown) {
+    try { window.localStorage.setItem(key, JSON.stringify(value)) } catch { /* storage unavailable */ }
+  },
+}
+
 function useHash(): [string, (h: string) => void] {
-  const [hash, setHash] = useState(() => window.location.hash)
+  const [hash, setHash] = useState(() => {
+    if (window.location.hash) return window.location.hash
+    const last = store.get<string>('rs-last', '')
+    if (last) window.history.replaceState(null, '', last)
+    return last
+  })
+  useEffect(() => { if (hash) store.set('rs-last', hash) }, [hash])
   useEffect(() => {
     const on = () => setHash(window.location.hash)
     window.addEventListener('hashchange', on)
@@ -53,8 +72,9 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     document.title = `${books[pos.book].name} ${pos.chapter} · Revelation Study`
   }, [books, pos.book, pos.chapter])
 
-  // The trail lives only in memory: it resets on reload, nothing is saved.
-  const [trail, setTrail] = useState<TrailStop[]>([])
+  // The trail is remembered in this browser; "Start over" clears it.
+  const [trail, setTrail] = useState<TrailStop[]>(() => store.get<TrailStop[]>('rs-trail', []))
+  useEffect(() => { store.set('rs-trail', trail) }, [trail])
   const activeKey = pos.verse ? posKey({ ...pos, verse: pos.verse }) : null
   useEffect(() => {
     if (!activeKey) return
