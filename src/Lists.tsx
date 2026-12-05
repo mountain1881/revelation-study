@@ -1,0 +1,227 @@
+import { useState } from 'react'
+import type { Item, List, ListsApi } from './listsStore'
+
+function copyText(text: string) {
+  const fallback = () => {
+    const ta = document.createElement('textarea')
+    ta.value = text
+    ta.style.position = 'fixed'
+    ta.style.opacity = '0'
+    document.body.appendChild(ta)
+    ta.select()
+    try { document.execCommand('copy') } catch { window.prompt('Copy this text:', text) }
+    document.body.removeChild(ta)
+  }
+  if (navigator.clipboard?.writeText) navigator.clipboard.writeText(text).catch(fallback)
+  else fallback()
+}
+
+const listAsText = (l: List) =>
+  [l.name, ...l.items.map((i, n) => `${n + 1}. ${i.name || i.ref} (${i.ref})${i.note ? ` - ${i.note}` : ''}`)].join('\n')
+
+export function ListsPanel({
+  api,
+  go,
+  onClose,
+}: {
+  api: ListsApi
+  go: (h: string) => void
+  onClose: () => void
+}) {
+  const [newName, setNewName] = useState('')
+  const create = () => {
+    const n = newName.trim()
+    if (!n) return
+    api.addList(n)
+    setNewName('')
+  }
+
+  return (
+    <div className="lists-pop" role="region" aria-label="My lists">
+      <div className="lists-head">
+        <strong>My lists</strong>
+        <button className="search-close" onClick={onClose} aria-label="Close lists">✕</button>
+      </div>
+
+      <form className="lists-new" onSubmit={(e) => { e.preventDefault(); create() }}>
+        <input
+          value={newName}
+          onChange={(e) => setNewName(e.target.value)}
+          placeholder="New list, e.g. Beasts in Revelation"
+          aria-label="New list name"
+        />
+        <button type="submit" className="more">+ New list</button>
+      </form>
+
+      {api.lists.length === 0 && (
+        <p className="empty">
+          No lists yet. Open a verse and press "+ Add to list" to start one. Lists are kept in this browser.
+        </p>
+      )}
+
+      {api.lists.map((l) => (
+        <ListView key={l.id} list={l} api={api} go={(h) => { go(h); onClose() }} />
+      ))}
+    </div>
+  )
+}
+
+function ListView({ list, api, go }: { list: List; api: ListsApi; go: (h: string) => void }) {
+  const [open, setOpen] = useState(true)
+  const [copied, setCopied] = useState(false)
+
+  const rename = () => {
+    const n = window.prompt('Rename list', list.name)?.trim()
+    if (n) api.renameList(list.id, n)
+  }
+  const remove = () => {
+    if (window.confirm(`Delete the list "${list.name}" and its ${list.items.length} entries?`)) api.deleteList(list.id)
+  }
+
+  return (
+    <section className="list">
+      <div className="list-head">
+        <button className="list-toggle" onClick={() => setOpen(!open)} aria-expanded={open}>
+          {open ? '▾' : '▸'} {list.name} <span className="count">{list.items.length}</span>
+        </button>
+        <span className="list-tools">
+          <button onClick={() => { copyText(listAsText(list)); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
+            {copied ? 'Copied ✓' : 'Copy as text'}
+          </button>
+          <button onClick={rename}>Rename</button>
+          <button onClick={remove}>Delete</button>
+        </span>
+      </div>
+      {open && (
+        <ol className="items">
+          {list.items.length === 0 && <li className="empty">Empty. Add verses with "+ Add to list".</li>}
+          {list.items.map((it, n) => (
+            <ItemRow key={it.id} item={it} first={n === 0} last={n === list.items.length - 1} list={list} api={api} go={go} />
+          ))}
+        </ol>
+      )}
+    </section>
+  )
+}
+
+function ItemRow({
+  item,
+  list,
+  api,
+  go,
+  first,
+  last,
+}: {
+  item: Item
+  list: List
+  api: ListsApi
+  go: (h: string) => void
+  first: boolean
+  last: boolean
+}) {
+  const [editing, setEditing] = useState(false)
+  const [name, setName] = useState(item.name)
+  const [note, setNote] = useState(item.note)
+  const isStudying = api.studying?.itemId === item.id
+
+  if (editing) {
+    return (
+      <li className="item editing">
+        <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" aria-label="Name" />
+        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note" aria-label="Note" />
+        <div className="item-tools">
+          <button onClick={() => { api.updateItem(list.id, item.id, { name: name.trim(), note: note.trim() }); setEditing(false) }}>Save</button>
+          <button onClick={() => { setName(item.name); setNote(item.note); setEditing(false) }}>Cancel</button>
+        </div>
+      </li>
+    )
+  }
+
+  return (
+    <li className={`item${isStudying ? ' studying-now' : ''}`}>
+      <a href={item.hash} onClick={(e) => { e.preventDefault(); go(item.hash) }}>
+        <b>{item.name || item.ref}</b>
+        {item.name && <span className="item-ref"> {item.ref}</span>}
+        {item.note && <span className="item-note">"{item.note}"</span>}
+      </a>
+      {isStudying && <span className="now-tag">studying now</span>}
+      <div className="item-tools">
+        <button
+          onClick={() => (isStudying ? api.clearStudying() : api.setStudying(list.id, item.id))}
+          title={isStudying ? 'Stop marking this as the one you are studying' : 'Mark as the one you are studying now'}
+        >
+          {isStudying ? '★ Done' : '☆ Studying'}
+        </button>
+        <button onClick={() => setEditing(true)}>Edit</button>
+        <button disabled={first} onClick={() => api.moveItem(list.id, item.id, -1)} aria-label="Move up">▲</button>
+        <button disabled={last} onClick={() => api.moveItem(list.id, item.id, 1)} aria-label="Move down">▼</button>
+        <button onClick={() => api.removeItem(list.id, item.id)} aria-label="Remove">✕</button>
+      </div>
+    </li>
+  )
+}
+
+export function AddToList({
+  api,
+  verse,
+}: {
+  api: ListsApi
+  verse: { key: string; hash: string; ref: string; text: string }
+}) {
+  const [open, setOpen] = useState(false)
+  const [target, setTarget] = useState('') // '' = first list, or 'new'
+  const [listName, setListName] = useState('')
+  const [name, setName] = useState('')
+  const [note, setNote] = useState('')
+  const [added, setAdded] = useState<string | null>(null)
+
+  const choice = target || (api.lists[0]?.id ?? 'new')
+
+  const add = () => {
+    let id = choice
+    let listLabel: string
+    if (choice === 'new') {
+      listLabel = listName.trim() || 'My list'
+      id = api.addList(listLabel)
+    } else {
+      listLabel = api.lists.find((l) => l.id === choice)?.name ?? 'list'
+    }
+    api.addItem(id, { ...verse, name: name.trim(), note: note.trim() })
+    setAdded(listLabel)
+    setOpen(false)
+    setName('')
+    setNote('')
+    setListName('')
+    setTarget('')
+  }
+
+  if (!open) {
+    return (
+      <div className="addlist">
+        <button className="more" onClick={() => { setOpen(true); setAdded(null) }}>+ Add to list</button>
+        {added && <span className="added">Added to "{added}" ✓</span>}
+      </div>
+    )
+  }
+
+  return (
+    <form className="addlist-form" onSubmit={(e) => { e.preventDefault(); add() }}>
+      <label>
+        List
+        <select value={choice} onChange={(e) => setTarget(e.target.value)}>
+          {api.lists.map((l) => <option key={l.id} value={l.id}>{l.name}</option>)}
+          <option value="new">New list…</option>
+        </select>
+      </label>
+      {choice === 'new' && (
+        <input value={listName} onChange={(e) => setListName(e.target.value)} placeholder="List name, e.g. Beasts" autoFocus />
+      )}
+      <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (optional), e.g. Scarlet beast" />
+      <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional), e.g. woman rides it" />
+      <div className="item-tools">
+        <button type="submit">Add</button>
+        <button type="button" onClick={() => setOpen(false)}>Cancel</button>
+      </div>
+    </form>
+  )
+}

@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Search from './Search'
+import { AddToList, ListsPanel } from './Lists'
+import { useLists, type ListsApi } from './listsStore'
+import { store } from './lib/store'
 import {
   OT_BOOKS,
   REVELATION,
@@ -18,19 +21,6 @@ const INITIAL_SHOWN = 8
 const MAX_TRAIL = 30
 
 type TrailStop = { key: string; label: string; hash: string }
-
-// Remembers your place and trail in this browser only (no account, nothing sent anywhere).
-const store = {
-  get<T>(key: string, fallback: T): T {
-    try {
-      const raw = window.localStorage.getItem(key)
-      return raw ? (JSON.parse(raw) as T) : fallback
-    } catch { return fallback }
-  },
-  set(key: string, value: unknown) {
-    try { window.localStorage.setItem(key, JSON.stringify(value)) } catch { /* storage unavailable */ }
-  },
-}
 
 function useHash(): [string, (h: string) => void] {
   const [hash, setHash] = useState(() => {
@@ -130,6 +120,12 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     ? [pos.book, pos.chapter + 1]
     : pos.book < books.length - 1 ? [pos.book + 1, 1] : null
 
+  const lists = useLists()
+  const [listsOpen, setListsOpen] = useState(false)
+  const studyingList = lists.lists.find((l) => l.id === lists.studying?.listId)
+  const studyingItem = studyingList?.items.find((i) => i.id === lists.studying?.itemId)
+  const totalEntries = lists.lists.reduce((n, l) => n + l.items.length, 0)
+
   return (
     <div className="app">
       <div className="sticky-head" ref={headRef}>
@@ -144,6 +140,12 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             go(posToHash(books, p))
           }}
         />
+        <div className="lists-wrap">
+          <button className="lists-btn" onClick={() => setListsOpen(!listsOpen)} aria-expanded={listsOpen}>
+            Lists{totalEntries > 0 && <span className="count">{totalEntries}</span>}
+          </button>
+          {listsOpen && <ListsPanel api={lists} go={go} onClose={() => setListsOpen(false)} />}
+        </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
           <select
@@ -195,6 +197,20 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </button>
         </nav>
       )}
+      {studyingItem && studyingList && (
+        <div className="studying" role="status">
+          <span className="trail-label">Studying</span>
+          <a
+            href={studyingItem.hash}
+            onClick={(e) => { e.preventDefault(); go(studyingItem.hash) }}
+          >
+            <b>{studyingItem.name || studyingItem.ref}</b>
+            {studyingItem.name && ` (${studyingItem.ref})`}
+          </a>
+          <span className="studying-list">in {studyingList.name}</span>
+          <button className="trail-clear" onClick={() => lists.clearStudying()}>Done</button>
+        </div>
+      )}
       </div>
 
       <main className={`layout${pos.verse ? ' sheet-open' : ''}`}>
@@ -245,6 +261,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               data={data}
               pos={{ book: pos.book, chapter: pos.chapter, verse: pos.verse }}
               go={go}
+              lists={lists}
             />
           ) : (
             <p className="empty">Select a verse to see its cross-references.</p>
@@ -265,10 +282,12 @@ function Connections({
   data,
   pos,
   go,
+  lists,
 }: {
   data: BibleData
   pos: { book: number; chapter: number; verse: number }
   go: (h: string) => void
+  lists: ListsApi
 }) {
   const { books, xrefs } = data
   const refs = xrefs[posKey(pos)] ?? []
@@ -279,6 +298,15 @@ function Connections({
     <>
       <h3>{books[pos.book].name} {pos.chapter}:{pos.verse}</h3>
       <blockquote className="focus">{verseText(books, pos)}</blockquote>
+      <AddToList
+        api={lists}
+        verse={{
+          key: posKey(pos),
+          hash: posToHash(books, pos),
+          ref: `${books[pos.book].name} ${pos.chapter}:${pos.verse}`,
+          text: verseText(books, pos),
+        }}
+      />
       {refs.length === 0 && <p className="empty">No cross-references for this verse.</p>}
       <Group title="Old Testament" refs={ot} data={data} go={go} />
       <Group title="New Testament" refs={nt} data={data} go={go} />
