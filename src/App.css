@@ -1,4 +1,5 @@
 .sticky-head { position: sticky; top: 0; z-index: 4; }
+.sticky-head::after { content: ""; display: block; height: 1rem; background: var(--bg); }
 .status { padding: 2rem; text-align: center; color: var(--muted); }
 
 .app { min-height: 100vh; display: flex; flex-direction: column; }
@@ -19,7 +20,7 @@
 
 .layout {
   flex: 1; display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: 1.5rem; padding: 1.5rem; max-width: 1300px; width: 100%; margin: 0 auto;
+  gap: 1.5rem; padding: 0 1.5rem 1.5rem; max-width: 1300px; width: 100%; margin: 0 auto;
 }
 
 .reading {
@@ -35,8 +36,8 @@
 sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .15em; font-family: system-ui, sans-serif; }
 
 .panel {
-  align-self: start; position: sticky; top: calc(var(--head-h, 4.5rem) + 1rem);
-  max-height: calc(100vh - var(--head-h, 4.5rem) - 2rem); overflow-y: auto;
+  align-self: start; position: sticky; top: var(--head-h, 5.5rem);
+  max-height: calc(100vh - var(--head-h, 5.5rem) - 1rem); overflow-y: auto;
   background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.3rem;
 }
 .panel h3 { margin: 0 0 .4rem; font-size: 1.1rem; color: var(--accent); }
@@ -64,10 +65,10 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
 .footer { padding: 1rem 1.5rem 1.5rem; text-align: center; font-size: .8rem; color: var(--muted); }
 
 .panel-close { display: none; }
-.verse { scroll-margin-top: calc(var(--head-h, 4.5rem) + 1rem); }
+.verse { scroll-margin-top: var(--head-h, 5.5rem); }
 
 @media (max-width: 860px) {
-  .layout { grid-template-columns: 1fr; padding: 1rem; }
+  .layout { grid-template-columns: 1fr; padding: 0 1rem 1rem; }
   .layout.sheet-open { padding-bottom: 58vh; }
   .reading { padding: 1.1rem 1.2rem; }
   .panel {
