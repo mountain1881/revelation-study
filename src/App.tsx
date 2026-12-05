@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import './App.css'
 import {
   OT_BOOKS,
+  REVELATION,
   hashToPos,
   loadData,
   posKey,
@@ -54,15 +55,6 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   // The trail lives only in memory: it resets on reload, nothing is saved.
   const [trail, setTrail] = useState<TrailStop[]>([])
   const activeKey = pos.verse ? posKey({ ...pos, verse: pos.verse }) : null
-  const currentStop = (): TrailStop | null =>
-    pos.verse
-      ? {
-          key: posKey({ ...pos, verse: pos.verse }),
-          label: `${books[pos.book].name} ${pos.chapter}:${pos.verse}`,
-          hash: posToHash(books, pos),
-        }
-      : null
-
   useEffect(() => {
     if (!activeKey) return
     setTrail((t) => {
@@ -134,8 +126,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </ol>
           <button
             className="trail-clear"
-            title="Forget the trail and start fresh from this verse"
-            onClick={() => { const c = currentStop(); setTrail(c ? [c] : []) }}
+            title="Forget the trail and go back to Revelation 1"
+            onClick={() => { setTrail([]); navigate(REVELATION, 1) }}
           >
             Start over
           </button>
