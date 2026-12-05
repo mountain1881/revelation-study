@@ -211,3 +211,7 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
     border-radius: 14px 14px 0 0; border-width: 1px 0 0;
   }
 }
+.search-divider {
+  margin: .6rem 0 .3rem; padding-top: .5rem; border-top: 1px solid var(--line); font-family: system-ui, sans-serif;
+  font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+}
