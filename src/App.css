@@ -215,3 +215,15 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
   margin: .6rem 0 .3rem; padding-top: .5rem; border-top: 1px solid var(--line); font-family: system-ui, sans-serif;
   font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
 }
+
+.chapter-nav { display: flex; justify-content: space-between; gap: .6rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.chapter-nav button {
+  padding: .4rem .9rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
+  color: var(--accent); cursor: pointer; font: inherit; font-size: .95rem;
+}
+.chapter-nav button:hover:not(:disabled) { border-color: var(--accent); }
+.chapter-nav button:disabled { opacity: .35; cursor: default; }
+.back-to-verse {
+  display: block; margin: 0 2.4rem .6rem 0; font-family: system-ui, sans-serif; font-size: .85rem; text-decoration: none;
+}
+.back-to-verse:hover { text-decoration: underline; }

@@ -66,6 +66,17 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const [trail, setTrail] = useState<TrailStop[]>(() => store.get<TrailStop[]>('rs-trail', []))
   useEffect(() => { store.set('rs-trail', trail) }, [trail])
   const activeKey = pos.verse ? posKey({ ...pos, verse: pos.verse }) : null
+
+  // The cross-reference panel keeps showing your verse while you read other chapters for context.
+  const [panelPos, setPanelPos] = useState<{ book: number; chapter: number; verse: number } | null>(null)
+  useEffect(() => {
+    if (pos.verse) setPanelPos({ book: pos.book, chapter: pos.chapter, verse: pos.verse })
+  }, [pos.book, pos.chapter, pos.verse])
+  const shownPos = pos.verse ? { book: pos.book, chapter: pos.chapter, verse: pos.verse } : panelPos
+  const closePanel = () => {
+    setPanelPos(null)
+    if (pos.verse) navigate(pos.book, pos.chapter, null)
+  }
   useEffect(() => {
     if (!activeKey) return
     setTrail((t) => {
@@ -213,7 +224,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       )}
       </div>
 
-      <main className={`layout${pos.verse ? ' sheet-open' : ''}`}>
+      <main className={`layout${shownPos ? ' sheet-open' : ''}`}>
         <section ref={readingRef} className="reading" aria-label="Chapter text">
           <h2>{books[pos.book].name} {pos.chapter}</h2>
           <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
@@ -222,7 +233,10 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               const v = i + 1
               if (!text) return null
               const selected = pos.verse === v
-              const toggle = () => navigate(pos.book, pos.chapter, selected ? null : v)
+              const toggle = () => {
+                if (selected) setPanelPos(null)
+                navigate(pos.book, pos.chapter, selected ? null : v)
+              }
               return (
                 <span
                   key={v}
@@ -243,23 +257,36 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               )
             })}
           </div>
+          <div className="chapter-nav">
+            <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])}>
+              ‹ {prev ? `${books[prev[0]].name} ${prev[1]}` : 'Previous'}
+            </button>
+            <button disabled={!next} onClick={() => next && navigate(next[0], next[1])}>
+              {next ? `${books[next[0]].name} ${next[1]}` : 'Next'} ›
+            </button>
+          </div>
         </section>
 
-        <aside ref={panelRef} className={`panel${pos.verse ? ' open' : ''}`} aria-label="Connections">
-          {pos.verse && (
-            <button
-              className="panel-close"
-              aria-label="Close cross-references"
-              onClick={() => navigate(pos.book, pos.chapter, null)}
-            >
+        <aside ref={panelRef} className={`panel${shownPos ? ' open' : ''}`} aria-label="Connections">
+          {shownPos && (
+            <button className="panel-close" aria-label="Close cross-references" onClick={closePanel}>
               ✕
             </button>
           )}
-          {pos.verse ? (
+          {shownPos && !pos.verse && (
+            <a
+              className="back-to-verse"
+              href={posToHash(books, shownPos)}
+              onClick={(e) => { e.preventDefault(); go(posToHash(books, shownPos)) }}
+            >
+              ↩ Back to {books[shownPos.book].name} {shownPos.chapter}:{shownPos.verse}
+            </a>
+          )}
+          {shownPos ? (
             <Connections
-              key={posKey({ ...pos, verse: pos.verse })}
+              key={posKey(shownPos)}
               data={data}
-              pos={{ book: pos.book, chapter: pos.chapter, verse: pos.verse }}
+              pos={shownPos}
               go={go}
               lists={lists}
             />
