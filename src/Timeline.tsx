@@ -148,7 +148,9 @@ function ChartView({
                       </span>
                       <span className="tl-track">
                         {grid}
-                        {e.end ? (
+                        {e.undated ? (
+                          <span className="tl-undated">order only</span>
+                        ) : e.end ? (
                           <span
                             className={`tl-bar lane-${e.lane}${e.uncertain ? ' uncertain' : ''}`}
                             style={{ left: `${left}%`, width: `${width}%` }}

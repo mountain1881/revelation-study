@@ -352,7 +352,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                       }}
                     >
                       <sup>{v}</sup>
-                      {linkNames(text, openTimeline, (n) => nameTarget(books[a.book].abbr, c, n))}{' '}
+                      {linkNames(text, openTimeline, (n) => nameTarget(books[a.book].abbr, c, n, v))}{' '}
                     </span>
                   )
                 })}

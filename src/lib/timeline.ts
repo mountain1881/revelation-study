@@ -15,6 +15,7 @@ export type TimelineEntry = {
   note: string
   refs: Ref[]
   books?: string[] // abbreviations; the row is marked whenever you read any chapter of these
+  undated?: boolean // shown in order only, with no bar
 }
 
 export type Chart = {
@@ -794,13 +795,628 @@ const nt: Chart = {
   ],
 }
 
-export const CHARTS: Chart[] = [exile, nt]
+// ---------------------------------------------------------------------------------------
+// Creation to the conquest
+// ---------------------------------------------------------------------------------------
+
+const origins: Chart = {
+  id: 'origins',
+  tab: 'Creation to the conquest',
+  title: 'Creation to the conquest',
+  intro:
+    'Dates are BC and very approximate. Nothing before Abraham can be dated, so those rows show the order of events only. The Exodus has two main dates, and both are drawn; scholars are divided on which is right. Dashed means disputed.',
+  axis: {
+    start: -2200,
+    end: -1100,
+    ticks: [
+      { year: -2200, label: '2200 BC' },
+      { year: -2000, label: '2000' },
+      { year: -1800, label: '1800' },
+      { year: -1600, label: '1600' },
+      { year: -1400, label: '1400' },
+      { year: -1200, label: '1200' },
+    ],
+  },
+  lanes: [
+    { id: 'Before', title: 'Before Abraham: order only, no dates' },
+    { id: 'Patriarchs', title: 'The patriarchs' },
+    { id: 'Egypt', title: 'Israel in Egypt (two views)' },
+    { id: 'Exodus', title: 'The Exodus and conquest (two views)' },
+  ],
+  entries: [
+    {
+      id: 'o-creation',
+      lane: 'Before',
+      name: 'Creation',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note:
+        'The Bible gives no calendar date for creation. Genesis 5 and 11 list ages that some readers add up to reach a date, while others hold that the lists skip generations. The answers differ by thousands of years, so no date is shown.',
+      refs: [r('Genesis 1:1', 'Gen', 1, 1), r('Genesis 2:4', 'Gen', 2, 4)],
+      books: ['Gen'],
+    },
+    {
+      id: 'o-fall',
+      lane: 'Before',
+      name: 'The fall',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'Adam and Eve and the garden.',
+      refs: [r('Genesis 3:1', 'Gen', 3, 1)],
+    },
+    {
+      id: 'o-cain',
+      lane: 'Before',
+      name: 'Cain and Abel',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'The first murder, and the line of Cain.',
+      refs: [r('Genesis 4:1', 'Gen', 4, 1)],
+    },
+    {
+      id: 'o-flood',
+      lane: 'Before',
+      name: 'The flood and Noah',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'Readers differ on whether the flood was worldwide or regional, and on when it was, so no date is shown.',
+      refs: [r('Genesis 6:5', 'Gen', 6, 5), r('Genesis 7:11', 'Gen', 7, 11)],
+    },
+    {
+      id: 'o-nations',
+      lane: 'Before',
+      name: 'The table of nations',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'The peoples descended from Noah\'s sons.',
+      refs: [r('Genesis 10:1', 'Gen', 10, 1)],
+    },
+    {
+      id: 'o-babel',
+      lane: 'Before',
+      name: 'Babel',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'The scattering of the peoples.',
+      refs: [r('Genesis 11:1', 'Gen', 11, 1)],
+    },
+    {
+      id: 'o-shem',
+      lane: 'Before',
+      name: 'From Shem to Abram',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'The genealogy that leads to Abram. This is where the story first connects to dated history.',
+      refs: [r('Genesis 11:10', 'Gen', 11, 10), r('Genesis 11:27', 'Gen', 11, 27)],
+    },
+    {
+      id: 'o-patriarchs',
+      lane: 'Patriarchs',
+      name: 'Abraham, Isaac, Jacob, Joseph',
+      start: -2000,
+      end: -1650,
+      dates: 'early second millennium BC (very approximate)',
+      uncertain: true,
+      note:
+        'Most scholars place the patriarchs somewhere in the first half of the second millennium BC. Counting back from an early Exodus date (about 1446) and reading the 430 years of Galatians 3:17 from Abraham\'s call would put the call near 1876 BC; other readings place Abraham earlier. The bar is only a broad range.',
+      refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 25:19', 'Gen', 25, 19), r('Genesis 37:1', 'Gen', 37, 1)],
+      books: ['Job'],
+    },
+    {
+      id: 'o-egypt-early',
+      lane: 'Egypt',
+      name: 'In Egypt: early-date view',
+      start: -1876,
+      end: -1446,
+      dates: 'about 1876–1446 BC (430 years)',
+      uncertain: true,
+      note: 'Exodus 12:40 gives 430 years. Counted back from an Exodus in about 1446 BC, Jacob\'s family would have entered Egypt about 1876 BC.',
+      refs: [r('Exodus 12:40', 'Exod', 12, 40), r('Genesis 46:3', 'Gen', 46, 3)],
+    },
+    {
+      id: 'o-egypt-late',
+      lane: 'Egypt',
+      name: 'In Egypt: late-date view',
+      start: -1690,
+      end: -1260,
+      dates: 'about 1690–1260 BC (if 430 years)',
+      uncertain: true,
+      note: 'Those who date the Exodus to about 1260 BC often read the 430 years more loosely, or count them differently.',
+      refs: [r('Exodus 12:40', 'Exod', 12, 40), r('Exodus 1:11', 'Exod', 1, 11)],
+    },
+    {
+      id: 'o-exodus-early',
+      lane: 'Exodus',
+      name: 'Exodus: early date',
+      start: -1446,
+      dates: 'about 1446 BC',
+      uncertain: true,
+      note:
+        'Counted from 1 Kings 6:1, which puts the Exodus 480 years before Solomon began the temple in his fourth year (about 966 BC). Supporters add that Jephthah speaks of 300 years of Israelite settlement in Judges 11:26. Critics point out that the sum depends on Solomon\'s exact dates and ignore "Rameses" in Exodus 1:11.',
+      refs: [r('1 Kings 6:1', '1Kgs', 6, 1), r('Judges 11:26', 'Judg', 11, 26), r('Exodus 12:37', 'Exod', 12, 37)],
+      books: ['Exod'],
+    },
+    {
+      id: 'o-exodus-late',
+      lane: 'Exodus',
+      name: 'Exodus: late date',
+      start: -1260,
+      dates: 'about 1260 BC',
+      uncertain: true,
+      note:
+        'Argued from Egyptian history and the city "Rameses" (Exodus 1:11), which points to the reign of Ramesses II, and from destruction layers at Canaanite cities in the 1200s. Critics note that the Merneptah Stele (about 1210 BC) already lists Israel in Canaan, which leaves little room after 1260.',
+      refs: [r('Exodus 1:11', 'Exod', 1, 11)],
+    },
+    {
+      id: 'o-wild-early',
+      lane: 'Exodus',
+      name: 'Wilderness: early view',
+      start: -1446,
+      end: -1406,
+      dates: 'about 1446–1406 BC (40 years)',
+      uncertain: true,
+      note: 'Forty years from the Exodus to the crossing of the Jordan.',
+      refs: [r('Numbers 14:33', 'Num', 14, 33), r('Deuteronomy 2:7', 'Deut', 2, 7)],
+      books: ['Num', 'Deut'],
+    },
+    {
+      id: 'o-wild-late',
+      lane: 'Exodus',
+      name: 'Wilderness: late view',
+      start: -1260,
+      end: -1220,
+      dates: 'about 1260–1220 BC (40 years)',
+      uncertain: true,
+      note: 'The same forty years, on the later date.',
+      refs: [r('Numbers 14:33', 'Num', 14, 33)],
+    },
+    {
+      id: 'o-conq-early',
+      lane: 'Exodus',
+      name: 'Conquest begins: early view',
+      start: -1406,
+      dates: 'about 1406 BC',
+      uncertain: true,
+      note: 'Joshua leads Israel across the Jordan.',
+      refs: [r('Joshua 1:1', 'Josh', 1, 1), r('Joshua 3:14', 'Josh', 3, 14)],
+      books: ['Josh'],
+    },
+    {
+      id: 'o-conq-late',
+      lane: 'Exodus',
+      name: 'Conquest begins: late view',
+      start: -1220,
+      dates: 'about 1220 BC',
+      uncertain: true,
+      note: 'The same crossing, on the later date.',
+      refs: [r('Joshua 3:14', 'Josh', 3, 14)],
+    },
+    {
+      id: 'o-merneptah',
+      lane: 'Exodus',
+      name: 'Merneptah Stele',
+      start: -1210,
+      dates: 'about 1210 BC',
+      note: 'An Egyptian monument that names "Israel" among the peoples of Canaan. It is the earliest known mention of Israel outside the Bible, and it limits how late the Exodus can be.',
+      refs: [],
+    },
+  ],
+}
+
+// ---------------------------------------------------------------------------------------
+// Judges and kings
+// ---------------------------------------------------------------------------------------
+
+const kings: Chart = {
+  id: 'kings',
+  tab: 'Judges and kings',
+  title: 'Judges and kings',
+  intro:
+    'Dates are BC and approximate. Reigns of the divided kingdom follow the widely used chronology of Edwin Thiele; other scholars differ by a few years. The firmest dates come from Assyrian and Babylonian records, listed under "Fixed points". Dashed means disputed.',
+  axis: {
+    start: -1250,
+    end: -580,
+    ticks: [
+      { year: -1200, label: '1200 BC' },
+      { year: -1100, label: '1100' },
+      { year: -1000, label: '1000' },
+      { year: -900, label: '900' },
+      { year: -800, label: '800' },
+      { year: -700, label: '700' },
+      { year: -600, label: '600' },
+    ],
+  },
+  lanes: [
+    { id: 'United', title: 'Judges and the united kingdom' },
+    { id: 'Judah', title: 'Kings of Judah' },
+    { id: 'Israel', title: 'Kings of Israel (the north)' },
+    { id: 'Prophets', title: 'Prophets (approximate)' },
+    { id: 'Fixed', title: 'Fixed points from outside records' },
+  ],
+  entries: [
+    {
+      id: 'k-judges',
+      lane: 'United',
+      name: 'The judges',
+      start: -1250,
+      end: -1050,
+      dates: 'to about 1050 BC (starts about 1380 or 1200)',
+      uncertain: true,
+      note: 'The start depends on the Exodus date: about 1380 BC on the early view, about 1200 on the late one. The bar is cut off at the left edge of this chart. The period ends when Saul becomes king.',
+      refs: [r('Judges 2:16', 'Judg', 2, 16), r('1 Samuel 8:5', '1Sam', 8, 5)],
+      books: ['Judg', 'Ruth'],
+    },
+    {
+      id: 'saul',
+      lane: 'United',
+      name: 'Saul',
+      start: -1050,
+      end: -1010,
+      dates: 'about 1050–1010 BC',
+      uncertain: true,
+      note: 'The first king of Israel. His dates and David\'s are less exact than Solomon\'s, because the Bible does not say precisely when each reign began.',
+      refs: [r('1 Samuel 10:1', '1Sam', 10, 1), r('1 Samuel 31:6', '1Sam', 31, 6)],
+      books: ['1Sam'],
+    },
+    {
+      id: 'david',
+      lane: 'United',
+      name: 'David',
+      start: -1010,
+      end: -970,
+      dates: 'about 1010–970 BC (40 years)',
+      uncertain: true,
+      note: 'He reigned seven years at Hebron and thirty-three at Jerusalem (2 Samuel 5:4–5).',
+      refs: [r('2 Samuel 5:4', '2Sam', 5, 4), r('1 Kings 2:11', '1Kgs', 2, 11)],
+      books: ['2Sam', '1Chr'],
+    },
+    {
+      id: 'solomon',
+      lane: 'United',
+      name: 'Solomon',
+      start: -970,
+      end: -931,
+      dates: 'about 970–931 BC',
+      note: 'He began the temple in his fourth year, about 966 BC (1 Kings 6:1). The kingdom split when he died.',
+      refs: [r('1 Kings 6:1', '1Kgs', 6, 1), r('1 Kings 11:42', '1Kgs', 11, 42), r('2 Chronicles 9:30', '2Chr', 9, 30)],
+    },
+    {
+      id: 'rehoboam',
+      lane: 'Judah',
+      name: 'Rehoboam',
+      start: -931,
+      end: -913,
+      dates: 'about 931–913 BC',
+      note: 'Solomon\'s son. The northern tribes broke away under Jeroboam. In his fifth year Shishak of Egypt attacked Jerusalem (1 Kings 14:25).',
+      refs: [r('1 Kings 12:1', '1Kgs', 12, 1), r('1 Kings 14:21', '1Kgs', 14, 21)],
+    },
+    {
+      id: 'asa',
+      lane: 'Judah',
+      name: 'Asa',
+      start: -911,
+      end: -870,
+      dates: 'about 911–870 BC',
+      note: 'A king who removed idols and relied on treaties in his later years.',
+      refs: [r('1 Kings 15:9', '1Kgs', 15, 9)],
+    },
+    {
+      id: 'jehoshaphat',
+      lane: 'Judah',
+      name: 'Jehoshaphat',
+      start: -873,
+      end: -848,
+      dates: 'about 873–848 BC',
+      note: 'Allied with Ahab of Israel, and shared rule with his son at the end.',
+      refs: [r('1 Kings 22:41', '1Kgs', 22, 41), r('2 Chronicles 17:1', '2Chr', 17, 1)],
+    },
+    {
+      id: 'uzziah',
+      lane: 'Judah',
+      name: 'Uzziah (Azariah)',
+      start: -792,
+      end: -740,
+      dates: 'about 792–740 BC',
+      note: 'A long and prosperous reign. Isaiah\'s call came "in the year that King Uzziah died" (Isaiah 6:1).',
+      refs: [r('2 Kings 15:1', '2Kgs', 15, 1), r('2 Chronicles 26:1', '2Chr', 26, 1), r('Isaiah 6:1', 'Isa', 6, 1)],
+    },
+    {
+      id: 'hezekiah',
+      lane: 'Judah',
+      name: 'Hezekiah',
+      start: -715,
+      end: -686,
+      dates: 'about 715–686 BC',
+      note: 'He faced the Assyrian invasion of 701 BC (2 Kings 18–19). The dates of his reign are among the most debated in the books of Kings.',
+      refs: [r('2 Kings 18:1', '2Kgs', 18, 1), r('Isaiah 36:1', 'Isa', 36, 1)],
+    },
+    {
+      id: 'manasseh',
+      lane: 'Judah',
+      name: 'Manasseh',
+      start: -697,
+      end: -642,
+      dates: 'about 697–642 BC (shared rule at first)',
+      note: 'The longest reign of any king of Judah, fifty-five years (2 Kings 21:1). He ruled with his father at the start.',
+      refs: [r('2 Kings 21:1', '2Kgs', 21, 1), r('2 Chronicles 33:1', '2Chr', 33, 1)],
+    },
+    {
+      id: 'josiah',
+      lane: 'Judah',
+      name: 'Josiah',
+      start: -640,
+      end: -609,
+      dates: 'about 640–609 BC',
+      note: 'A reforming king. The book of the law was found in his eighteenth year (2 Kings 22:3), about 622 BC. He was killed at Megiddo in 609.',
+      refs: [r('2 Kings 22:1', '2Kgs', 22, 1), r('2 Chronicles 34:1', '2Chr', 34, 1)],
+    },
+    {
+      id: 'jeroboam-1',
+      lane: 'Israel',
+      name: 'Jeroboam I',
+      start: -931,
+      end: -910,
+      dates: 'about 931–910 BC',
+      note: 'The first king of the northern kingdom, who set up golden calves at Bethel and Dan.',
+      refs: [r('1 Kings 11:26', '1Kgs', 11, 26), r('1 Kings 12:28', '1Kgs', 12, 28)],
+    },
+    {
+      id: 'ahab',
+      lane: 'Israel',
+      name: 'Ahab',
+      start: -874,
+      end: -853,
+      dates: 'about 874–853 BC',
+      note: 'Married Jezebel and clashed with Elijah. An Assyrian record names him at the battle of Qarqar in 853 BC, which is one of the fixed points in this chronology.',
+      refs: [r('1 Kings 16:29', '1Kgs', 16, 29), r('1 Kings 22:37', '1Kgs', 22, 37)],
+    },
+    {
+      id: 'jehu',
+      lane: 'Israel',
+      name: 'Jehu',
+      start: -841,
+      end: -814,
+      dates: 'about 841–814 BC',
+      note: 'Took the throne by killing the house of Ahab. An Assyrian monument shows him paying tribute to Shalmaneser III.',
+      refs: [r('2 Kings 9:1', '2Kgs', 9, 1), r('2 Kings 10:36', '2Kgs', 10, 36)],
+    },
+    {
+      id: 'jeroboam-2',
+      lane: 'Israel',
+      name: 'Jeroboam II',
+      start: -793,
+      end: -753,
+      dates: 'about 793–753 BC',
+      note: 'Israel\'s borders and wealth grew in his reign, the time of Amos, Hosea and Jonah.',
+      refs: [r('2 Kings 14:23', '2Kgs', 14, 23), r('Amos 1:1', 'Amos', 1, 1)],
+    },
+    {
+      id: 'p-elijah',
+      lane: 'Prophets',
+      name: 'Elijah and Elisha',
+      start: -875,
+      end: -800,
+      dates: 'about 875–800 BC',
+      uncertain: true,
+      note: 'Elijah in the days of Ahab, and Elisha after him, into the reign of Jehu\'s family.',
+      refs: [r('1 Kings 17:1', '1Kgs', 17, 1), r('2 Kings 2:9', '2Kgs', 2, 9)],
+    },
+    {
+      id: 'p-jonah',
+      lane: 'Prophets',
+      name: 'Jonah',
+      start: -780,
+      end: -750,
+      dates: 'about 780–750 BC',
+      uncertain: true,
+      note: 'Second Kings 14:25 places him in the time of Jeroboam II.',
+      refs: [r('Jonah 1:1', 'Jonah', 1, 1), r('2 Kings 14:25', '2Kgs', 14, 25)],
+      books: ['Jonah'],
+    },
+    {
+      id: 'p-amos',
+      lane: 'Prophets',
+      name: 'Amos',
+      start: -760,
+      end: -750,
+      dates: 'about 760–750 BC',
+      uncertain: true,
+      note: 'Dated in the days of Uzziah and Jeroboam II, "two years before the earthquake" (Amos 1:1).',
+      refs: [r('Amos 1:1', 'Amos', 1, 1)],
+      books: ['Amos'],
+    },
+    {
+      id: 'p-hosea',
+      lane: 'Prophets',
+      name: 'Hosea',
+      start: -755,
+      end: -715,
+      dates: 'about 755–715 BC',
+      uncertain: true,
+      note: 'His ministry ran from the days of Uzziah and Jeroboam II to Hezekiah, past the fall of Samaria.',
+      refs: [r('Hosea 1:1', 'Hos', 1, 1)],
+      books: ['Hos'],
+    },
+    {
+      id: 'p-isaiah',
+      lane: 'Prophets',
+      name: 'Isaiah',
+      start: -740,
+      end: -700,
+      dates: 'about 740–700 BC',
+      uncertain: true,
+      note: 'Called in the year Uzziah died (Isaiah 6:1), and active in Hezekiah\'s reign. The book names Cyrus long after (Isaiah 44:28); readers differ on how to explain that.',
+      refs: [r('Isaiah 1:1', 'Isa', 1, 1), r('Isaiah 6:1', 'Isa', 6, 1)],
+      books: ['Isa'],
+    },
+    {
+      id: 'p-micah',
+      lane: 'Prophets',
+      name: 'Micah',
+      start: -735,
+      end: -700,
+      dates: 'about 735–700 BC',
+      uncertain: true,
+      note: 'In the days of Jotham, Ahaz and Hezekiah (Micah 1:1).',
+      refs: [r('Micah 1:1', 'Mic', 1, 1)],
+      books: ['Mic'],
+    },
+    {
+      id: 'p-nahum',
+      lane: 'Prophets',
+      name: 'Nahum',
+      start: -660,
+      end: -612,
+      dates: 'about 660–612 BC',
+      uncertain: true,
+      note: 'Foretells the fall of Nineveh, which came in 612 BC. The book also looks back on the fall of Thebes (663 BC).',
+      refs: [r('Nahum 1:1', 'Nah', 1, 1)],
+      books: ['Nah'],
+    },
+    {
+      id: 'p-zeph',
+      lane: 'Prophets',
+      name: 'Zephaniah',
+      start: -640,
+      end: -620,
+      dates: 'about 640–620 BC',
+      uncertain: true,
+      note: 'In the days of Josiah (Zephaniah 1:1).',
+      refs: [r('Zephaniah 1:1', 'Zeph', 1, 1)],
+      books: ['Zeph'],
+    },
+    {
+      id: 'p-hab',
+      lane: 'Prophets',
+      name: 'Habakkuk',
+      start: -610,
+      end: -598,
+      dates: 'about 610–598 BC',
+      uncertain: true,
+      note: 'The book gives no date. It speaks of Babylon\'s rise, which fits the years around 605 BC.',
+      refs: [r('Habakkuk 1:6', 'Hab', 1, 6)],
+      books: ['Hab'],
+    },
+    {
+      id: 'p-jer',
+      lane: 'Prophets',
+      name: 'Jeremiah',
+      start: -627,
+      end: -586,
+      dates: 'about 627–586 BC and after',
+      note: 'Called in the thirteenth year of Josiah (Jeremiah 1:2), about 627 BC, and active until and after the fall of Jerusalem.',
+      refs: [r('Jeremiah 1:2', 'Jer', 1, 2)],
+      books: ['Jer'],
+    },
+    {
+      id: 'f-temple',
+      lane: 'Fixed',
+      name: 'Solomon begins the temple',
+      start: -966,
+      dates: 'about 966 BC (his fourth year)',
+      uncertain: true,
+      note: 'The date depends on when Solomon\'s reign began, and the Exodus date depends on it in turn.',
+      refs: [r('1 Kings 6:1', '1Kgs', 6, 1)],
+    },
+    {
+      id: 'f-split',
+      lane: 'Fixed',
+      name: 'The kingdom divides',
+      start: -931,
+      dates: 'about 931 BC',
+      note: 'Rehoboam and Jeroboam. Thiele\'s chronology puts this at 931–930 BC.',
+      refs: [r('1 Kings 12:16', '1Kgs', 12, 16)],
+    },
+    {
+      id: 'f-shishak',
+      lane: 'Fixed',
+      name: 'Shishak attacks Jerusalem',
+      start: -926,
+      dates: 'about 926–925 BC',
+      note: 'Shishak is the Egyptian pharaoh Shoshenq I, whose own record of the campaign survives.',
+      refs: [r('1 Kings 14:25', '1Kgs', 14, 25), r('2 Chronicles 12:2', '2Chr', 12, 2)],
+    },
+    {
+      id: 'f-qarqar',
+      lane: 'Fixed',
+      name: 'Battle of Qarqar',
+      start: -853,
+      dates: '853 BC',
+      note: 'Assyrian records list "Ahab the Israelite" among the kings who faced Shalmaneser III. One of the firmest anchor dates for the whole period.',
+      refs: [r('1 Kings 22:1', '1Kgs', 22, 1)],
+    },
+    {
+      id: 'f-jehu',
+      lane: 'Fixed',
+      name: "Jehu pays Assyria's tribute",
+      start: -841,
+      dates: 'about 841 BC',
+      note: 'Shown on the Black Obelisk of Shalmaneser III.',
+      refs: [r('2 Kings 10:32', '2Kgs', 10, 32)],
+    },
+    {
+      id: 'f-samaria',
+      lane: 'Fixed',
+      name: 'Samaria falls',
+      start: -722,
+      dates: 'about 722 BC (some say 723 or 721)',
+      note: 'Assyria destroys the northern kingdom of Israel and deports its people.',
+      refs: [r('2 Kings 17:6', '2Kgs', 17, 6), r('2 Kings 18:10', '2Kgs', 18, 10)],
+    },
+    {
+      id: 'f-sennacherib',
+      lane: 'Fixed',
+      name: 'Sennacherib invades Judah',
+      start: -701,
+      dates: '701 BC',
+      note: 'Assyria takes the cities of Judah and besieges Jerusalem, in the days of Hezekiah.',
+      refs: [r('2 Kings 18:13', '2Kgs', 18, 13), r('Isaiah 37:36', 'Isa', 37, 36)],
+    },
+    {
+      id: 'f-reform',
+      lane: 'Fixed',
+      name: "Josiah's reform",
+      start: -622,
+      dates: 'about 622 BC',
+      note: 'The law is found in the temple in his eighteenth year.',
+      refs: [r('2 Kings 22:3', '2Kgs', 22, 3), r('2 Kings 23:1', '2Kgs', 23, 1)],
+    },
+    {
+      id: 'f-nineveh',
+      lane: 'Fixed',
+      name: 'Nineveh falls',
+      start: -612,
+      dates: '612 BC',
+      note: 'Babylon and the Medes destroy the Assyrian capital, as Nahum foretold.',
+      refs: [r('Nahum 3:7', 'Nah', 3, 7)],
+    },
+    {
+      id: 'f-megiddo',
+      lane: 'Fixed',
+      name: 'Josiah killed at Megiddo',
+      start: -609,
+      dates: 'about 609 BC',
+      note: 'Killed fighting Pharaoh Necho, who was marching to help Assyria.',
+      refs: [r('2 Kings 23:29', '2Kgs', 23, 29)],
+    },
+  ],
+}
+
+export const CHARTS: Chart[] = [origins, kings, exile, nt]
 
 /** Which chart opens first for the book you are reading. */
 export function chartForBook(abbr: string, isNewTestament: boolean): string {
-  const exileBooks = ['Dan', 'Jer', 'Ezek', '2Kgs', '2Chr', 'Ezra', 'Neh', 'Esth', 'Hag', 'Zech']
-  if (exileBooks.includes(abbr)) return 'exile'
-  return isNewTestament ? 'nt' : 'exile'
+  if (isNewTestament) return 'nt'
+  if (['Gen', 'Exod', 'Lev', 'Num', 'Deut', 'Josh', 'Job'].includes(abbr)) return 'origins'
+  if (['Lam', 'Ezek', 'Dan', 'Ezra', 'Neh', 'Esth', 'Hag', 'Zech', 'Mal'].includes(abbr)) return 'exile'
+  return 'kings' // Judges through Kings, Chronicles, the poetry books, and the prophets before the exile
 }
 
 // ---------------------------------------------------------------------------------------
@@ -809,10 +1425,17 @@ export function chartForBook(abbr: string, isNewTestament: boolean): string {
 
 export type Target = { chart: string; id: string }
 
-export const NAME_PATTERN = /\b(Nebuchadnezzar|Belshazzar|Darius|Cyrus|Jehoiakim|Augustus|Tiberius|Claudius|Pilate|Herod|Felix|Festus|Agrippa|Gallio)\b/
+export const NAME_PATTERN =
+  /\b(Nebuchadnezzar|Belshazzar|Darius|Cyrus|Jehoiakim|Augustus|Tiberius|Claudius|Pilate|Herod|Felix|Festus|Agrippa|Gallio|Solomon|Rehoboam|Jeroboam|Ahab|Jehu|Uzziah|Hezekiah|Josiah|Sennacherib|Shishak)\b/
 
-/** What a name points to depends on where you are reading: there are several Herods. */
-export function nameTarget(abbr: string, chapter: number, name: string): Target | null {
+const inChapters = (abbr: string, chapter: number, book: string, from: number, to: number) =>
+  abbr === book && chapter >= from && chapter <= to
+
+/**
+ * What a name points to depends on where you are reading: there are several Herods and
+ * two Jeroboams, and Manasseh is also a tribe. Returning null leaves the name as plain text.
+ */
+export function nameTarget(abbr: string, chapter: number, name: string, verse = 0): Target | null {
   const t = (chart: string, id: string): Target => ({ chart, id })
   if (abbr === 'Dan') {
     const map: Record<string, string> = {
@@ -825,6 +1448,7 @@ export function nameTarget(abbr: string, chapter: number, name: string): Target 
     return map[name] ? t('exile', map[name]) : null
   }
   switch (name) {
+    // ---- New Testament ----
     case 'Augustus':
       return abbr === 'Luke' ? t('nt', 'augustus') : null
     case 'Tiberius':
@@ -847,6 +1471,48 @@ export function nameTarget(abbr: string, chapter: number, name: string): Target 
       if (abbr === 'Acts' && chapter === 12) return t('nt', 'agrippa-1')
       if (abbr === 'Acts' && chapter === 23) return null
       return ['Matt', 'Mark', 'Luke', 'Acts'].includes(abbr) ? t('nt', 'herod-antipas') : null
+
+    // ---- Exile ----
+    case 'Nebuchadnezzar':
+      return ['2Kgs', '2Chr', 'Jer', 'Ezek', 'Ezra', 'Neh', 'Esth'].includes(abbr) ? t('exile', 'nebuchadnezzar') : null
+    case 'Jehoiakim':
+      return ['2Kgs', '2Chr', 'Jer'].includes(abbr) ? t('exile', 'jehoiakim') : null
+    case 'Cyrus':
+      return ['Ezra', '2Chr', 'Isa'].includes(abbr) ? t('exile', 'cyrus') : null
+
+    // ---- Judges and kings ----
+    case 'Solomon':
+      return inChapters(abbr, chapter, '1Kgs', 1, 11) || inChapters(abbr, chapter, '2Chr', 1, 9) ? t('kings', 'solomon') : null
+    case 'Rehoboam':
+      return inChapters(abbr, chapter, '1Kgs', 11, 14) || inChapters(abbr, chapter, '2Chr', 9, 12) ? t('kings', 'rehoboam') : null
+    case 'Jeroboam':
+      if (inChapters(abbr, chapter, '1Kgs', 11, 15) || inChapters(abbr, chapter, '2Chr', 9, 13)) return t('kings', 'jeroboam-1')
+      if (abbr === 'Amos' || abbr === 'Hos') return t('kings', 'jeroboam-2')
+      // In 2 Kings only the verses that name Jeroboam the son of Joash; most mentions mean Jeroboam I.
+      if (abbr === '2Kgs' && chapter === 14 && [23, 27, 28, 29].includes(verse)) return t('kings', 'jeroboam-2')
+      return null
+    case 'Ahab':
+      return ['1Kgs', '2Kgs', '2Chr'].includes(abbr) && (abbr !== '1Kgs' || chapter >= 16) ? t('kings', 'ahab') : null
+    case 'Jehu':
+      return inChapters(abbr, chapter, '2Kgs', 9, 10) || abbr === 'Hos' ? t('kings', 'jehu') : null
+    case 'Uzziah':
+      return ['2Chr', 'Isa', 'Hos', 'Amos', 'Zech'].includes(abbr) ? t('kings', 'uzziah') : null
+    case 'Hezekiah':
+      return (
+        inChapters(abbr, chapter, '2Kgs', 18, 20) ||
+        inChapters(abbr, chapter, '2Chr', 29, 32) ||
+        inChapters(abbr, chapter, 'Isa', 36, 39) ||
+        abbr === 'Mic' ||
+        abbr === 'Hos'
+      )
+        ? t('kings', 'hezekiah')
+        : null
+    case 'Josiah':
+      return ['2Kgs', '2Chr', 'Jer', 'Zeph'].includes(abbr) ? t('kings', 'josiah') : null
+    case 'Sennacherib':
+      return ['2Kgs', '2Chr', 'Isa'].includes(abbr) ? t('kings', 'f-sennacherib') : null
+    case 'Shishak':
+      return ['1Kgs', '2Chr'].includes(abbr) ? t('kings', 'f-shishak') : null
     default:
       return null
   }
