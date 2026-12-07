@@ -237,3 +237,6 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
   padding: .1rem .3rem; border-radius: 4px; margin-left: .1rem;
 }
 .trail-x:hover { background: var(--paper); color: var(--accent); }
+.reading-opts select {
+  padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); font: inherit;
+}

@@ -19,6 +19,7 @@ import {
 
 const INITIAL_SHOWN = 8
 const MAX_TRAIL = 30
+const MAX_EXTRA = 4 // most chapters shown before or after the one you navigated to
 
 type TrailStop = { key: string; label: string; hash: string }
 
@@ -90,14 +91,14 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
   // Optionally read the neighbouring chapters in one continuous scroll. The "anchor" is the
   // chapter you navigated to; clicking a verse in a neighbour doesn't move the view.
-  const [before, setBefore] = useState<boolean>(() => store.get('rs-before', false))
-  const [after, setAfter] = useState<boolean>(() => store.get('rs-after', false))
+  const [before, setBefore] = useState<number>(() => Math.min(MAX_EXTRA, Number(store.get('rs-before', 0)) || 0))
+  const [after, setAfter] = useState<number>(() => Math.min(MAX_EXTRA, Number(store.get('rs-after', 0)) || 0))
   useEffect(() => { store.set('rs-before', before) }, [before])
   useEffect(() => { store.set('rs-after', after) }, [after])
   const [anchor, setAnchor] = useState({ book: pos.book, chapter: pos.chapter })
   const windowOf = (an: { book: number; chapter: number }) => ({
-    lo: Math.max(1, an.chapter - (before ? 1 : 0)),
-    hi: Math.min(books[an.book].chapters.length, an.chapter + (after ? 1 : 0)),
+    lo: Math.max(1, an.chapter - before),
+    hi: Math.min(books[an.book].chapters.length, an.chapter + after),
   })
   const anchorWin = windowOf(anchor)
   const inWindow = anchor.book === pos.book && pos.chapter >= anchorWin.lo && pos.chapter <= anchorWin.hi
@@ -267,14 +268,18 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       <main className={`layout${shownPos ? ' sheet-open' : ''}`}>
         <section ref={readingRef} className="reading" aria-label="Chapter text">
           <div className="reading-opts">
-            <span>Read with:</span>
+            <span>Also show:</span>
             <label>
-              <input type="checkbox" checked={before} onChange={(e) => setBefore(e.target.checked)} />
-              chapter before
+              <select value={before} onChange={(e) => setBefore(Number(e.target.value))}>
+                {Array.from({ length: MAX_EXTRA + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+              chapters before
             </label>
             <label>
-              <input type="checkbox" checked={after} onChange={(e) => setAfter(e.target.checked)} />
-              chapter after
+              <select value={after} onChange={(e) => setAfter(Number(e.target.value))}>
+                {Array.from({ length: MAX_EXTRA + 1 }, (_, n) => <option key={n} value={n}>{n}</option>)}
+              </select>
+              chapters after
             </label>
           </div>
           <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
