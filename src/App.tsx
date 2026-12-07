@@ -228,6 +228,14 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                 >
                   {i === 0 && <span className="flag">Start </span>}{s.label}
                 </a>
+                <button
+                  className="trail-x"
+                  title={`Remove ${s.label} from the trail`}
+                  aria-label={`Remove ${s.label} from the trail`}
+                  onClick={() => setTrail((t) => t.filter((x) => x.key !== s.key))}
+                >
+                  ×
+                </button>
               </li>
             ))}
           </ol>
