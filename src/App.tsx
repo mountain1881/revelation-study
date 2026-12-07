@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Search from './Search'
+import { Timeline, linkNames } from './Timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
@@ -168,6 +169,14 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
   const lists = useLists()
   const [listsOpen, setListsOpen] = useState(false)
+  const [tlOpen, setTlOpen] = useState(false)
+  const [tlFocus, setTlFocus] = useState<string | null>(null)
+  // Tapping a king's name in Daniel opens the timeline already pointing at him.
+  const openTimeline = (id: string) => {
+    setListsOpen(false)
+    setTlFocus(id)
+    setTlOpen(true)
+  }
   const studyingList = lists.lists.find((l) => l.id === lists.studying?.listId)
   const studyingItem = studyingList?.items.find((i) => i.id === lists.studying?.itemId)
   const totalEntries = lists.lists.reduce((n, l) => n + l.items.length, 0)
@@ -187,10 +196,31 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           }}
         />
         <div className="lists-wrap">
-          <button className="lists-btn" onClick={() => setListsOpen(!listsOpen)} aria-expanded={listsOpen}>
+          <button
+            className="lists-btn"
+            onClick={() => { setTlOpen(false); setListsOpen(!listsOpen) }}
+            aria-expanded={listsOpen}
+          >
             Lists{totalEntries > 0 && <span className="count">{totalEntries}</span>}
           </button>
           {listsOpen && <ListsPanel api={lists} go={go} onClose={() => setListsOpen(false)} />}
+        </div>
+        <div className="lists-wrap">
+          <button
+            className="lists-btn"
+            onClick={() => { setListsOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
+            aria-expanded={tlOpen}
+          >
+            Timeline
+          </button>
+          {tlOpen && (
+            <Timeline
+              go={go}
+              onClose={() => setTlOpen(false)}
+              focusId={tlFocus}
+              near={{ abbr: books[a.book].abbr, lo, hi }}
+            />
+          )}
         </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
@@ -319,7 +349,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                         }
                       }}
                     >
-                      <sup>{v}</sup>{text}{' '}
+                      <sup>{v}</sup>
+                      {books[a.book].abbr === 'Dan' ? linkNames(text, openTimeline) : text}{' '}
                     </span>
                   )
                 })}
