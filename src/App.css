@@ -344,3 +344,14 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-Prophets { background: #5d7a4a; }
 .tl-bar.lane-Fixed { background: #26221d; }
 .tl-tabs button { font-size: .8rem; padding: .25rem .55rem; }
+
+/* Movable, resizable timeline box on wide screens */
+.timeline-pop .lists-head {
+  position: sticky; top: -.8rem; z-index: 2; background: var(--paper);
+  margin: -.8rem 0 .4rem; padding: .8rem 0 .4rem;
+}
+@media (min-width: 861px) {
+  .timeline-pop { resize: both; overflow: auto; min-width: 22rem; min-height: 12rem; max-width: 96vw; max-height: 92vh; }
+  .timeline-pop .tl-drag { cursor: grab; user-select: none; touch-action: none; }
+  .timeline-pop .tl-drag:active { cursor: grabbing; }
+}

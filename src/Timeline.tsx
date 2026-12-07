@@ -1,4 +1,5 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from 'react'
+import { store } from './lib/store'
 import { CHARTS, NAME_PATTERN, type Chart, type Target, type TimelineEntry } from './lib/timeline'
 
 /** Wraps the names in a verse so tapping one opens the timeline at that person. */
@@ -62,9 +63,62 @@ export function Timeline({
 
   const chart = CHARTS.find((c) => c.id === chartId) ?? CHARTS[0]
 
+  // On wide screens the box can be dragged by its title bar (double-click it to put it back).
+  // Its position is remembered. On phones it stays a slide-up sheet.
+  const popRef = useRef<HTMLDivElement>(null)
+  const grab = useRef<{ dx: number; dy: number } | null>(null)
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(() =>
+    store.get<{ x: number; y: number } | null>('rs-tl-pos', null),
+  )
+  const isPhone = () => window.matchMedia('(max-width: 860px)').matches
+  const clampPos = (x: number, y: number) => ({
+    x: Math.min(Math.max(0, x), Math.max(0, window.innerWidth - 120)),
+    y: Math.min(Math.max(0, y), Math.max(0, window.innerHeight - 60)),
+  })
+
+  useEffect(() => {
+    // a saved position may be off screen if the window is now smaller
+    setPos((p) => (p ? clampPos(p.x, p.y) : p))
+  }, [])
+
+  const startDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (isPhone() || (e.target as HTMLElement).closest('button')) return
+    const rect = popRef.current?.getBoundingClientRect()
+    if (!rect) return
+    grab.current = { dx: e.clientX - rect.left, dy: e.clientY - rect.top }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const moveDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (!grab.current) return
+    setPos(clampPos(e.clientX - grab.current.dx, e.clientY - grab.current.dy))
+  }
+  const endDrag = () => {
+    if (!grab.current) return
+    grab.current = null
+    if (pos) store.set('rs-tl-pos', pos)
+  }
+  const resetPos = () => {
+    setPos(null)
+    store.set('rs-tl-pos', null)
+  }
+
   return (
-    <div className="timeline-pop" role="region" aria-label="Timeline">
-      <div className="lists-head">
+    <div
+      className="timeline-pop"
+      role="region"
+      aria-label="Timeline"
+      ref={popRef}
+      style={pos && !isPhone() ? { position: 'fixed', left: pos.x, top: pos.y, right: 'auto' } : undefined}
+    >
+      <div
+        className="lists-head tl-drag"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) resetPos() }}
+        title="Drag to move; double-click to put it back"
+      >
         <div className="tl-tabs" role="tablist">
           {CHARTS.map((c) => (
             <button
