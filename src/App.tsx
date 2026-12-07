@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
+import { chartForBook, nameTarget, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
@@ -170,11 +171,11 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const lists = useLists()
   const [listsOpen, setListsOpen] = useState(false)
   const [tlOpen, setTlOpen] = useState(false)
-  const [tlFocus, setTlFocus] = useState<string | null>(null)
-  // Tapping a king's name in Daniel opens the timeline already pointing at him.
-  const openTimeline = (id: string) => {
+  const [tlFocus, setTlFocus] = useState<Target | null>(null)
+  // Tapping a name in the text (a king, Pilate, a Herod) opens the timeline already pointing at it.
+  const openTimeline = (target: Target) => {
     setListsOpen(false)
-    setTlFocus(id)
+    setTlFocus(target)
     setTlOpen(true)
   }
   const studyingList = lists.lists.find((l) => l.id === lists.studying?.listId)
@@ -217,7 +218,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             <Timeline
               go={go}
               onClose={() => setTlOpen(false)}
-              focusId={tlFocus}
+              focus={tlFocus}
+              defaultChart={chartForBook(books[a.book].abbr, a.book >= OT_BOOKS)}
               near={{ abbr: books[a.book].abbr, lo, hi }}
             />
           )}
@@ -350,7 +352,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                       }}
                     >
                       <sup>{v}</sup>
-                      {books[a.book].abbr === 'Dan' ? linkNames(text, openTimeline) : text}{' '}
+                      {linkNames(text, openTimeline, (n) => nameTarget(books[a.book].abbr, c, n))}{' '}
                     </span>
                   )
                 })}

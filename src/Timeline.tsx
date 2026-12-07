@@ -1,95 +1,144 @@
 import { useEffect, useState, type ReactNode } from 'react'
-import { AXIS_END, AXIS_START, LANES, NAME_LINKS, TIMELINE, type TimelineEntry } from './lib/timeline'
+import { CHARTS, NAME_PATTERN, type Chart, type Target, type TimelineEntry } from './lib/timeline'
 
-const SPAN = AXIS_START - AXIS_END
-const pct = (year: number) => ((AXIS_START - year) / SPAN) * 100
-const TICKS = [600, 550, 500, 450, 400, 350]
-
-/** Wraps the names in a verse of Daniel so tapping one opens the timeline at that king. */
-export function linkNames(text: string, onName: (id: string) => void): ReactNode {
-  const parts = text.split(/\b(Nebuchadnezzar|Belshazzar|Darius|Cyrus|Jehoiakim)\b/)
-  return parts.map((p, i) =>
-    Object.prototype.hasOwnProperty.call(NAME_LINKS, p) ? (
+/** Wraps the names in a verse so tapping one opens the timeline at that person. */
+export function linkNames(
+  text: string,
+  onName: (t: Target) => void,
+  resolve: (name: string) => Target | null,
+): ReactNode {
+  // A global copy of the pattern, split with a capture group: odd positions are the names.
+  const parts = text.split(new RegExp(NAME_PATTERN.source))
+  return parts.map((p, i) => {
+    const target = i % 2 === 1 ? resolve(p) : null
+    if (!target) return p
+    return (
       <span
         key={i}
         className="name-link"
         role="link"
         tabIndex={0}
-        title="See when he lived"
-        onClick={(e) => { e.stopPropagation(); onName(NAME_LINKS[p]) }}
+        title="See when this was"
+        onClick={(e) => { e.stopPropagation(); onName(target) }}
         onKeyDown={(e) => {
           if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault()
             e.stopPropagation()
-            onName(NAME_LINKS[p])
+            onName(target)
           }
         }}
       >
         {p}
       </span>
-    ) : (
-      p
-    ),
-  )
+    )
+  })
 }
 
 export function Timeline({
   go,
   onClose,
-  focusId,
+  focus,
+  defaultChart,
   near,
 }: {
   go: (h: string) => void
   onClose: () => void
-  focusId: string | null
+  focus: Target | null
+  defaultChart: string
   near: { abbr: string; lo: number; hi: number }
 }) {
-  const [openId, setOpenId] = useState<string | null>(focusId)
+  const [chartId, setChartId] = useState(focus?.chart ?? defaultChart)
+  const [openId, setOpenId] = useState<string | null>(focus?.id ?? null)
 
   useEffect(() => {
-    setOpenId(focusId)
-    if (focusId) {
-      // wait a frame so the detail has rendered before scrolling to it
-      requestAnimationFrame(() =>
-        document.getElementById(`tl-${focusId}`)?.scrollIntoView({ block: 'center' }),
-      )
-    }
-  }, [focusId])
+    if (!focus) return
+    setChartId(focus.chart)
+    setOpenId(focus.id)
+    // wait a frame so the chart has rendered before scrolling to the row
+    requestAnimationFrame(() =>
+      document.getElementById(`tl-${focus.id}`)?.scrollIntoView({ block: 'center' }),
+    )
+  }, [focus])
+
+  const chart = CHARTS.find((c) => c.id === chartId) ?? CHARTS[0]
+
+  return (
+    <div className="timeline-pop" role="region" aria-label="Timeline">
+      <div className="lists-head">
+        <div className="tl-tabs" role="tablist">
+          {CHARTS.map((c) => (
+            <button
+              key={c.id}
+              role="tab"
+              aria-selected={c.id === chart.id}
+              className={c.id === chart.id ? 'active' : ''}
+              onClick={() => { setChartId(c.id); setOpenId(null) }}
+            >
+              {c.tab}
+            </button>
+          ))}
+        </div>
+        <button className="search-close" onClick={onClose} aria-label="Close timeline">✕</button>
+      </div>
+      <ChartView chart={chart} openId={openId} setOpenId={setOpenId} go={go} onClose={onClose} near={near} />
+    </div>
+  )
+}
+
+function ChartView({
+  chart,
+  openId,
+  setOpenId,
+  go,
+  onClose,
+  near,
+}: {
+  chart: Chart
+  openId: string | null
+  setOpenId: (id: string | null) => void
+  go: (h: string) => void
+  onClose: () => void
+  near: { abbr: string; lo: number; hi: number }
+}) {
+  const { start: axisStart, end: axisEnd, ticks } = chart.axis
+  const pct = (year: number) => Math.min(100, Math.max(0, ((year - axisStart) / (axisEnd - axisStart)) * 100))
 
   const isNear = (e: TimelineEntry) =>
+    (e.books?.includes(near.abbr) ?? false) ||
     e.refs.some((ref) => {
       const [abbr, ch] = ref.hash.slice(1).split('.')
       return abbr === near.abbr && Number(ch) >= near.lo && Number(ch) <= near.hi
     })
 
-  return (
-    <div className="timeline-pop" role="region" aria-label="Timeline">
-      <div className="lists-head">
-        <strong>Timeline</strong>
-        <button className="search-close" onClick={onClose} aria-label="Close timeline">✕</button>
-      </div>
-      <p className="tl-intro">
-        Dates are BC and approximate; scholars differ by a year or two. Rows for the chapters you are reading are marked.
-      </p>
+  const grid = (
+    <>
+      {ticks.map((t) => (
+        <span key={t.year} className="tl-gridline" style={{ left: `${pct(t.year)}%` }} />
+      ))}
+    </>
+  )
 
+  return (
+    <>
+      <p className="tl-intro">{chart.intro}</p>
       <div className="tl-scroll">
         <div className="tl-chart">
           <div className="tl-row tl-axis">
             <span className="tl-label" />
             <span className="tl-track">
-              {TICKS.map((t) => (
-                <span key={t} className="tl-tick" style={{ left: `${pct(t)}%` }}>{t}</span>
+              {ticks.map((t) => (
+                <span key={t.year} className="tl-tick" style={{ left: `${pct(t.year)}%` }}>{t.label}</span>
               ))}
             </span>
           </div>
 
-          {LANES.map((lane) => (
+          {chart.lanes.map((lane) => (
             <section key={lane.id} className="tl-lane">
               <h4>{lane.title}</h4>
-              {TIMELINE.filter((e) => e.lane === lane.id).map((e) => {
+              {chart.entries.filter((e) => e.lane === lane.id).map((e) => {
                 const open = openId === e.id
                 const left = pct(e.start)
-                const width = e.end ? Math.max(pct(e.end) - pct(e.start), 0.8) : 0
+                const width = e.end ? Math.max(pct(e.end) - left, 0.8) : 0
                 return (
                   <div key={e.id} id={`tl-${e.id}`} className={`tl-item${isNear(e) ? ' near' : ''}${open ? ' open' : ''}`}>
                     <button className="tl-row" onClick={() => setOpenId(open ? null : e.id)} aria-expanded={open}>
@@ -98,6 +147,7 @@ export function Timeline({
                         <small>{e.dates}</small>
                       </span>
                       <span className="tl-track">
+                        {grid}
                         {e.end ? (
                           <span
                             className={`tl-bar lane-${e.lane}${e.uncertain ? ' uncertain' : ''}`}
@@ -111,17 +161,19 @@ export function Timeline({
                     {open && (
                       <div className="tl-detail">
                         <p>{e.note}</p>
-                        <p className="tl-refs">
-                          {e.refs.map((ref) => (
-                            <a
-                              key={ref.hash + ref.label}
-                              href={ref.hash}
-                              onClick={(ev) => { ev.preventDefault(); go(ref.hash); onClose() }}
-                            >
-                              {ref.label}
-                            </a>
-                          ))}
-                        </p>
+                        {e.refs.length > 0 && (
+                          <p className="tl-refs">
+                            {e.refs.map((ref) => (
+                              <a
+                                key={ref.hash + ref.label}
+                                href={ref.hash}
+                                onClick={(ev) => { ev.preventDefault(); go(ref.hash); onClose() }}
+                              >
+                                {ref.label}
+                              </a>
+                            ))}
+                          </p>
+                        )}
                       </div>
                     )}
                   </div>
@@ -131,6 +183,6 @@ export function Timeline({
           ))}
         </div>
       </div>
-    </div>
+    </>
   )
 }

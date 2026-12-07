@@ -297,8 +297,6 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-label small { color: var(--muted); font-size: .72rem; }
 .tl-track {
   position: relative; height: 1.1rem;
-  background-image: linear-gradient(to right, var(--line) 1px, transparent 1px);
-  background-size: 15.1515% 100%;
 }
 .tl-axis { margin-bottom: .1rem; }
 .tl-axis .tl-track { height: 1rem; background: none; }
@@ -323,3 +321,16 @@ button.tl-row:hover { background: var(--accent-soft); }
     border-radius: 14px 14px 0 0; border-width: 1px 0 0;
   }
 }
+
+.tl-gridline { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.tl-bar.lane-Rome { background: #7a3b2e; }
+.tl-bar.lane-Judea { background: #8a6d3b; }
+.tl-bar.lane-Church { background: #3f6b8a; }
+.tl-bar.lane-Books { background: #5d7a4a; }
+.tl-tabs { display: flex; gap: .3rem; flex-wrap: wrap; }
+.tl-tabs button {
+  padding: .25rem .7rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
+  color: var(--accent); cursor: pointer; font: inherit; font-size: .85rem;
+}
+.tl-tabs button.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.tl-tabs button:not(.active):hover { border-color: var(--accent); }
