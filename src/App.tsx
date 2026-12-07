@@ -55,8 +55,6 @@ export default function App() {
 function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: string) => void }) {
   const { books } = data
   const pos = useMemo(() => hashToPos(books, hash), [books, hash])
-  const chapters = books[pos.book].chapters
-  const verses = chapters[pos.chapter - 1]
 
   useEffect(() => {
     document.title = `${books[pos.book].name} ${pos.chapter} · Revelation Study`
@@ -90,13 +88,31 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     })
   }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Optionally read the neighbouring chapters in one continuous scroll. The "anchor" is the
+  // chapter you navigated to; clicking a verse in a neighbour doesn't move the view.
+  const [before, setBefore] = useState<boolean>(() => store.get('rs-before', false))
+  const [after, setAfter] = useState<boolean>(() => store.get('rs-after', false))
+  useEffect(() => { store.set('rs-before', before) }, [before])
+  useEffect(() => { store.set('rs-after', after) }, [after])
+  const [anchor, setAnchor] = useState({ book: pos.book, chapter: pos.chapter })
+  const windowOf = (an: { book: number; chapter: number }) => ({
+    lo: Math.max(1, an.chapter - (before ? 1 : 0)),
+    hi: Math.min(books[an.book].chapters.length, an.chapter + (after ? 1 : 0)),
+  })
+  const anchorWin = windowOf(anchor)
+  const inWindow = anchor.book === pos.book && pos.chapter >= anchorWin.lo && pos.chapter <= anchorWin.hi
+  const a = inWindow ? anchor : { book: pos.book, chapter: pos.chapter }
+  if (!inWindow) setAnchor(a)
+  const { lo, hi } = windowOf(a)
+  const chapters = books[a.book].chapters
+
   const panelRef = useRef<HTMLElement>(null)
   const readingRef = useRef<HTMLElement>(null)
 
-  // On wide screens the chapter scrolls inside its own box; start each chapter at the top.
+  // On wide screens the text scrolls inside its own box; start at the top when the view changes.
   useEffect(() => {
     readingRef.current?.scrollTo({ top: 0 })
-  }, [pos.book, pos.chapter])
+  }, [a.book, a.chapter, before, after]) // eslint-disable-line react-hooks/exhaustive-deps
 
   // The header and trail stay pinned while you read; the side panel sits just below them.
   const headRef = useRef<HTMLDivElement>(null)
@@ -114,22 +130,38 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   // visible above it, and start each verse's panel at the top.
   useEffect(() => {
     panelRef.current?.scrollTo({ top: 0 })
-    if (!activeKey || !window.matchMedia('(max-width: 860px)').matches) return
-    const el = document.getElementById(`v-${pos.verse}`)
-    if (el && el.getBoundingClientRect().bottom > window.innerHeight * 0.42) {
+    if (!activeKey) return
+    const el = document.getElementById(`v-${pos.chapter}-${pos.verse}`)
+    if (!el) return
+    if (!window.matchMedia('(max-width: 860px)').matches) {
+      el.scrollIntoView({ block: 'nearest' })
+    } else if (el.getBoundingClientRect().bottom > window.innerHeight * 0.42) {
       el.scrollIntoView({ block: 'start' })
     }
   }, [activeKey]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const navigate = (book: number, chapter: number, verse?: number | null) =>
     go(posToHash(books, { book, chapter, verse }))
+  // Moving to a chapter (as opposed to clicking a verse) re-centres the continuous view there.
+  const goChapter = (book: number, chapter: number) => {
+    setAnchor({ book, chapter })
+    navigate(book, chapter)
+  }
 
-  const prev = pos.chapter > 1
-    ? [pos.book, pos.chapter - 1]
-    : pos.book > 0 ? [pos.book - 1, books[pos.book - 1].chapters.length] : null
-  const next = pos.chapter < chapters.length
-    ? [pos.book, pos.chapter + 1]
-    : pos.book < books.length - 1 ? [pos.book + 1, 1] : null
+  const prev = a.chapter > 1
+    ? [a.book, a.chapter - 1]
+    : a.book > 0 ? [a.book - 1, books[a.book - 1].chapters.length] : null
+  const next = a.chapter < chapters.length
+    ? [a.book, a.chapter + 1]
+    : a.book < books.length - 1 ? [a.book + 1, 1] : null
+
+  // Buttons at the bottom step the whole view by one chapter: [book, chapter shown, anchor to move to].
+  const prevEdge: [number, number, number] | null = lo > 1
+    ? [a.book, lo - 1, a.chapter - 1]
+    : a.book > 0 ? [a.book - 1, books[a.book - 1].chapters.length, books[a.book - 1].chapters.length] : null
+  const nextEdge: [number, number, number] | null = hi < chapters.length
+    ? [a.book, hi + 1, a.chapter + 1]
+    : a.book < books.length - 1 ? [a.book + 1, 1, 1] : null
 
   const lists = useLists()
   const [listsOpen, setListsOpen] = useState(false)
@@ -158,10 +190,10 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           {listsOpen && <ListsPanel api={lists} go={go} onClose={() => setListsOpen(false)} />}
         </div>
         <div className="nav">
-          <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
+          <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
           <select
-            value={pos.book}
-            onChange={(e) => navigate(Number(e.target.value), 1)}
+            value={a.book}
+            onChange={(e) => goChapter(Number(e.target.value), 1)}
             aria-label="Book"
           >
             <optgroup label="Old Testament">
@@ -172,13 +204,13 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             </optgroup>
           </select>
           <select
-            value={pos.chapter}
-            onChange={(e) => navigate(pos.book, Number(e.target.value))}
+            value={a.chapter}
+            onChange={(e) => goChapter(a.book, Number(e.target.value))}
             aria-label="Chapter"
           >
             {chapters.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
           </select>
-          <button disabled={!next} onClick={() => next && navigate(next[0], next[1])} aria-label="Next chapter">›</button>
+          <button disabled={!next} onClick={() => next && goChapter(next[0], next[1])} aria-label="Next chapter">›</button>
         </div>
       </header>
 
@@ -202,7 +234,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           <button
             className="trail-clear"
             title="Forget the trail and go back to Revelation 1"
-            onClick={() => { setTrail([]); navigate(REVELATION, 1) }}
+            onClick={() => { setTrail([]); goChapter(REVELATION, 1) }}
           >
             Start over
           </button>
@@ -226,43 +258,58 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
       <main className={`layout${shownPos ? ' sheet-open' : ''}`}>
         <section ref={readingRef} className="reading" aria-label="Chapter text">
-          <h2>{books[pos.book].name} {pos.chapter}</h2>
-          <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
-          <div>
-            {verses.map((text, i) => {
-              const v = i + 1
-              if (!text) return null
-              const selected = pos.verse === v
-              const toggle = () => {
-                if (selected) setPanelPos(null)
-                navigate(pos.book, pos.chapter, selected ? null : v)
-              }
-              return (
-                <span
-                  key={v}
-                  id={`v-${v}`}
-                  className={`verse${selected ? ' selected' : ''}`}
-                  role="button"
-                  tabIndex={0}
-                  onClick={toggle}
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter' || e.key === ' ') {
-                      e.preventDefault()
-                      toggle()
-                    }
-                  }}
-                >
-                  <sup>{v}</sup>{text}{' '}
-                </span>
-              )
-            })}
+          <div className="reading-opts">
+            <span>Read with:</span>
+            <label>
+              <input type="checkbox" checked={before} onChange={(e) => setBefore(e.target.checked)} />
+              chapter before
+            </label>
+            <label>
+              <input type="checkbox" checked={after} onChange={(e) => setAfter(e.target.checked)} />
+              chapter after
+            </label>
           </div>
+          <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
+          {Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((c) => (
+            <div key={c} className="chapter-block">
+              <h2>{books[a.book].name} {c}</h2>
+              <div>
+                {chapters[c - 1].map((text, i) => {
+                  const v = i + 1
+                  if (!text) return null
+                  const selected = pos.chapter === c && pos.verse === v
+                  const toggle = () => {
+                    if (selected) setPanelPos(null)
+                    navigate(a.book, c, selected ? null : v)
+                  }
+                  return (
+                    <span
+                      key={v}
+                      id={`v-${c}-${v}`}
+                      className={`verse${selected ? ' selected' : ''}`}
+                      role="button"
+                      tabIndex={0}
+                      onClick={toggle}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault()
+                          toggle()
+                        }
+                      }}
+                    >
+                      <sup>{v}</sup>{text}{' '}
+                    </span>
+                  )
+                })}
+              </div>
+            </div>
+          ))}
           <div className="chapter-nav">
-            <button disabled={!prev} onClick={() => prev && navigate(prev[0], prev[1])}>
-              ‹ {prev ? `${books[prev[0]].name} ${prev[1]}` : 'Previous'}
+            <button disabled={!prevEdge} onClick={() => prevEdge && goChapter(prevEdge[0], prevEdge[2])}>
+              ‹ {prevEdge ? `${books[prevEdge[0]].name} ${prevEdge[1]}` : 'Previous'}
             </button>
-            <button disabled={!next} onClick={() => next && navigate(next[0], next[1])}>
-              {next ? `${books[next[0]].name} ${next[1]}` : 'Next'} ›
+            <button disabled={!nextEdge} onClick={() => nextEdge && goChapter(nextEdge[0], nextEdge[2])}>
+              {nextEdge ? `${books[nextEdge[0]].name} ${nextEdge[1]}` : 'Next'} ›
             </button>
           </div>
         </section>
