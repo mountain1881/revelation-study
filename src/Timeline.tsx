@@ -198,7 +198,7 @@ function ChartView({
                     <button className="tl-row" onClick={() => setOpenId(open ? null : e.id)} aria-expanded={open}>
                       <span className="tl-label">
                         <b>{e.name}</b>
-                        <small>{e.dates}</small>
+                        <small>{e.where ? `${e.where} · ${e.dates}` : e.dates}</small>
                       </span>
                       <span className="tl-track">
                         {grid}

@@ -285,12 +285,12 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
 }
 .tl-intro { margin: 0 0 .6rem; color: var(--muted); font-size: .8rem; }
 .tl-scroll { overflow-x: auto; }
-.tl-chart { min-width: 36rem; }
+.tl-chart { min-width: 40rem; }
 .tl-lane h4 {
   margin: .9rem 0 .2rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted);
   border-bottom: 1px solid var(--line); padding-bottom: .2rem;
 }
-.tl-row { display: grid; grid-template-columns: 11.5rem 1fr; gap: .6rem; align-items: center; width: 100%; }
+.tl-row { display: grid; grid-template-columns: 14rem 1fr; gap: .6rem; align-items: center; width: 100%; }
 button.tl-row { background: none; border: none; text-align: left; padding: .3rem .2rem; cursor: pointer; font: inherit; color: var(--ink); border-radius: 6px; }
 button.tl-row:hover { background: var(--accent-soft); }
 .tl-label { display: flex; flex-direction: column; line-height: 1.25; }
