@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
@@ -74,6 +74,24 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     if (pos.verse) setPanelPos({ book: pos.book, chapter: pos.chapter, verse: pos.verse })
   }, [pos.book, pos.chapter, pos.verse])
   const shownPos = pos.verse ? { book: pos.book, chapter: pos.chapter, verse: pos.verse } : panelPos
+  // In expanded reading the cross-references sit in a bottom panel you can resize and minimize.
+  const [sheetH, setSheetH] = useState<number>(() => Math.min(80, Math.max(15, Number(store.get('rs-sheet-h', 40)) || 40)))
+  const [minimized, setMinimized] = useState(false)
+  useEffect(() => { setMinimized(false) }, [activeKey]) // picking a verse brings the panel back
+  const dragSheet = (e: PointerEvent<HTMLDivElement>) => {
+    const move = (ev: globalThis.PointerEvent) => {
+      const pct = ((window.innerHeight - ev.clientY) / window.innerHeight) * 100
+      setSheetH(Math.min(80, Math.max(15, Math.round(pct))))
+    }
+    const up = () => {
+      window.removeEventListener('pointermove', move)
+      window.removeEventListener('pointerup', up)
+      setSheetH((h) => { store.set('rs-sheet-h', h); return h })
+    }
+    e.preventDefault()
+    window.addEventListener('pointermove', move)
+    window.addEventListener('pointerup', up)
+  }
   const closePanel = () => {
     setPanelPos(null)
     if (pos.verse) navigate(pos.book, pos.chapter, null)
@@ -299,7 +317,10 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       )}
       </div>
 
-      <main className={`layout${shownPos ? ' sheet-open' : ''}${wide ? ' wide' : ''}`}>
+      <main
+        className={`layout${shownPos ? ' sheet-open' : ''}${wide ? ' wide' : ''}${minimized ? ' sheet-min' : ''}`}
+        style={{ '--sheet-h': `${sheetH}vh` } as CSSProperties}
+      >
         <section ref={readingRef} className="reading" aria-label="Chapter text">
           <div className="reading-opts">
             <span>Also show:</span>
@@ -369,10 +390,27 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </div>
         </section>
 
-        <aside ref={panelRef} className={`panel${shownPos ? ' open' : ''}`} aria-label="Connections">
+        <aside
+          ref={panelRef}
+          className={`panel${shownPos ? ' open' : ''}${minimized ? ' minimized' : ''}`}
+          aria-label="Connections"
+        >
+          {shownPos && (
+            <div className="sheet-grip" onPointerDown={dragSheet} title="Drag to resize" aria-hidden="true" />
+          )}
+          {shownPos && (
+            <button className="panel-restore" onClick={() => setMinimized(false)}>
+              ▲ Cross-references · {books[shownPos.book].name} {shownPos.chapter}:{shownPos.verse}
+            </button>
+          )}
           {shownPos && (
             <button className="panel-close" aria-label="Close cross-references" onClick={closePanel}>
               ✕
+            </button>
+          )}
+          {shownPos && (
+            <button className="panel-min" aria-label="Minimize cross-references" title="Minimize" onClick={() => setMinimized(true)}>
+              ▾
             </button>
           )}
           {shownPos && !pos.verse && (
