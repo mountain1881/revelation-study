@@ -95,6 +95,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const [after, setAfter] = useState<number>(() => Math.min(MAX_EXTRA, Number(store.get('rs-after', 0)) || 0))
   useEffect(() => { store.set('rs-before', before) }, [before])
   useEffect(() => { store.set('rs-after', after) }, [after])
+  const [wide, setWide] = useState<boolean>(() => store.get('rs-wide', false))
+  useEffect(() => { store.set('rs-wide', wide) }, [wide])
   const [anchor, setAnchor] = useState({ book: pos.book, chapter: pos.chapter })
   const windowOf = (an: { book: number; chapter: number }) => ({
     lo: Math.max(1, an.chapter - before),
@@ -265,7 +267,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       )}
       </div>
 
-      <main className={`layout${shownPos ? ' sheet-open' : ''}`}>
+      <main className={`layout${shownPos ? ' sheet-open' : ''}${wide ? ' wide' : ''}`}>
         <section ref={readingRef} className="reading" aria-label="Chapter text">
           <div className="reading-opts">
             <span>Also show:</span>
@@ -281,6 +283,13 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               </select>
               chapters after
             </label>
+            <button
+              className="expand-btn"
+              onClick={() => setWide(!wide)}
+              title={wide ? 'Go back to the side-by-side layout' : 'Let the text fill the screen; cross-references slide up from the bottom'}
+            >
+              {wide ? '⤡ Side by side' : '⤢ Expand'}
+            </button>
           </div>
           <p className="hint">Click a verse to see where else Scripture speaks to it.</p>
           {Array.from({ length: hi - lo + 1 }, (_, k) => lo + k).map((c) => (

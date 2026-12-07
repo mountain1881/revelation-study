@@ -240,3 +240,36 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
 .reading-opts select {
   padding: .15rem .3rem; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--ink); font: inherit;
 }
+
+/* Expanded reading: the text fills the screen and cross-references slide up like on a phone. */
+.expand-btn {
+  margin-left: auto; padding: .2rem .7rem; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--paper); color: var(--accent); cursor: pointer; font: inherit; font-size: .82rem;
+}
+.expand-btn:hover { border-color: var(--accent); }
+@media (max-width: 860px) { .expand-btn { display: none; } }
+
+@media (min-width: 861px) {
+  .layout.wide { grid-template-columns: 1fr; max-width: none; }
+  .layout.wide .reading { padding: 1.5rem max(2rem, calc((100% - 62rem) / 2)); }
+  .layout.wide.sheet-open .reading { max-height: calc(100vh - var(--head-h, 5.5rem) - 55vh - 1rem); }
+  .layout.wide .panel {
+    position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 3;
+    width: min(62rem, 100%); margin: 0 auto;
+    height: 55vh; max-height: none; border-radius: 14px 14px 0 0;
+    border-width: 1px 1px 0; box-shadow: 0 -4px 18px rgba(0,0,0,.18);
+    transform: translateY(105%); transition: transform .22s ease, visibility .22s;
+    visibility: hidden; padding-top: 1.6rem;
+  }
+  .layout.wide .panel.open { transform: none; visibility: visible; }
+  .layout.wide .panel::before {
+    content: ''; position: absolute; top: .5rem; left: 50%; width: 2.5rem; height: 4px;
+    margin-left: -1.25rem; border-radius: 2px; background: var(--line);
+  }
+  .layout.wide .panel-close {
+    display: block; position: sticky; top: 0; float: right; z-index: 1; margin: -.6rem -.4rem 0 0;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 50%;
+    width: 2rem; height: 2rem; cursor: pointer; color: var(--muted); font-size: .9rem;
+  }
+  .layout.wide .panel h3 { padding-right: 2.5rem; }
+}
