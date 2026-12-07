@@ -377,3 +377,7 @@ button.tl-row:hover { background: var(--accent-soft); }
   }
   .layout.wide .panel.minimized .panel-restore:hover { background: var(--accent-soft); }
 }
+.tl-bar.lane-BLaw { background: #8a6d3b; }
+.tl-bar.lane-BHistory { background: #3f6b8a; }
+.tl-bar.lane-BPoetry { background: #7a4a7a; }
+.tl-bar.lane-BProphets { background: #5d7a4a; }
