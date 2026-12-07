@@ -203,7 +203,7 @@ function ChartView({
                       <span className="tl-track">
                         {grid}
                         {e.undated ? (
-                          <span className="tl-undated">order only</span>
+                          <span className="tl-undated">no agreed date</span>
                         ) : e.end ? (
                           <span
                             className={`tl-bar lane-${e.lane}${e.uncertain ? ' uncertain' : ''}`}
