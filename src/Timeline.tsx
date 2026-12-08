@@ -151,7 +151,7 @@ export function Timeline({
             </button>
           ))}
         </div>
-        <a className="tl-full" href="#chart" title="Open every chart on one full page">Full page ↗</a>
+        <a className="tl-full" href="#chart" onClick={() => store.set("rs-wc-start", chart.id)} title="Open every chart on one full page">Full page ↗</a>
         <button className="search-close" onClick={onClose} aria-label="Close timeline">✕</button>
       </div>
       <ChartView chart={chart} openId={openId} setOpenId={setOpenId} go={go} onClose={onClose} near={near} />

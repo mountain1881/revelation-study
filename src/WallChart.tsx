@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
 import { CHARTS, type TimelineEntry } from './lib/timeline'
 
@@ -53,8 +53,17 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     if (cur) setActive(cur)
   }
 
+  // Opened from the timeline box: start at the chart you were looking at.
+  useEffect(() => {
+    const start = store.get<string>("rs-wc-start", "")
+    if (!start) return
+    store.set("rs-wc-start", "")
+    jump(start, false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
   // A tab takes you to that chart: down to its section and across to the years it covers.
-  const jump = (id: string) => {
+  const jump = (id: string, smooth = true) => {
     const el = scroller.current
     const sec = document.getElementById('wc-sec-' + id)
     const chart = CHARTS.find((c) => c.id === id)
@@ -62,7 +71,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     el.scrollTo({
       top: sec.offsetTop - 28,
       left: Math.max(0, (chart.axis.start - MIN_YEAR) * ppy - 20),
-      behavior: 'smooth',
+      behavior: smooth ? 'smooth' : 'auto',
     })
     setActive(id)
   }
