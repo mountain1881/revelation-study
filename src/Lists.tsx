@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react'
+import { store } from './lib/store'
 import type { Item, List, ListsApi } from './listsStore'
 
 function copyText(text: string) {
@@ -17,7 +18,7 @@ function copyText(text: string) {
 }
 
 const listAsText = (l: List) =>
-  [l.name, ...l.items.map((i, n) => `${n + 1}. ${i.name || i.ref} (${i.ref})${i.note ? ` - ${i.note}` : ''}`)].join('\n')
+  [l.name, ...(l.note ? [l.note] : []), ...l.items.map((i, n) => `${n + 1}. ${i.name || i.ref} (${i.ref})${i.note ? ` - ${i.note}` : ''}`)].join('\n')
 
 export function ListsPanel({
   api,
@@ -107,6 +108,7 @@ export function ListsPanel({
 function ListView({ list, api, go }: { list: List; api: ListsApi; go: (h: string) => void }) {
   const [open, setOpen] = useState(true)
   const [copied, setCopied] = useState(false)
+  const [editingNote, setEditingNote] = useState(false)
 
   const rename = () => {
     const n = window.prompt('Rename list', list.name)?.trim()
@@ -126,10 +128,27 @@ function ListView({ list, api, go }: { list: List; api: ListsApi; go: (h: string
           <button onClick={() => { copyText(listAsText(list)); setCopied(true); setTimeout(() => setCopied(false), 1500) }}>
             {copied ? 'Copied ✓' : 'Copy as text'}
           </button>
+          <button onClick={() => setEditingNote(!editingNote)}>{list.note ? 'Notes' : 'Add notes'}</button>
           <button onClick={rename}>Rename</button>
           <button onClick={remove}>Delete</button>
         </span>
       </div>
+      {open && editingNote && (
+        <div className="list-note-edit">
+          <textarea
+            className="note-box"
+            rows={6}
+            maxLength={20000}
+            autoFocus
+            value={list.note ?? ''}
+            onChange={(e) => api.setListNote(list.id, e.target.value)}
+            placeholder="Notes for this whole list. You can paste as much as you like."
+            aria-label={`Notes for ${list.name}`}
+          />
+          <button onClick={() => setEditingNote(false)}>Done</button>
+        </div>
+      )}
+      {open && !editingNote && list.note && <div className="item-note-full list-note">{list.note}</div>}
       {open && (
         <ol className="items">
           {list.items.length === 0 && <li className="empty">Empty. Add verses with "+ Add to list".</li>}
@@ -196,6 +215,7 @@ function ItemRow({
           onClick={() => {
             if (isStudying) return api.clearStudying()
             api.setStudying(list.id, item.id)
+            store.set("rs-wc-list", list.id) // the full-page chart opens on this list
             go(item.hash) // marking it also takes you there
           }}
           title={isStudying ? 'Stop marking this as the one you are studying' : 'Mark as the one you are studying now'}

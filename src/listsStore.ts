@@ -10,7 +10,7 @@ export type Item = {
   name: string // what you call it, e.g. "Scarlet beast"
   note: string
 }
-export type List = { id: string; name: string; items: Item[] }
+export type List = { id: string; name: string; note?: string; items: Item[] }
 type State = { lists: List[]; studying: { listId: string; itemId: string } | null }
 
 export type ListsApi = {
@@ -18,6 +18,7 @@ export type ListsApi = {
   studying: State['studying']
   addList: (name: string) => string
   renameList: (id: string, name: string) => void
+  setListNote: (id: string, note: string) => void
   deleteList: (id: string) => void
   addItem: (listId: string, item: Omit<Item, 'id'>) => void
   updateItem: (listId: string, itemId: string, patch: Partial<Pick<Item, 'name' | 'note'>>) => void
@@ -57,7 +58,7 @@ function readFile(text: string): State | null {
         note: str(it.note, 20000),
       })
     }
-    lists.push({ id: str(raw.id, 40) || uid(), name: str(raw.name, 200) || 'Imported list', items })
+    lists.push({ id: str(raw.id, 40) || uid(), name: str(raw.name, 200) || 'Imported list', note: str(raw.note, 20000), items })
   }
   const st = d.studying as { listId?: unknown; itemId?: unknown } | null
   const studying = st && typeof st.listId === 'string' && typeof st.itemId === 'string' ? { listId: st.listId, itemId: st.itemId } : null
@@ -91,6 +92,7 @@ export function useLists(): ListsApi {
         return id
       },
       renameList: (id, name) => mapList(id, (l) => ({ ...l, name })),
+      setListNote: (id, note) => mapList(id, (l) => ({ ...l, note })),
       deleteList: (id) =>
         setState((s) => ({
           lists: s.lists.filter((l) => l.id !== id),
@@ -130,6 +132,7 @@ export function useLists(): ListsApi {
             addedLists++
             addedItems += incoming.items.length
           } else {
+            if (!mine.note && incoming.note) mine.note = incoming.note
             for (const it of incoming.items) {
               if (!mine.items.some((x) => x.id === it.id)) {
                 mine.items.push(it)

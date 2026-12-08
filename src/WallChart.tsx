@@ -1,6 +1,8 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
 import { CHARTS, type TimelineEntry } from './lib/timeline'
+import { useLists } from './listsStore'
+import WallNotes from './WallNotes'
 
 // A full-page wall chart: every chart on one canvas, scrolled sideways through time.
 // It reads the same data as the Timeline box, so the two never disagree.
@@ -37,6 +39,12 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const [ppy, setPpy] = useState<number>(() => Math.min(8, Math.max(0.3, Number(store.get('rs-wc-zoom', 1)) || 1)))
   const [hidden, setHidden] = useState<string[]>(() => store.get<string[]>('rs-wc-hidden', []))
   const [openId, setOpenId] = useState<string | null>(null)
+  const lists = useLists()
+  const [notesOpen, setNotesOpen] = useState<boolean>(() => store.get('rs-wc-notes', false))
+  const showNotes = (on: boolean) => {
+    setNotesOpen(on)
+    store.set('rs-wc-notes', on)
+  }
   const scroller = useRef<HTMLDivElement>(null)
   const centre = useRef<number | null>(null)
   const [active, setActive] = useState<string>(CHARTS[0].id)
@@ -134,6 +142,9 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
         </div>
         <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>
+        <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
+          {notesOpen ? 'Hide notes' : 'My notes'}
+        </button>
         <button className="wc-print" onClick={() => window.print()}>Print</button>
         <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
           {CHARTS.filter((c) => !hidden.includes(c.id)).map((c) => (
@@ -218,12 +229,27 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
         </div>
       </div>
 
+      {notesOpen && <WallNotes api={lists} go={go} onClose={() => showNotes(false)} />}
+
       {open && (
         <aside className="wc-detail" role="dialog" aria-label={open.name}>
           <button className="wc-x" aria-label="Close" onClick={() => setOpenId(null)}>✕</button>
           <h2>{open.name}</h2>
           <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
           <p>{open.note}</p>
+          <button
+            className="wc-addnote"
+            onClick={() => {
+              const id = lists.lists.find((l) => l.id === store.get<string>('rs-wc-list', ''))?.id ?? lists.studying?.listId ?? lists.lists[0]?.id ?? lists.addList('My notes')
+              const line = `• ${open.name}: ${open.dates}${open.where ? ' · ' + open.where : ''}`
+              const current = lists.lists.find((l) => l.id === id)?.note ?? ''
+              lists.setListNote(id, current ? current.replace(/\s+$/, '') + '\n' + line : line)
+              store.set('rs-wc-list', id)
+              showNotes(true)
+            }}
+          >
+            + Add to my notes
+          </button>
           {open.refs.length > 0 && (
             <p className="tl-refs">
               {open.refs.map((ref) => (

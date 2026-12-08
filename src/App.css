@@ -480,3 +480,27 @@ button.tl-row:hover { background: var(--accent-soft); }
   border-radius: 0 6px 6px 0; font-family: system-ui, sans-serif; font-size: .85rem; line-height: 1.45;
   white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow-y: auto;
 }
+
+/* Notes for a whole list, and the notes panel on the wall chart */
+.list-note-edit { display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; margin: .3rem 0 .3rem; }
+.list-note-edit button { font: inherit; font-size: .78rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; color: var(--ink); }
+.list-note { margin: .4rem 0 .2rem; }
+.wc-notes {
+  position: fixed; top: 4.2rem; right: 1rem; z-index: 9; width: min(25rem, calc(100vw - 2rem));
+  max-height: calc(100vh - 5.4rem); overflow-y: auto; background: var(--paper); border: 1px solid var(--line);
+  border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.25); padding: .7rem .9rem 1rem;
+  display: flex; flex-direction: column; gap: .45rem; font-family: system-ui, sans-serif; font-size: .85rem;
+}
+.wc-notes-head { display: flex; justify-content: space-between; align-items: center; }
+.wc-notes-head .wc-x { position: static; }
+.wc-notes-pick { display: flex; align-items: center; gap: .5rem; }
+.wc-notes-pick select, .wc-notes-new input { flex: 1; min-width: 0; font: inherit; padding: .3rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); }
+.wc-notes-new { display: flex; gap: .4rem; }
+.wc-notes-new button, .wc-addnote { font: inherit; font-size: .8rem; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .6rem; cursor: pointer; color: var(--ink); }
+.wc-addnote { margin: .2rem 0 .4rem; border-color: var(--accent); color: var(--accent); }
+.wc-notes-label { color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; margin-top: .3rem; }
+.wc-notes-now { margin: 0; }
+.wc-notes-item a { text-decoration: none; color: var(--accent); }
+.wc-notes-item a span { color: var(--muted); }
+.wc-notes-item .note-box { margin-top: .2rem; }
+@media print { .wc-notes { display: none; } }
