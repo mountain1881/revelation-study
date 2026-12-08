@@ -438,3 +438,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-hidden-label { color: var(--muted); font-size: .75rem; margin-left: .5rem; align-self: center; }
 .wc-chips .wc-restore { border-style: dashed; color: var(--muted); }
 .wc-hide { margin-left: .6rem; font: inherit; font-size: .7rem; text-transform: none; letter-spacing: 0; background: none; border: none; color: var(--muted); cursor: pointer; text-decoration: underline; }
+
+.tl-bar.lane-RRome { background: #7a3b2e; }
+.tl-bar.lane-REvents { background: #3f6b8a; }
+.tl-bar.lane-RBook { background: #5d7a4a; }
+.tl-bar.lane-RChurches { background: #8a6d3b; }
+.tl-bar.lane-RSeq { background: #7a4a7a; }
