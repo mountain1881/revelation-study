@@ -2528,7 +2528,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 2:41–43",
-      note: "A divided kingdom, partly strong and partly brittle, whose rulers \"mix with one another in marriage but will not hold together.\" Readers differ on what this stands for.",
+      note: "A divided kingdom, partly strong and partly brittle, whose rulers \"mix with one another in marriage but will not hold together.\" Readers who take the legs as Rome read the feet as Rome divided into later kingdoms (many historicists), as Rome in decline (many amillennial readers), or as a revived Rome or group of ten nations still ahead (dispensationalists and other futurists). Readers who take the legs as Greece read the feet as the Ptolemies and Seleucids, and match the marriages to alliances like Daniel 11:6.",
       refs: [r("Daniel 2:41", 'Dan', 2, 41), r("Daniel 2:43", 'Dan', 2, 43)],
     },
     {
