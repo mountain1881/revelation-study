@@ -82,7 +82,7 @@ export function Timeline({
   }, [])
 
   const startDrag = (e: PointerEvent<HTMLDivElement>) => {
-    if (isPhone() || (e.target as HTMLElement).closest('button')) return
+    if (isPhone() || (e.target as HTMLElement).closest('button, a')) return
     const rect = popRef.current?.getBoundingClientRect()
     if (!rect) return
     grab.current = { dx: e.clientX - rect.left, dy: e.clientY - rect.top }
@@ -132,6 +132,7 @@ export function Timeline({
             </button>
           ))}
         </div>
+        <a className="tl-full" href="#chart" title="Open every chart on one full page">Full page ↗</a>
         <button className="search-close" onClick={onClose} aria-label="Close timeline">✕</button>
       </div>
       <ChartView chart={chart} openId={openId} setOpenId={setOpenId} go={go} onClose={onClose} near={near} />

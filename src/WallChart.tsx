@@ -1,0 +1,187 @@
+import { useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { store } from './lib/store'
+import { CHARTS, type TimelineEntry } from './lib/timeline'
+
+// A full-page wall chart: every chart on one canvas, scrolled sideways through time.
+// It reads the same data as the Timeline box, so the two never disagree.
+
+const MIN_YEAR = -2200
+const MAX_YEAR = 120
+const ROW_H = 30
+const GAP = 6
+
+const yearLabel = (y: number) => (y < 0 ? `${-y} BC` : y === 0 ? '1 BC' : `AD ${y}`)
+
+/** Rough width of a label in pixels, used to keep neighbouring labels from colliding. */
+const labelWidth = (name: string) => name.length * 6.4 + 8
+
+type Placed = { e: TimelineEntry; x: number; w: number; row: number }
+
+function pack(entries: TimelineEntry[], ppy: number): { placed: Placed[]; rows: number } {
+  const dated = entries.filter((e) => !e.undated).sort((a, b) => a.start - b.start)
+  const ends: number[] = []
+  const placed: Placed[] = []
+  for (const e of dated) {
+    const x = (e.start - MIN_YEAR) * ppy
+    const bar = e.end ? Math.max((e.end - e.start) * ppy, 6) : 8
+    const w = Math.max(bar, labelWidth(e.name))
+    let row = ends.findIndex((end) => end + GAP <= x)
+    if (row < 0) { row = ends.length; ends.push(0) }
+    ends[row] = x + w
+    placed.push({ e, x, w: bar, row })
+  }
+  return { placed, rows: Math.max(ends.length, 1) }
+}
+
+export default function WallChart({ go }: { go: (h: string) => void }) {
+  const [ppy, setPpy] = useState<number>(() => Math.min(8, Math.max(0.3, Number(store.get('rs-wc-zoom', 1)) || 1)))
+  const [hidden, setHidden] = useState<string[]>(() => store.get<string[]>('rs-wc-hidden', []))
+  const [openId, setOpenId] = useState<string | null>(null)
+  const scroller = useRef<HTMLDivElement>(null)
+  const centre = useRef<number | null>(null)
+
+  const setZoom = (next: number) => {
+    const el = scroller.current
+    if (el) centre.current = MIN_YEAR + (el.scrollLeft + el.clientWidth / 2) / ppy
+    const z = Math.min(8, Math.max(0.3, Math.round(next * 100) / 100))
+    setPpy(z)
+    store.set('rs-wc-zoom', z)
+  }
+  // keep the same years in the middle of the screen after zooming
+  useLayoutEffect(() => {
+    const el = scroller.current
+    if (el && centre.current !== null) {
+      el.scrollLeft = (centre.current - MIN_YEAR) * ppy - el.clientWidth / 2
+      centre.current = null
+    }
+  }, [ppy])
+
+  const toggle = (id: string) => {
+    const next = hidden.includes(id) ? hidden.filter((h) => h !== id) : [...hidden, id]
+    setHidden(next)
+    store.set('rs-wc-hidden', next)
+  }
+
+  const width = (MAX_YEAR - MIN_YEAR) * ppy
+  const step = ppy < 0.5 ? 200 : ppy < 3 ? 100 : 50
+  const ticks: number[] = []
+  for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) ticks.push(y)
+
+  const groups = useMemo(
+    () =>
+      CHARTS.map((c) => ({
+        chart: c,
+        lanes: c.lanes.map((lane) => {
+          const entries = c.entries.filter((e) => e.lane === lane.id)
+          return { lane, entries, undated: entries.filter((e) => e.undated), ...pack(entries, ppy) }
+        }),
+      })),
+    [ppy],
+  )
+
+  const all = CHARTS.flatMap((c) => c.entries)
+  const open = all.find((e) => e.id === openId) ?? null
+
+  return (
+    <div className="wc">
+      <header className="wc-bar">
+        <a className="wc-back" href={store.get<string>('rs-last', '') || '#Rev.1.1'} onClick={(e) => { e.preventDefault(); go(store.get<string>('rs-last', '') || '#Rev.1.1') }}>
+          ← Back to reading
+        </a>
+        <h1>Wall chart</h1>
+        <div className="wc-zoom" role="group" aria-label="Zoom">
+          <button onClick={() => setZoom(ppy / 1.4)} aria-label="Zoom out">−</button>
+          <input
+            type="range" min={0.3} max={8} step={0.1} value={ppy}
+            onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoom"
+          />
+          <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
+        </div>
+        <button className="wc-print" onClick={() => window.print()}>Print</button>
+        <div className="wc-chips" role="group" aria-label="Show or hide charts">
+          {CHARTS.map((c) => (
+            <button
+              key={c.id}
+              className={hidden.includes(c.id) ? '' : 'on'}
+              aria-pressed={!hidden.includes(c.id)}
+              onClick={() => toggle(c.id)}
+            >
+              {c.tab}
+            </button>
+          ))}
+        </div>
+      </header>
+
+      <div className="wc-scroll" ref={scroller}>
+        <div className="wc-canvas" style={{ width }}>
+          <div className="wc-axis">
+            {ticks.map((y) => (
+              <span key={y} style={{ left: (y - MIN_YEAR) * ppy }}>{yearLabel(y)}</span>
+            ))}
+          </div>
+          <div className="wc-grid">
+            {ticks.map((y) => (
+              <i key={y} style={{ left: (y - MIN_YEAR) * ppy }} />
+            ))}
+          </div>
+
+          {groups.filter((g) => !hidden.includes(g.chart.id)).map(({ chart, lanes }) => (
+            <section key={chart.id} className="wc-group">
+              <h2><span>{chart.title}</span></h2>
+              {lanes.map(({ lane, entries, undated, placed, rows }) => (
+                entries.length === 0 ? null : (
+                  <div key={lane.id} className="wc-lane">
+                    <h3><span>{lane.title}</span></h3>
+                    <div className="wc-rows" style={{ height: rows * ROW_H }}>
+                      {placed.map(({ e, x, w, row }) => (
+                        <button
+                          key={e.id}
+                          className={`wc-item${e.uncertain ? ' uncertain' : ''}${openId === e.id ? ' open' : ''}`}
+                          style={{ left: x, top: row * ROW_H, minWidth: w }}
+                          title={`${e.name} · ${e.dates}`}
+                          onClick={() => setOpenId(openId === e.id ? null : e.id)}
+                        >
+                          <span
+                            className={`wc-fill tl-bar lane-${e.lane}${e.end ? '' : ' dot'}${e.uncertain ? ' uncertain' : ''}`}
+                            style={{ width: e.end ? w : 8 }}
+                          />
+                          <span className="wc-name">{e.name}</span>
+                        </button>
+                      ))}
+                    </div>
+                    {undated.length > 0 && (
+                      <p className="wc-undated">
+                        No agreed date:{' '}
+                        {undated.map((e) => (
+                          <button key={e.id} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{e.name}</button>
+                        ))}
+                      </p>
+                    )}
+                  </div>
+                )
+              ))}
+            </section>
+          ))}
+        </div>
+      </div>
+
+      {open && (
+        <aside className="wc-detail" role="dialog" aria-label={open.name}>
+          <button className="wc-x" aria-label="Close" onClick={() => setOpenId(null)}>✕</button>
+          <h2>{open.name}</h2>
+          <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
+          <p>{open.note}</p>
+          {open.refs.length > 0 && (
+            <p className="tl-refs">
+              {open.refs.map((ref) => (
+                <a key={ref.hash + ref.label} href={ref.hash} onClick={(ev) => { ev.preventDefault(); go(ref.hash) }}>
+                  {ref.label}
+                </a>
+              ))}
+            </p>
+          )}
+        </aside>
+      )}
+    </div>
+  )
+}

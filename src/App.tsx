@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
+import WallChart from './WallChart'
 import { chartForBook, nameTarget, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { useLists, type ListsApi } from './listsStore'
@@ -32,7 +33,7 @@ function useHash(): [string, (h: string) => void] {
     if (last) window.history.replaceState(null, '', last)
     return last
   })
-  useEffect(() => { if (hash) store.set('rs-last', hash) }, [hash])
+  useEffect(() => { if (hash && hash !== '#chart') store.set('rs-last', hash) }, [hash])
   useEffect(() => {
     const on = () => setHash(window.location.hash)
     window.addEventListener('hashchange', on)
@@ -50,6 +51,7 @@ export default function App() {
     loadData().then(setData).catch((e) => setError(String(e)))
   }, [])
 
+  if (hash === '#chart') return <WallChart go={go} />
   if (error) return <p className="status">Could not load the Bible data: {error}</p>
   if (!data) return <p className="status">Loading the Bible…</p>
   return <Reader data={data} hash={hash} go={go} />
