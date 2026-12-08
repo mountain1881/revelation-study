@@ -257,6 +257,7 @@ export function AddToList({
       listLabel = api.lists.find((l) => l.id === choice)?.name ?? 'list'
     }
     api.addItem(id, { ...verse, name: name.trim(), note: note.trim() })
+    store.set('rs-wc-list', id) // the full-page chart follows the list you are adding to
     setAdded(listLabel)
     setOpen(false)
     setName('')

@@ -47,10 +47,19 @@ function GrowBox({
  * The panel can be dragged by its title and resized by its corner. When it is wide enough,
  * the list's own note and its verses sit side by side, so you can read one and write the other.
  */
-export default function WallNotes({ api, go, onClose }: { api: ListsApi; go: (h: string) => void; onClose: () => void }) {
-  const remembered = store.get<string>('rs-wc-list', '')
-  const first = api.studying?.listId ?? api.lists[0]?.id ?? ''
-  const [listId, setListId] = useState(api.lists.some((l) => l.id === remembered) ? remembered : first)
+export default function WallNotes({
+  api,
+  listId,
+  onPick,
+  go,
+  onClose,
+}: {
+  api: ListsApi
+  listId: string
+  onPick: (id: string) => void
+  go: (h: string) => void
+  onClose: () => void
+}) {
   const [newName, setNewName] = useState('')
   const list = api.lists.find((l) => l.id === listId) ?? api.lists[0]
   const studyingItem = list?.items.find((i) => i.id === api.studying?.itemId)
@@ -121,10 +130,7 @@ export default function WallNotes({ api, go, onClose }: { api: ListsApi; go: (h:
     }
   }, [])
 
-  const pick = (id: string) => {
-    setListId(id)
-    store.set('rs-wc-list', id)
-  }
+  const pick = (id: string) => onPick(id)
   const create = () => {
     const n = newName.trim()
     if (!n) return

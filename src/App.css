@@ -519,3 +519,5 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-notes-item { display: flex; flex-direction: column; gap: .15rem; }
 .wc-notes .note-box { resize: vertical; }
 .wc-notes-head { user-select: none; }
+
+.wc-listname { font-size: .8rem; color: var(--muted); max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

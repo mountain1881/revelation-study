@@ -35,11 +35,34 @@ function pack(entries: TimelineEntry[], ppy: number): { placed: Placed[]; rows: 
   return { placed, rows: Math.max(ends.length, 1) }
 }
 
+// Each list remembers its own view: which charts are shown and how far it is zoomed.
+type View = { hidden: string[]; zoom: number }
+const clampZoom = (z: unknown) => Math.min(8, Math.max(0.3, Number(z) || 1))
+
+function loadView(listId: string): View {
+  const all = store.get<Record<string, Partial<View>>>('rs-wc-views', {})
+  const mine = all[listId]
+  if (mine) return { hidden: Array.isArray(mine.hidden) ? mine.hidden : [], zoom: clampZoom(mine.zoom) }
+  // The first time, keep whatever you had before views were kept per list.
+  if (Object.keys(all).length === 0) {
+    return { hidden: store.get<string[]>('rs-wc-hidden', []), zoom: clampZoom(store.get('rs-wc-zoom', 1)) }
+  }
+  return { hidden: [], zoom: 1 }
+}
+function saveView(listId: string, view: View) {
+  store.set('rs-wc-views', { ...store.get<Record<string, View>>('rs-wc-views', {}), [listId]: view })
+}
+
 export default function WallChart({ go }: { go: (h: string) => void }) {
-  const [ppy, setPpy] = useState<number>(() => Math.min(8, Math.max(0.3, Number(store.get('rs-wc-zoom', 1)) || 1)))
-  const [hidden, setHidden] = useState<string[]>(() => store.get<string[]>('rs-wc-hidden', []))
-  const [openId, setOpenId] = useState<string | null>(null)
   const lists = useLists()
+  const [listId, setListId] = useState<string>(() => {
+    const r = store.get<string>('rs-wc-list', '')
+    return lists.lists.some((l) => l.id === r) ? r : (lists.studying?.listId ?? lists.lists[0]?.id ?? '')
+  })
+  const [view0] = useState<View>(() => loadView(listId))
+  const [ppy, setPpy] = useState<number>(view0.zoom)
+  const [hidden, setHidden] = useState<string[]>(view0.hidden)
+  const [openId, setOpenId] = useState<string | null>(null)
   const [notesOpen, setNotesOpen] = useState<boolean>(() => store.get('rs-wc-notes', false))
   const showNotes = (on: boolean) => {
     setNotesOpen(on)
@@ -84,12 +107,25 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     setActive(id)
   }
 
+  // Choosing another list brings back that list's own view (a new list starts fresh).
+  const switchList = (id: string) => {
+    if (id === listId) return
+    const v = loadView(id)
+    setListId(id)
+    store.set('rs-wc-list', id)
+    setHidden(v.hidden)
+    setPpy(v.zoom)
+    setOpenId(null)
+    scroller.current?.scrollTo({ top: 0, left: 0 })
+    setActive(CHARTS[0].id)
+  }
+
   const setZoom = (next: number) => {
     const el = scroller.current
     if (el) centre.current = MIN_YEAR + (el.scrollLeft + el.clientWidth / 2) / ppy
     const z = Math.min(8, Math.max(0.3, Math.round(next * 100) / 100))
     setPpy(z)
-    store.set('rs-wc-zoom', z)
+    saveView(listId, { hidden, zoom: z })
   }
   // keep the same years in the middle of the screen after zooming
   useLayoutEffect(() => {
@@ -103,7 +139,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const toggle = (id: string) => {
     const next = hidden.includes(id) ? hidden.filter((h) => h !== id) : [...hidden, id]
     setHidden(next)
-    store.set('rs-wc-hidden', next)
+    saveView(listId, { hidden: next, zoom: ppy })
   }
 
   const width = (MAX_YEAR - MIN_YEAR) * ppy
@@ -133,6 +169,11 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           ← Back to reading
         </a>
         <h1>Wall chart</h1>
+        {lists.lists.find((l) => l.id === listId) && (
+          <span className="wc-listname" title="The charts you show or hide are remembered for this list">
+            for {lists.lists.find((l) => l.id === listId)?.name}
+          </span>
+        )}
         <div className="wc-zoom" role="group" aria-label="Zoom">
           <button onClick={() => setZoom(ppy / 1.4)} aria-label="Zoom out">−</button>
           <input
@@ -229,7 +270,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
         </div>
       </div>
 
-      {notesOpen && <WallNotes api={lists} go={go} onClose={() => showNotes(false)} />}
+      {notesOpen && <WallNotes api={lists} listId={listId} onPick={switchList} go={go} onClose={() => showNotes(false)} />}
 
       {open && (
         <aside className="wc-detail" role="dialog" aria-label={open.name}>
@@ -240,11 +281,11 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           <button
             className="wc-addnote"
             onClick={() => {
-              const id = lists.lists.find((l) => l.id === store.get<string>('rs-wc-list', ''))?.id ?? lists.studying?.listId ?? lists.lists[0]?.id ?? lists.addList('My notes')
+              const id = lists.lists.find((l) => l.id === listId)?.id ?? lists.lists[0]?.id ?? lists.addList('My notes')
               const line = `• ${open.name}: ${open.dates}${open.where ? ' · ' + open.where : ''}`
               const current = lists.lists.find((l) => l.id === id)?.note ?? ''
               lists.setListNote(id, current ? current.replace(/\s+$/, '') + '\n' + line : line)
-              store.set('rs-wc-list', id)
+              if (id !== listId) switchList(id)
               showNotes(true)
             }}
           >
