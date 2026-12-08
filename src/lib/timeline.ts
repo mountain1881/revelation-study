@@ -3422,13 +3422,13 @@ const revelation: Chart = {
     {
       id: 'v-s-trumpets',
       lane: 'RSeq',
-      name: "The seven trumpets",
+      name: "The seven trumpets, the two witnesses and the beast from the abyss",
       start: 0,
       dates: "order of the text",
       undated: true,
       where: "Revelation 8:2 – 11:19",
-      note: "Judgments on land, sea, rivers and sky, and then the two witnesses. Readers differ on whether these follow the seals in time or retell the same events.",
-      refs: [r("Revelation 8:2", 'Rev', 8, 2), r("Revelation 11:3", 'Rev', 11, 3)],
+      note: "Judgments on land, sea, rivers and sky, and then the two witnesses (11:3–13). When they finish their testimony, the beast that comes up out of the abyss makes war on them and kills them (11:7), the first time the beast appears in the book. Readers differ on whether these follow the seals in time or retell the same events.",
+      refs: [r("Revelation 8:2", 'Rev', 8, 2), r("Revelation 11:3", 'Rev', 11, 3), r("Revelation 11:7", 'Rev', 11, 7)],
     },
     {
       id: 'v-s-woman',
