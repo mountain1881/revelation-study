@@ -504,3 +504,18 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-notes-item a span { color: var(--muted); }
 .wc-notes-item .note-box { margin-top: .2rem; }
 @media print { .wc-notes { display: none; } }
+
+/* The notes panel can be moved, resized by its corner, and reads in two columns when wide */
+@media (min-width: 861px) {
+  .wc-notes {
+    resize: both; overflow: auto; min-width: 19rem; min-height: 11rem;
+    max-width: calc(100vw - .6rem);
+  }
+  .wc-notes-head { cursor: move; touch-action: none; position: sticky; top: -.7rem; background: var(--paper); z-index: 1; padding: .3rem 0; margin-top: -.3rem; }
+}
+.wc-notes-top { display: flex; flex-direction: column; gap: .45rem; }
+.wc-notes-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr)); gap: .6rem 1rem; align-items: start; }
+.wc-notes-cols section { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.wc-notes-item { display: flex; flex-direction: column; gap: .15rem; }
+.wc-notes .note-box { resize: vertical; }
+.wc-notes-head { user-select: none; }
