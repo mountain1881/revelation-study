@@ -545,3 +545,6 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-RP5 { background: #26221d; }
 .tl-bar.lane-RPT { background: #8a6a1e; }
 .tl-pick { font: inherit; font-size: .85rem; padding: .25rem .4rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); max-width: 14rem; }
+
+/* On the prophecy charts a dashed line is drawn as real dashes, so it is easy to tell from a solid one. */
+.tl-bar.dashed { background-image: repeating-linear-gradient(90deg, transparent 0 6px, var(--paper) 6px 10px); }

@@ -28,6 +28,8 @@ export type Chart = {
   intro: string
   axis: { start: number; end: number; ticks: { year: number; label: string }[] }
   lanes: { id: string; title: string; inOrder?: boolean }[]
+  /** Draw a single year as a short line, like the longer ones, and not as a dot. */
+  marks?: 'lines'
   entries: TimelineEntry[]
 }
 
@@ -2436,10 +2438,11 @@ const WHERE: Record<string, string> = {
 
 const danp: Chart = {
   id: 'danp',
+  marks: 'lines',
   tab: 'Daniel\'s visions',
   title: 'The visions of Daniel',
   intro:
-    'What the book of Daniel says in each vision, in the order of the text. Where the text names a kingdom or a king, the bar shows it. Where readers match it to history, the bar is dashed and the note gives the usual matches. Many parts have no agreed date. This chart sets out the readings and does not choose among them.',
+    'What the book of Daniel says in each vision, in the order of the text. A solid line means the text names the kingdom or king. A dashed line means readers match it to history, or the date is estimated, and the note gives the usual matches. A short line marks a single year. Many parts have no agreed date. This chart sets out the readings and does not choose among them.',
   axis: {
     start: -620,
     end: -130,
@@ -2812,10 +2815,11 @@ const danp: Chart = {
 
 const revp: Chart = {
   id: 'revp',
+  marks: 'lines',
   tab: 'Revelation prophecies',
   title: 'The prophecies of Revelation',
   intro:
-    'What the book of Revelation says, in the order of the text. Almost nothing here has an agreed date. Readers fall into a few broad camps: those who see most of it as already fulfilled in the first century, those who see it unfolding through church history, those who see it as still ahead, and those who read it as symbols of conflicts in every age. The notes name the usual readings and do not choose among them.',
+    'What the book of Revelation says, in the order of the text. Almost nothing here has an agreed date, and a dashed line means the date is estimated. Readers fall into a few broad camps: those who see most of it as already fulfilled in the first century, those who see it unfolding through church history, those who see it as still ahead, and those who read it as symbols of conflicts in every age. The notes name the usual readings and do not choose among them.',
   axis: {
     start: 50,
     end: 110,

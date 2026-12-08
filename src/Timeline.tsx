@@ -253,13 +253,18 @@ function ChartView({
                           <span className="tl-undated">no agreed date</span>
                         ) : e.end ? (
                           <span
-                            className={`tl-bar lane-${e.lane}${e.uncertain ? ' uncertain' : ''}`}
+                            className={`tl-bar lane-${e.lane}${e.uncertain ? (chart.marks === 'lines' ? ' dashed' : ' uncertain') : ''}`}
                             style={{ left: `${left}%`, width: `${width}%` }}
                           >
                             {e.sharedUntil && e.end ? (
                               <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
                             ) : null}
                           </span>
+                        ) : chart.marks === 'lines' ? (
+                          <span
+                            className={`tl-bar lane-${e.lane}${e.uncertain ? ' dashed' : ''}`}
+                            style={{ left: `calc(${left}% - 14px)`, width: 28 }}
+                          />
                         ) : (
                           <span className={`tl-dot${e.uncertain ? ' uncertain' : ''}`} style={{ left: `${left}%` }} />
                         )}

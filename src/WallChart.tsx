@@ -42,17 +42,20 @@ const labelWidth = (name: string) => name.length * 6.4 + 8
 
 type Placed = { e: TimelineEntry; x: number; w: number; row: number }
 
+/** How long a single year is drawn on charts that show it as a line. */
+const SHORT = 26
+
 type Part =
   | { kind: 'rows'; list: TimelineEntry[]; placed: Placed[]; rows: number }
   | { kind: 'undated'; items: TimelineEntry[] }
 
-function pack(entries: TimelineEntry[], ppy: number, minYear: number): { placed: Placed[]; rows: number } {
+function pack(entries: TimelineEntry[], ppy: number, minYear: number, short = false): { placed: Placed[]; rows: number } {
   const dated = entries.filter((e) => !e.undated).sort((a, b) => a.start - b.start)
   const ends: number[] = []
   const placed: Placed[] = []
   for (const e of dated) {
     const x = (e.start - minYear) * ppy
-    const bar = e.end ? Math.max((e.end - e.start) * ppy, 6) : 8
+    const bar = e.end ? Math.max((e.end - e.start) * ppy, 6) : short ? SHORT : 8
     const w = Math.max(bar, labelWidth(e.name))
     let row = ends.findIndex((end) => end + GAP <= x)
     if (row < 0) { row = ends.length; ends.push(0) }
@@ -251,9 +254,9 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               } else if (last && last.kind === 'rows') last.list.push(e)
               else parts.push({ kind: 'rows', list: [e], placed: [], rows: 0 })
             }
-            for (const p of parts) if (p.kind === 'rows') Object.assign(p, pack(p.list, ppy, MIN_YEAR))
+            for (const p of parts) if (p.kind === 'rows') Object.assign(p, pack(p.list, ppy, MIN_YEAR, c.marks === 'lines'))
           } else {
-            parts.push({ kind: 'rows', list: entries, ...pack(entries, ppy, MIN_YEAR) })
+            parts.push({ kind: 'rows', list: entries, ...pack(entries, ppy, MIN_YEAR, c.marks === 'lines') })
             const items = entries.filter((e) => e.undated)
             if (items.length) parts.push({ kind: 'undated', items })
           }
@@ -350,8 +353,8 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                               onClick={() => setOpenId(openId === e.id ? null : e.id)}
                             >
                               <span
-                                className={`wc-fill tl-bar lane-${e.lane}${e.end ? '' : ' dot'}${e.uncertain ? ' uncertain' : ''}`}
-                                style={{ width: e.end ? w : 8 }}
+                                className={`wc-fill tl-bar lane-${e.lane}${e.end || chart.marks === 'lines' ? '' : ' dot'}${e.uncertain ? (chart.marks === 'lines' ? ' dashed' : ' uncertain') : ''}`}
+                                style={{ width: e.end ? w : chart.marks === 'lines' ? SHORT : 8 }}
                               >
                                 {e.sharedUntil && e.end ? (
                                   <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
