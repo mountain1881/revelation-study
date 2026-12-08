@@ -3,7 +3,7 @@ import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
 import WallChart, { resetWallView } from './WallChart'
-import { chartForBook, nameTarget, type Target } from './lib/timeline'
+import { chartForBook, nameTarget, PROPHECY_CHARTS, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
@@ -33,7 +33,7 @@ function useHash(): [string, (h: string) => void] {
     if (last) window.history.replaceState(null, '', last)
     return last
   })
-  useEffect(() => { if (hash && hash !== '#chart') store.set('rs-last', hash) }, [hash])
+  useEffect(() => { if (hash && hash !== '#chart' && hash !== '#prophecy') store.set('rs-last', hash) }, [hash])
   useEffect(() => {
     const on = () => setHash(window.location.hash)
     window.addEventListener('hashchange', on)
@@ -51,7 +51,8 @@ export default function App() {
     loadData().then(setData).catch((e) => setError(String(e)))
   }, [])
 
-  if (hash === '#chart') return <WallChart go={go} />
+  if (hash === '#chart') return <WallChart key="chart" go={go} />
+  if (hash === '#prophecy') return <WallChart key="prophecy" go={go} page="prophecy" />
   if (error) return <p className="status">Could not load the Bible data: {error}</p>
   if (!data) return <p className="status">Loading the Bible…</p>
   return <Reader data={data} hash={hash} go={go} />
@@ -191,6 +192,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const lists = useLists()
   const [listsOpen, setListsOpen] = useState(false)
   const [tlOpen, setTlOpen] = useState(false)
+  const [prOpen, setPrOpen] = useState(false)
   const [tlFocus, setTlFocus] = useState<Target | null>(null)
   // Tapping a name in the text (a king, Pilate, a Herod) opens the timeline already pointing at it.
   const openTimeline = (target: Target) => {
@@ -219,7 +221,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setTlOpen(false); setListsOpen(!listsOpen) }}
+            onClick={() => { setTlOpen(false); setPrOpen(false); setListsOpen(!listsOpen) }}
             aria-expanded={listsOpen}
           >
             Lists{totalEntries > 0 && <span className="count">{totalEntries}</span>}
@@ -229,7 +231,28 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setListsOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
+            onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(!prOpen) }}
+            aria-expanded={prOpen}
+          >
+            Prophecy
+          </button>
+          {prOpen && (
+            <Timeline
+              go={go}
+              onClose={() => setPrOpen(false)}
+              focus={null}
+              defaultChart={PROPHECY_CHARTS[0].id}
+              charts={PROPHECY_CHARTS}
+              fullHref="#prophecy"
+              picker
+              near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
+            />
+          )}
+        </div>
+        <div className="lists-wrap">
+          <button
+            className="lists-btn"
+            onClick={() => { setListsOpen(false); setPrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
             aria-expanded={tlOpen}
           >
             Timeline

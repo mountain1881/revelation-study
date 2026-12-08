@@ -60,13 +60,23 @@ export function Timeline({
   focus,
   defaultChart,
   near,
+  charts,
+  fullHref,
+  picker,
 }: {
   go: (h: string) => void
   onClose: () => void
   focus: Target | null
   defaultChart: string
   near: Near
+  /** Which charts to show. The history charts if left out. */
+  charts?: Chart[]
+  /** Where the Full page link goes. */
+  fullHref?: string
+  /** Pick the chart from a list instead of a row of tabs, for when there are many. */
+  picker?: boolean
 }) {
+  const list = charts ?? CHARTS
   const [chartId, setChartId] = useState(focus?.chart ?? defaultChart)
   const [openId, setOpenId] = useState<string | null>(focus?.id ?? null)
 
@@ -80,7 +90,7 @@ export function Timeline({
     )
   }, [focus])
 
-  const chart = CHARTS.find((c) => c.id === chartId) ?? CHARTS[0]
+  const chart = list.find((c) => c.id === chartId) ?? list[0]
 
   // On wide screens the box can be dragged by its title bar (double-click it to put it back).
   // Its position is remembered. On phones it stays a slide-up sheet.
@@ -138,8 +148,18 @@ export function Timeline({
         onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) resetPos() }}
         title="Drag to move; double-click to put it back"
       >
+        {picker ? (
+          <select
+            className="tl-pick"
+            aria-label="Choose a chart"
+            value={chart.id}
+            onChange={(e) => { setChartId(e.target.value); setOpenId(null) }}
+          >
+            {list.map((c) => <option key={c.id} value={c.id}>{c.tab}</option>)}
+          </select>
+        ) : (
         <div className="tl-tabs" role="tablist">
-          {CHARTS.map((c) => (
+          {list.map((c) => (
             <button
               key={c.id}
               role="tab"
@@ -151,7 +171,8 @@ export function Timeline({
             </button>
           ))}
         </div>
-        <a className="tl-full" href="#chart" onClick={() => store.set("rs-wc-start", chart.id)} title="Open every chart on one full page">Full page ↗</a>
+        )}
+        <a className="tl-full" href={fullHref ?? '#chart'} onClick={() => store.set("rs-wc-start", chart.id)} title="Open every chart on one full page">Full page ↗</a>
         <button className="search-close" onClick={onClose} aria-label="Close timeline">✕</button>
       </div>
       <ChartView chart={chart} openId={openId} setOpenId={setOpenId} go={go} onClose={onClose} near={near} />

@@ -1,18 +1,37 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
-import { CHARTS, type TimelineEntry } from './lib/timeline'
+import { CHARTS, PROPHECY_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
 
 // A full-page wall chart: every chart on one canvas, scrolled sideways through time.
 // It reads the same data as the Timeline box, so the two never disagree.
 
-const MIN_YEAR = -2200
-const MAX_YEAR = 610
-/** The chart used to end here. The older tabs still stop scrolling at this edge, so their views do not move. */
-const OLD_END = 120
-/** Where the chart opens: halfway between the Judges (about 1200 BC) and Malachi (about 400 BC). */
-const START_YEAR = -800
+/** The two full pages: the history charts, and the prophecy charts. */
+const PAGES = {
+  chart: {
+    title: 'Wall chart',
+    charts: CHARTS,
+    min: -2200,
+    max: 610,
+    // The chart used to end at AD 120. The older tabs still stop scrolling at this edge, so their views do not move.
+    oldEnd: 120,
+    start: -800,
+    zoom: 1,
+    allCentred: false,
+  },
+  prophecy: {
+    title: 'Prophecy chart',
+    charts: PROPHECY_CHARTS,
+    min: -640,
+    max: 130,
+    oldEnd: 130,
+    start: -375,
+    zoom: 2.5,
+    allCentred: true,
+  },
+} satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean }>
+type Page = keyof typeof PAGES
 const ROW_H = 30
 const GAP = 6
 
@@ -27,12 +46,12 @@ type Part =
   | { kind: 'rows'; list: TimelineEntry[]; placed: Placed[]; rows: number }
   | { kind: 'undated'; items: TimelineEntry[] }
 
-function pack(entries: TimelineEntry[], ppy: number): { placed: Placed[]; rows: number } {
+function pack(entries: TimelineEntry[], ppy: number, minYear: number): { placed: Placed[]; rows: number } {
   const dated = entries.filter((e) => !e.undated).sort((a, b) => a.start - b.start)
   const ends: number[] = []
   const placed: Placed[] = []
   for (const e of dated) {
-    const x = (e.start - MIN_YEAR) * ppy
+    const x = (e.start - minYear) * ppy
     const bar = e.end ? Math.max((e.end - e.start) * ppy, 6) : 8
     const w = Math.max(bar, labelWidth(e.name))
     let row = ends.findIndex((end) => end + GAP <= x)
@@ -47,15 +66,15 @@ function pack(entries: TimelineEntry[], ppy: number): { placed: Placed[]; rows: 
 type View = { hidden: string[]; zoom: number }
 const clampZoom = (z: unknown) => Math.min(8, Math.max(0.3, Number(z) || 1))
 
-function loadView(listId: string): View {
+function loadView(listId: string, zoom0 = 1, fresh = false): View {
   const all = store.get<Record<string, Partial<View>>>('rs-wc-views', {})
   const mine = all[listId]
   if (mine) return { hidden: Array.isArray(mine.hidden) ? mine.hidden : [], zoom: clampZoom(mine.zoom) }
   // The first time, keep whatever you had before views were kept per list.
-  if (Object.keys(all).length === 0) {
+  if (!fresh && Object.keys(all).length === 0) {
     return { hidden: store.get<string[]>('rs-wc-hidden', []), zoom: clampZoom(store.get('rs-wc-zoom', 1)) }
   }
-  return { hidden: [], zoom: 1 }
+  return { hidden: [], zoom: zoom0 }
 }
 function saveView(listId: string, view: View) {
   store.set('rs-wc-views', { ...store.get<Record<string, View>>('rs-wc-views', {}), [listId]: view })
@@ -73,13 +92,21 @@ export function resetWallView(lists: { id: string }[], studyingListId: string | 
   saveView(id, { hidden: [], zoom: 1 })
 }
 
-export default function WallChart({ go }: { go: (h: string) => void }) {
+export default function WallChart({ go, page = 'chart' }: { go: (h: string) => void; page?: Page }) {
+  const cfg = PAGES[page]
+  const CHARTS = cfg.charts
+  const MIN_YEAR = cfg.min
+  const MAX_YEAR = cfg.max
+  const OLD_END = cfg.oldEnd
+  const START_YEAR = cfg.start
+  // The prophecy page keeps its own view for each list, apart from the history page.
+  const vk = (id: string) => (page === 'chart' ? id : id + '~prophecy')
   const lists = useLists()
   const [listId, setListId] = useState<string>(() => {
     const r = store.get<string>('rs-wc-list', '')
     return lists.lists.some((l) => l.id === r) ? r : (lists.studying?.listId ?? lists.lists[0]?.id ?? '')
   })
-  const [view0] = useState<View>(() => loadView(listId))
+  const [view0] = useState<View>(() => loadView(vk(listId), cfg.zoom, page !== 'chart'))
   const [ppy, setPpy] = useState<number>(view0.zoom)
   const [hidden, setHidden] = useState<string[]>(view0.hidden)
   const [openId, setOpenId] = useState<string | null>(null)
@@ -152,7 +179,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     }
     // The New Testament and Revelation come at the far end of time, so they are centered on their own
     // years. Every other chart keeps the view it has always had, which never goes past the end of the chart.
-    const centred = id === 'nt' || id === 'rev' || id === 'church'
+    const centred = cfg.allCentred || id === 'nt' || id === 'rev' || id === 'church'
     const left = centred
       ? ((chart.axis.start + chart.axis.end) / 2 - MIN_YEAR) * ppy - el.clientWidth / 2
       : Math.min((chart.axis.start - MIN_YEAR) * ppy - 20, farthestRight() - el.clientWidth)
@@ -167,7 +194,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   // Choosing another list brings back that list's own view (a new list starts fresh).
   const switchList = (id: string) => {
     if (id === listId) return
-    const v = loadView(id)
+    const v = loadView(vk(id), cfg.zoom, page !== 'chart')
     setListId(id)
     store.set('rs-wc-list', id)
     setHidden(v.hidden)
@@ -184,7 +211,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     if (el) centre.current = MIN_YEAR + (el.scrollLeft + el.clientWidth / 2) / ppy
     const z = Math.min(8, Math.max(0.3, Math.round(next * 100) / 100))
     setPpy(z)
-    saveView(listId, { hidden, zoom: z })
+    saveView(vk(listId), { hidden, zoom: z })
   }
   // keep the same years in the middle of the screen after zooming
   useLayoutEffect(() => {
@@ -198,7 +225,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const toggle = (id: string) => {
     const next = hidden.includes(id) ? hidden.filter((h) => h !== id) : [...hidden, id]
     setHidden(next)
-    saveView(listId, { hidden: next, zoom: ppy })
+    saveView(vk(listId), { hidden: next, zoom: ppy })
   }
 
   const width = (MAX_YEAR - MIN_YEAR) * ppy
@@ -224,16 +251,16 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
               } else if (last && last.kind === 'rows') last.list.push(e)
               else parts.push({ kind: 'rows', list: [e], placed: [], rows: 0 })
             }
-            for (const p of parts) if (p.kind === 'rows') Object.assign(p, pack(p.list, ppy))
+            for (const p of parts) if (p.kind === 'rows') Object.assign(p, pack(p.list, ppy, MIN_YEAR))
           } else {
-            parts.push({ kind: 'rows', list: entries, ...pack(entries, ppy) })
+            parts.push({ kind: 'rows', list: entries, ...pack(entries, ppy, MIN_YEAR) })
             const items = entries.filter((e) => e.undated)
             if (items.length) parts.push({ kind: 'undated', items })
           }
           return { lane, entries, parts }
         }),
       })),
-    [ppy],
+    [ppy, page],
   )
 
   const all = CHARTS.flatMap((c) => c.entries)
@@ -245,7 +272,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
         <a className="wc-back" href={store.get<string>('rs-last', '') || '#Rev.1.1'} onClick={(e) => { e.preventDefault(); go(store.get<string>('rs-last', '') || '#Rev.1.1') }}>
           ← Back to reading
         </a>
-        <h1>Wall chart</h1>
+        <h1>{cfg.title}</h1>
         {lists.lists.find((l) => l.id === listId) && (
           <span className="wc-listname" title="The charts you show or hide are remembered for this list">
             for {lists.lists.find((l) => l.id === listId)?.name}
@@ -259,7 +286,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           />
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
         </div>
-        <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>
+        {page === 'chart' && <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>}
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
           {notesOpen ? 'Hide notes' : 'My notes'}
         </button>
