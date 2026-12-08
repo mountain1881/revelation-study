@@ -80,6 +80,14 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const scroller = useRef<HTMLDivElement>(null)
   const centre = useRef<number | null>(null)
   const [active, setActive] = useState<string>(CHARTS[0].id)
+  const [pad, setPad] = useState<number>(() => Math.round(window.innerWidth / 2))
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const ro = new ResizeObserver(() => setPad(Math.round(el.clientWidth / 2)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   // The tab for the chart you are looking at lights up as you scroll.
   const onScroll = () => {
@@ -114,9 +122,25 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     const sec = document.getElementById('wc-sec-' + id)
     const chart = CHARTS.find((c) => c.id === id)
     if (!el || !sec || !chart) return
+    // How far right the chart went before the extra room was added: the last year, or the end of the
+    // longest label past it. The older tabs never scroll beyond this, so they keep their usual view.
+    const farthestRight = () => {
+      const canvasLeft = el.querySelector('.wc-canvas')?.getBoundingClientRect().left ?? 0
+      let right = width
+      el.querySelectorAll('.wc-item').forEach((i) => {
+        right = Math.max(right, i.getBoundingClientRect().right - canvasLeft)
+      })
+      return right
+    }
+    // The New Testament and Revelation come at the far end of time, so they are centered on their own
+    // years. Every other chart keeps the view it has always had, which never goes past the end of the chart.
+    const centred = id === 'nt' || id === 'rev'
+    const left = centred
+      ? ((chart.axis.start + chart.axis.end) / 2 - MIN_YEAR) * ppy - el.clientWidth / 2
+      : Math.min((chart.axis.start - MIN_YEAR) * ppy - 20, farthestRight() - el.clientWidth)
     el.scrollTo({
       top: sec.offsetTop - 28,
-      left: Math.max(0, (chart.axis.start - MIN_YEAR) * ppy - 20),
+      left: Math.max(0, left),
       behavior: smooth ? 'smooth' : 'auto',
     })
     setActive(id)
@@ -225,7 +249,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
       </header>
 
       <div className="wc-scroll" ref={scroller} onScroll={onScroll}>
-        <div className="wc-canvas" style={{ width }}>
+        <div className="wc-canvas" style={{ width: width + pad }}>
           <div className="wc-axis">
             {ticks.map((y) => (
               <span key={y} style={{ left: (y - MIN_YEAR) * ppy }}>{yearLabel(y)}</span>
