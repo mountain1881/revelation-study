@@ -3480,13 +3480,13 @@ const revelation: Chart = {
     {
       id: 'v-s-return',
       lane: 'RSeq',
-      name: "The return, and the thousand years",
+      name: "The return, the thousand years, and Gog and Magog",
       start: 0,
       dates: "order of the text",
       undated: true,
       where: "Revelation 19–20",
-      note: "The rider on the white horse, the binding of Satan, and the thousand years. Premillennial, amillennial and postmillennial readers differ on how these fit together.",
-      refs: [r("Revelation 19:11", 'Rev', 19, 11), r("Revelation 20:1", 'Rev', 20, 1)],
+      note: "The rider on the white horse, the binding of Satan, and the thousand years. When the thousand years end, Satan is let out and gathers Gog and Magog for a last battle, which ends in fire from heaven (20:7–10). This comes after the gathering at Armageddon in 16:16, and readers differ on whether they are two battles or two tellings of one. Premillennial, amillennial and postmillennial readers differ on how these fit together.",
+      refs: [r("Revelation 19:11", 'Rev', 19, 11), r("Revelation 20:1", 'Rev', 20, 1), r("Revelation 20:7", 'Rev', 20, 7)],
     },
     {
       id: 'v-s-new',
