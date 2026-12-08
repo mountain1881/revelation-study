@@ -124,6 +124,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           />
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
         </div>
+        <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>
         <button className="wc-print" onClick={() => window.print()}>Print</button>
         <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
           {CHARTS.filter((c) => !hidden.includes(c.id)).map((c) => (
@@ -183,7 +184,11 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
                           <span
                             className={`wc-fill tl-bar lane-${e.lane}${e.end ? '' : ' dot'}${e.uncertain ? ' uncertain' : ''}`}
                             style={{ width: e.end ? w : 8 }}
-                          />
+                          >
+                            {e.sharedUntil && e.end ? (
+                              <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
+                            ) : null}
+                          </span>
                           <span className="wc-name">{e.name}</span>
                         </button>
                       ))}

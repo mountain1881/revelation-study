@@ -17,6 +17,7 @@ export type TimelineEntry = {
   books?: string[] // abbreviations; the row is marked whenever you read any chapter of these
   undated?: boolean // shown in order only, with no bar
   where?: string // where to read it in the Bible, shown beside the dates
+  sharedUntil?: number // the first part of the reign, up to this year, was shared with the previous king
 }
 
 export type Chart = {
@@ -1220,7 +1221,7 @@ const kings: Chart = {
   tab: 'Judges and kings',
   title: 'Judges and kings',
   intro:
-    'Dates are BC and approximate. Reigns of the divided kingdom follow the widely used chronology of Edwin Thiele; other scholars differ by a few years. The firmest dates come from Assyrian and Babylonian records, listed under "Fixed points". Dashed means disputed.',
+    'Dates are BC and approximate. Reigns of the divided kingdom follow the widely used chronology of Edwin Thiele; other scholars differ by a few years. The firmest dates come from Assyrian and Babylonian records, listed under "Fixed points". Dashed means disputed. The pale start of a bar means the king ruled jointly with the one before him.',
   axis: {
     start: -1250,
     end: -580,
@@ -1314,7 +1315,8 @@ const kings: Chart = {
       name: 'Jehoshaphat',
       start: -873,
       end: -848,
-      dates: 'about 873–848 BC',
+      sharedUntil: -870,
+      dates: "about 873–848 BC (shared rule with Asa to 870)",
       note: 'Allied with Ahab of Israel, and shared rule with his son at the end.',
       refs: [r('1 Kings 22:41', '1Kgs', 22, 41), r('2 Chronicles 17:1', '2Chr', 17, 1)],
     },
@@ -1324,7 +1326,8 @@ const kings: Chart = {
       name: 'Uzziah (Azariah)',
       start: -792,
       end: -740,
-      dates: 'about 792–740 BC',
+      sharedUntil: -767,
+      dates: "about 792–740 BC (shared rule with Amaziah to 767)",
       note: 'A long and prosperous reign. Isaiah\'s call came "in the year that King Uzziah died" (Isaiah 6:1).',
       refs: [r('2 Kings 15:1', '2Kgs', 15, 1), r('2 Chronicles 26:1', '2Chr', 26, 1), r('Isaiah 6:1', 'Isa', 6, 1)],
     },
@@ -1344,6 +1347,7 @@ const kings: Chart = {
       name: 'Manasseh',
       start: -697,
       end: -642,
+      sharedUntil: -686,
       dates: 'about 697–642 BC (shared rule at first)',
       note: 'The longest reign of any king of Judah, fifty-five years (2 Kings 21:1). He ruled with his father at the start.',
       refs: [r('2 Kings 21:1', '2Kgs', 21, 1), r('2 Chronicles 33:1', '2Chr', 33, 1)],
@@ -1394,7 +1398,8 @@ const kings: Chart = {
       name: 'Jeroboam II',
       start: -793,
       end: -753,
-      dates: 'about 793–753 BC',
+      sharedUntil: -782,
+      dates: "about 793–753 BC (shared rule with Jehoash to 782)",
       note: 'Israel\'s borders and wealth grew in his reign, the time of Amos, Hosea and Jonah.',
       refs: [r('2 Kings 14:23', '2Kgs', 14, 23), r('Amos 1:1', 'Amos', 1, 1)],
     },
@@ -1576,7 +1581,8 @@ const kings: Chart = {
       name: "Jehoram of Judah",
       start: -853,
       end: -841,
-      dates: "about 853–841 BC",
+      sharedUntil: -848,
+      dates: "about 853–841 BC (shared rule with Jehoshaphat to 848)",
       note: "Jehoshaphat's son. He married Athaliah, Ahab's daughter, and Edom broke free from Judah in his time.",
       refs: [r("2 Kings 8:16", '2Kgs', 8, 16), r("2 Chronicles 21:4", '2Chr', 21, 4)],
     },
@@ -1626,6 +1632,7 @@ const kings: Chart = {
       name: "Jotham",
       start: -750,
       end: -735,
+      sharedUntil: -740,
       dates: "about 750–735 BC (shared rule at first)",
       note: "He governed for his father Uzziah, who had leprosy (2 Kings 15:5), and then reigned in his own right.",
       refs: [r("2 Kings 15:32", '2Kgs', 15, 32), r("2 Chronicles 27:1", '2Chr', 27, 1)],

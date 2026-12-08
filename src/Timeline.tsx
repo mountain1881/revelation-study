@@ -234,7 +234,11 @@ function ChartView({
                           <span
                             className={`tl-bar lane-${e.lane}${e.uncertain ? ' uncertain' : ''}`}
                             style={{ left: `${left}%`, width: `${width}%` }}
-                          />
+                          >
+                            {e.sharedUntil && e.end ? (
+                              <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
+                            ) : null}
+                          </span>
                         ) : (
                           <span className={`tl-dot${e.uncertain ? ' uncertain' : ''}`} style={{ left: `${left}%` }} />
                         )}
