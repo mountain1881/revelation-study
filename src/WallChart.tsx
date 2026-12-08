@@ -23,6 +23,10 @@ const labelWidth = (name: string) => name.length * 6.4 + 8
 
 type Placed = { e: TimelineEntry; x: number; w: number; row: number }
 
+type Part =
+  | { kind: 'rows'; list: TimelineEntry[]; placed: Placed[]; rows: number }
+  | { kind: 'undated'; items: TimelineEntry[] }
+
 function pack(entries: TimelineEntry[], ppy: number): { placed: Placed[]; rows: number } {
   const dated = entries.filter((e) => !e.undated).sort((a, b) => a.start - b.start)
   const ends: number[] = []
@@ -208,7 +212,25 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
         chart: c,
         lanes: c.lanes.map((lane) => {
           const entries = c.entries.filter((e) => e.lane === lane.id)
-          return { lane, entries, undated: entries.filter((e) => e.undated), ...pack(entries, ppy) }
+          // Usually the dated rows come first and the ones with no agreed date follow. A lane that
+          // is in the order of the book keeps them where they fall, so the reading order holds.
+          const parts: Part[] = []
+          if (lane.inOrder) {
+            for (const e of entries) {
+              const last = parts[parts.length - 1]
+              if (e.undated) {
+                if (last && last.kind === 'undated') last.items.push(e)
+                else parts.push({ kind: 'undated', items: [e] })
+              } else if (last && last.kind === 'rows') last.list.push(e)
+              else parts.push({ kind: 'rows', list: [e], placed: [], rows: 0 })
+            }
+            for (const p of parts) if (p.kind === 'rows') Object.assign(p, pack(p.list, ppy))
+          } else {
+            parts.push({ kind: 'rows', list: entries, ...pack(entries, ppy) })
+            const items = entries.filter((e) => e.undated)
+            if (items.length) parts.push({ kind: 'undated', items })
+          }
+          return { lane, entries, parts }
         }),
       })),
     [ppy],
@@ -284,38 +306,43 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
                   <button className="wc-hide" title="Hide this chart" onClick={() => toggle(chart.id)}>Hide</button>
                 </span>
               </h2>
-              {lanes.map(({ lane, entries, undated, placed, rows }) => (
+              {lanes.map(({ lane, entries, parts }) => (
                 entries.length === 0 ? null : (
                   <div key={lane.id} className="wc-lane">
                     <h3><span>{lane.title}</span></h3>
-                    <div className="wc-rows" style={{ height: rows * ROW_H }}>
-                      {placed.map(({ e, x, w, row }) => (
-                        <button
-                          key={e.id}
-                          className={`wc-item${e.uncertain ? ' uncertain' : ''}${lit(e) ? ' lit' : ''}${openId === e.id ? ' open' : ''}`}
-                          style={{ left: x, top: row * ROW_H, minWidth: w }}
-                          title={`${e.name} · ${e.dates}`}
-                          onClick={() => setOpenId(openId === e.id ? null : e.id)}
-                        >
-                          <span
-                            className={`wc-fill tl-bar lane-${e.lane}${e.end ? '' : ' dot'}${e.uncertain ? ' uncertain' : ''}`}
-                            style={{ width: e.end ? w : 8 }}
-                          >
-                            {e.sharedUntil && e.end ? (
-                              <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
-                            ) : null}
-                          </span>
-                          <span className="wc-name">{lit(e) ? '★ ' : ''}{e.name}</span>
-                        </button>
-                      ))}
-                    </div>
-                    {undated.length > 0 && (
-                      <p className="wc-undated">
-                        No agreed date:{' '}
-                        {undated.map((e) => (
-                          <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{lit(e) ? '★ ' : ''}{e.name}</button>
-                        ))}
-                      </p>
+                    {parts.map((part, i) =>
+                      part.kind === 'rows' ? (
+                        part.rows === 0 ? null : (
+                          <div key={i} className="wc-rows" style={{ height: part.rows * ROW_H }}>
+                            {part.placed.map(({ e, x, w, row }) => (
+                            <button
+                              key={e.id}
+                              className={`wc-item${e.uncertain ? ' uncertain' : ''}${lit(e) ? ' lit' : ''}${openId === e.id ? ' open' : ''}`}
+                              style={{ left: x, top: row * ROW_H, minWidth: w }}
+                              title={`${e.name} · ${e.dates}`}
+                              onClick={() => setOpenId(openId === e.id ? null : e.id)}
+                            >
+                              <span
+                                className={`wc-fill tl-bar lane-${e.lane}${e.end ? '' : ' dot'}${e.uncertain ? ' uncertain' : ''}`}
+                                style={{ width: e.end ? w : 8 }}
+                              >
+                                {e.sharedUntil && e.end ? (
+                                  <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
+                                ) : null}
+                              </span>
+                              <span className="wc-name">{lit(e) ? '★ ' : ''}{e.name}</span>
+                            </button>
+                            ))}
+                          </div>
+                        )
+                      ) : (
+                        <p key={i} className="wc-undated">
+                          No agreed date:{' '}
+                          {part.items.map((e) => (
+                            <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{lit(e) ? '★ ' : ''}{e.name}</button>
+                          ))}
+                        </p>
+                      ),
                     )}
                   </div>
                 )

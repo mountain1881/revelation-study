@@ -27,7 +27,7 @@ export type Chart = {
   title: string
   intro: string
   axis: { start: number; end: number; ticks: { year: number; label: string }[] }
-  lanes: { id: string; title: string }[]
+  lanes: { id: string; title: string; inOrder?: boolean }[]
   entries: TimelineEntry[]
 }
 
@@ -3145,7 +3145,7 @@ const revelation: Chart = {
     { id: 'RRome', title: 'Roman emperors' },
     { id: 'REvents', title: 'Events around the churches' },
     { id: 'RBook', title: 'When Revelation was written' },
-    { id: 'RChurches', title: 'The seven churches' },
+    { id: 'RChurches', title: 'The seven churches', inOrder: true },
     { id: 'RSeq', title: 'The visions, in the order of the book' },
   ],
   entries: [
