@@ -55,6 +55,13 @@ function saveView(listId: string, view: View) {
   store.set('rs-wc-views', { ...store.get<Record<string, View>>('rs-wc-views', {}), [listId]: view })
 }
 
+/** Start over: the list you are working on goes back to every chart showing, at the normal zoom. */
+export function resetWallView(lists: { id: string }[], studyingListId: string | null) {
+  const remembered = store.get<string>('rs-wc-list', '')
+  const id = lists.some((l) => l.id === remembered) ? remembered : (studyingListId ?? lists[0]?.id ?? '')
+  saveView(id, { hidden: [], zoom: 1 })
+}
+
 export default function WallChart({ go }: { go: (h: string) => void }) {
   const lists = useLists()
   const [listId, setListId] = useState<string>(() => {

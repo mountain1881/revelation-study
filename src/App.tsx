@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerE
 import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
-import WallChart from './WallChart'
+import WallChart, { resetWallView } from './WallChart'
 import { chartForBook, nameTarget, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { useLists, type ListsApi } from './listsStore'
@@ -300,6 +300,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             onClick={() => {
               // Both cards go back together: the chapter on the left and verse 1's cross-references on the right.
               setTrail([])
+              resetWallView(lists.lists, lists.studying?.listId ?? null) // the full-page chart shows every chart again
               setAnchor({ book: REVELATION, chapter: 1 })
               navigate(REVELATION, 1, 1)
             }}
