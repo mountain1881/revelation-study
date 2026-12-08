@@ -8,7 +8,7 @@ import WallNotes from './WallNotes'
 // It reads the same data as the Timeline box, so the two never disagree.
 
 const MIN_YEAR = -2200
-const MAX_YEAR = 420
+const MAX_YEAR = 610
 /** The chart used to end here. The older tabs still stop scrolling at this edge, so their views do not move. */
 const OLD_END = 120
 /** Where the chart opens: halfway between the Judges (about 1200 BC) and Malachi (about 400 BC). */
