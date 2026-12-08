@@ -8,7 +8,9 @@ import WallNotes from './WallNotes'
 // It reads the same data as the Timeline box, so the two never disagree.
 
 const MIN_YEAR = -2200
-const MAX_YEAR = 120
+const MAX_YEAR = 420
+/** The chart used to end here. The older tabs still stop scrolling at this edge, so their views do not move. */
+const OLD_END = 120
 /** Where the chart opens: halfway between the Judges (about 1200 BC) and Malachi (about 400 BC). */
 const START_YEAR = -800
 const ROW_H = 30
@@ -126,15 +128,15 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     // longest label past it. The older tabs never scroll beyond this, so they keep their usual view.
     const farthestRight = () => {
       const canvasLeft = el.querySelector('.wc-canvas')?.getBoundingClientRect().left ?? 0
-      let right = width
-      el.querySelectorAll('.wc-item').forEach((i) => {
+      let right = (OLD_END - MIN_YEAR) * ppy
+      el.querySelectorAll('.wc-group:not(#wc-sec-church) .wc-item').forEach((i) => {
         right = Math.max(right, i.getBoundingClientRect().right - canvasLeft)
       })
       return right
     }
     // The New Testament and Revelation come at the far end of time, so they are centered on their own
     // years. Every other chart keeps the view it has always had, which never goes past the end of the chart.
-    const centred = id === 'nt' || id === 'rev'
+    const centred = id === 'nt' || id === 'rev' || id === 'church'
     const left = centred
       ? ((chart.axis.start + chart.axis.end) / 2 - MIN_YEAR) * ppy - el.clientWidth / 2
       : Math.min((chart.axis.start - MIN_YEAR) * ppy - 20, farthestRight() - el.clientWidth)

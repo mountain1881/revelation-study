@@ -2896,6 +2896,117 @@ const dan11: Chart = {
   ],
 }
 
+const church: Chart = {
+  id: 'church',
+  tab: 'After the apostles',
+  title: 'The church after the apostles',
+  intro:
+    'A short list of turning points after the New Testament, from the empire-wide persecutions to Constantine and the Bible as we have it. Dates are AD. The pale start of a bar means the emperor shared power with others at first.',
+  axis: {
+    start: 100,
+    end: 420,
+    ticks: [
+      { year: 150, label: 'AD 150' },
+      { year: 200, label: '200' },
+      { year: 250, label: '250' },
+      { year: 300, label: '300' },
+      { year: 350, label: '350' },
+      { year: 400, label: '400' },
+    ],
+  },
+  lanes: [
+    { id: 'LRome', title: 'The church and the empire' },
+    { id: 'LBible', title: 'The Bible' },
+  ],
+  entries: [
+    {
+      id: 'l-decius',
+      lane: 'LRome',
+      name: "Decius orders everyone to sacrifice",
+      start: 249,
+      end: 251,
+      dates: "AD 249–251",
+      note: "The first order that reached the whole empire: every citizen had to sacrifice to the gods and get a certificate. Many Christians refused, and some gave in. Cyprian of Carthage writes about it.",
+      refs: [],
+    },
+    {
+      id: 'l-great',
+      lane: 'LRome',
+      name: "The Great Persecution",
+      start: 303,
+      end: 311,
+      dates: "AD 303–311",
+      note: "Diocletian and his co-emperors ordered churches torn down, Scriptures burned and Christians stripped of their rights. It was fiercest in the East. Galerius ended it with an edict of toleration in 311.",
+      refs: [],
+    },
+    {
+      id: 'l-constantine',
+      lane: 'LRome',
+      name: "Constantine",
+      start: 306,
+      end: 337,
+      sharedUntil: 324,
+      dates: "AD 306–337 (sole emperor from 324)",
+      note: "Declared emperor in 306, he shared the empire with rivals until he beat Licinius in 324. He favored the church, built churches and called the council at Nicaea. Rome did not become Christian at once. Historians still debate how deep his own faith was.",
+      refs: [],
+    },
+    {
+      id: 'l-milvian',
+      lane: 'LRome',
+      name: "Battle of the Milvian Bridge",
+      start: 312,
+      dates: "28 October AD 312",
+      note: "Constantine beat Maxentius near Rome. Later accounts say he had seen a sign in the sky before the battle and put a Christian symbol on his soldiers' shields. This is the date usually given for his turn toward Christianity.",
+      refs: [],
+    },
+    {
+      id: 'l-milan',
+      lane: 'LRome',
+      name: "Edict of Milan",
+      start: 313,
+      dates: "AD 313",
+      note: "Constantine and Licinius agreed to treat Christians kindly, and to give back what had been taken from the church. It ended the legal persecution. It did not make Christianity the state religion.",
+      refs: [],
+    },
+    {
+      id: 'l-nicaea',
+      lane: 'LRome',
+      name: "Council of Nicaea",
+      start: 325,
+      dates: "AD 325",
+      note: "Constantine called bishops from across the empire to deal with the teaching of Arius, who said the Son was created. The council wrote the Nicene Creed and said the Son is of one substance with the Father.",
+      refs: [],
+    },
+    {
+      id: 'l-baptism',
+      lane: 'LRome',
+      name: "Constantine is baptized",
+      start: 337,
+      dates: "May AD 337",
+      note: "Constantine was baptized only shortly before he died, by Eusebius of Nicomedia. Many believers of the time put baptism off until late in life.",
+      refs: [],
+    },
+    {
+      id: 'l-thess',
+      lane: 'LRome',
+      name: "Edict of Thessalonica",
+      start: 380,
+      dates: "AD 380",
+      note: "Theodosius I made the Christianity of the Nicene Creed the official religion of the empire. This, not Constantine, is the point where Rome became officially Christian.",
+      refs: [],
+    },
+    {
+      id: 'l-canon',
+      lane: 'LBible',
+      name: "Athanasius lists the 27 books",
+      start: 367,
+      dates: "AD 367",
+      note: "In his Easter letter for 367, Athanasius of Alexandria names exactly the 27 books of the New Testament we have now. It is the earliest such list known, though the books had been in wide use long before, and not everyone agreed at once.",
+      refs: [],
+    },
+  ],
+}
+
 const revelation: Chart = {
   id: 'rev',
   tab: 'Revelation',
@@ -3278,7 +3389,7 @@ const revelation: Chart = {
 
 kings.entries.sort((a, b) => a.start - b.start)
 
-export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation]
+export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 for (const chart of CHARTS) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
 }

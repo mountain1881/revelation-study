@@ -521,3 +521,6 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-notes-head { user-select: none; }
 
 .wc-listname { font-size: .8rem; color: var(--muted); max-width: 16rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.tl-bar.lane-LRome { background: #7a3b2e; }
+.tl-bar.lane-LBible { background: #5d7a4a; }
