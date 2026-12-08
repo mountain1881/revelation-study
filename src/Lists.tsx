@@ -218,9 +218,9 @@ function ItemRow({
             store.set("rs-wc-list", list.id) // the full-page chart opens on this list
             go(item.hash) // marking it also takes you there
           }}
-          title={isStudying ? 'Stop marking this as the one you are studying' : 'Mark as the one you are studying now'}
+          title={isStudying ? 'Stop marking this as the one you are studying' : 'Study this one: mark it and open it'}
         >
-          {isStudying ? '★ Done' : '☆ Studying'}
+          {isStudying ? '★ Done' : '☆ Study'}
         </button>
         <button onClick={() => setEditing(true)}>Edit</button>
         <button disabled={first} onClick={() => api.moveItem(list.id, item.id, -1)} aria-label="Move up">▲</button>
