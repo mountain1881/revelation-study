@@ -57,6 +57,11 @@ function saveView(listId: string, view: View) {
   store.set('rs-wc-views', { ...store.get<Record<string, View>>('rs-wc-views', {}), [listId]: view })
 }
 
+// Highlights are kept per list: true = highlighted, false = switched off (for ones highlighted to begin with).
+const loadMarks = (listId: string) => store.get<Record<string, Record<string, boolean>>>('rs-wc-marks', {})[listId] ?? {}
+const saveMarks = (listId: string, marks: Record<string, boolean>) =>
+  store.set('rs-wc-marks', { ...store.get<Record<string, Record<string, boolean>>>('rs-wc-marks', {}), [listId]: marks })
+
 /** Start over: the list you are working on goes back to every chart showing, at the normal zoom. */
 export function resetWallView(lists: { id: string }[], studyingListId: string | null) {
   const remembered = store.get<string>('rs-wc-list', '')
@@ -74,6 +79,13 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const [ppy, setPpy] = useState<number>(view0.zoom)
   const [hidden, setHidden] = useState<string[]>(view0.hidden)
   const [openId, setOpenId] = useState<string | null>(null)
+  const [marks, setMarks] = useState<Record<string, boolean>>(() => loadMarks(listId))
+  const lit = (e: { id: string; key?: boolean }) => marks[e.id] ?? !!e.key
+  const toggleMark = (e: { id: string; key?: boolean }) => {
+    const next = { ...marks, [e.id]: !lit(e) }
+    setMarks(next)
+    saveMarks(listId, next)
+  }
   const [notesOpen, setNotesOpen] = useState<boolean>(() => store.get('rs-wc-notes', false))
   const showNotes = (on: boolean) => {
     setNotesOpen(on)
@@ -155,6 +167,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     setListId(id)
     store.set('rs-wc-list', id)
     setHidden(v.hidden)
+    setMarks(loadMarks(id))
     setPpy(v.zoom)
     setOpenId(null)
     scroller.current?.scrollTo({ top: 0 })
@@ -279,7 +292,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
                       {placed.map(({ e, x, w, row }) => (
                         <button
                           key={e.id}
-                          className={`wc-item${e.uncertain ? ' uncertain' : ''}${openId === e.id ? ' open' : ''}`}
+                          className={`wc-item${e.uncertain ? ' uncertain' : ''}${lit(e) ? ' lit' : ''}${openId === e.id ? ' open' : ''}`}
                           style={{ left: x, top: row * ROW_H, minWidth: w }}
                           title={`${e.name} · ${e.dates}`}
                           onClick={() => setOpenId(openId === e.id ? null : e.id)}
@@ -292,7 +305,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
                               <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
                             ) : null}
                           </span>
-                          <span className="wc-name">{e.name}</span>
+                          <span className="wc-name">{lit(e) ? '★ ' : ''}{e.name}</span>
                         </button>
                       ))}
                     </div>
@@ -300,7 +313,7 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
                       <p className="wc-undated">
                         No agreed date:{' '}
                         {undated.map((e) => (
-                          <button key={e.id} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{e.name}</button>
+                          <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{lit(e) ? '★ ' : ''}{e.name}</button>
                         ))}
                       </p>
                     )}
@@ -320,6 +333,9 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           <h2>{open.name}</h2>
           <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
           <p>{open.note}</p>
+          <button className="wc-addnote" aria-pressed={lit(open)} onClick={() => toggleMark(open)}>
+            {lit(open) ? '★ Highlighted (tap to remove)' : '☆ Highlight'}
+          </button>
           <button
             className="wc-addnote"
             onClick={() => {

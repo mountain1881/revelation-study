@@ -526,3 +526,8 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-LBible { background: #5d7a4a; }
 
 .tl-bar.lane-LCouncils { background: #5a5a8a; }
+
+.wc-item.lit .wc-name { font-weight: 700; background: #f6e3a1; box-shadow: 0 0 0 1px #c9a227; }
+.wc-item.lit .wc-fill { outline: 2px solid #c9a227; outline-offset: 1px; }
+.wc-undated button.lit { font-weight: 700; background: #f6e3a1; border: 1px solid #c9a227; }
+.wc-detail .wc-addnote + .wc-addnote { margin-left: .4rem; }

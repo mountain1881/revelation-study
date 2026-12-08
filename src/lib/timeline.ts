@@ -17,6 +17,7 @@ export type TimelineEntry = {
   books?: string[] // abbreviations; the row is marked whenever you read any chapter of these
   undated?: boolean // shown in order only, with no bar
   where?: string // where to read it in the Bible, shown beside the dates
+  key?: boolean // shown highlighted until you turn it off
   sharedUntil?: number // the first part of the reign, up to this year, was shared with the previous king
 }
 
@@ -2975,7 +2976,7 @@ const church: Chart = {
     },
     {
       id: 'l-nicaea',
-      lane: 'LRome',
+      lane: 'LRome', key: true,
       name: "Council of Nicaea",
       start: 325,
       dates: "AD 325",
