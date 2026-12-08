@@ -3455,7 +3455,7 @@ const revelation: Chart = {
     {
       id: 'v-s-babylon',
       lane: 'RSeq',
-      name: "Babylon the great",
+      name: "Babylon the great and the scarlet beast",
       start: 0,
       dates: "order of the text",
       undated: true,
