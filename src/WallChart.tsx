@@ -39,6 +39,33 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   const [openId, setOpenId] = useState<string | null>(null)
   const scroller = useRef<HTMLDivElement>(null)
   const centre = useRef<number | null>(null)
+  const [active, setActive] = useState<string>(CHARTS[0].id)
+
+  // The tab for the chart you are looking at lights up as you scroll.
+  const onScroll = () => {
+    const el = scroller.current
+    if (!el) return
+    let cur = ''
+    for (const c of CHARTS) {
+      const sec = document.getElementById('wc-sec-' + c.id)
+      if (sec && sec.offsetTop <= el.scrollTop + 60) cur = c.id
+    }
+    if (cur) setActive(cur)
+  }
+
+  // A tab takes you to that chart: down to its section and across to the years it covers.
+  const jump = (id: string) => {
+    const el = scroller.current
+    const sec = document.getElementById('wc-sec-' + id)
+    const chart = CHARTS.find((c) => c.id === id)
+    if (!el || !sec || !chart) return
+    el.scrollTo({
+      top: sec.offsetTop - 28,
+      left: Math.max(0, (chart.axis.start - MIN_YEAR) * ppy - 20),
+      behavior: 'smooth',
+    })
+    setActive(id)
+  }
 
   const setZoom = (next: number) => {
     const el = scroller.current
@@ -98,21 +125,28 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
         </div>
         <button className="wc-print" onClick={() => window.print()}>Print</button>
-        <div className="wc-chips" role="group" aria-label="Show or hide charts">
-          {CHARTS.map((c) => (
+        <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
+          {CHARTS.filter((c) => !hidden.includes(c.id)).map((c) => (
             <button
               key={c.id}
-              className={hidden.includes(c.id) ? '' : 'on'}
-              aria-pressed={!hidden.includes(c.id)}
-              onClick={() => toggle(c.id)}
+              role="tab"
+              className={c.id === active ? 'on' : ''}
+              aria-selected={c.id === active}
+              onClick={() => jump(c.id)}
             >
               {c.tab}
+            </button>
+          ))}
+          {hidden.length > 0 && <span className="wc-hidden-label">Hidden:</span>}
+          {CHARTS.filter((c) => hidden.includes(c.id)).map((c) => (
+            <button key={c.id} className="wc-restore" title="Show this chart again" onClick={() => toggle(c.id)}>
+              + {c.tab}
             </button>
           ))}
         </div>
       </header>
 
-      <div className="wc-scroll" ref={scroller}>
+      <div className="wc-scroll" ref={scroller} onScroll={onScroll}>
         <div className="wc-canvas" style={{ width }}>
           <div className="wc-axis">
             {ticks.map((y) => (
@@ -126,8 +160,13 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
           </div>
 
           {groups.filter((g) => !hidden.includes(g.chart.id)).map(({ chart, lanes }) => (
-            <section key={chart.id} className="wc-group">
-              <h2><span>{chart.title}</span></h2>
+            <section key={chart.id} id={'wc-sec-' + chart.id} className="wc-group">
+              <h2>
+                <span>
+                  {chart.title}
+                  <button className="wc-hide" title="Hide this chart" onClick={() => toggle(chart.id)}>Hide</button>
+                </span>
+              </h2>
               {lanes.map(({ lane, entries, undated, placed, rows }) => (
                 entries.length === 0 ? null : (
                   <div key={lane.id} className="wc-lane">
