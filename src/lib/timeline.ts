@@ -1151,7 +1151,7 @@ const origins: Chart = {
     },
     {
       id: 'o-merneptah',
-      lane: 'Exodus',
+      lane: 'Exodus', key: true,
       name: 'Merneptah Stele',
       start: -1210,
       dates: 'about 1210 BC',
@@ -1808,6 +1808,18 @@ const kings: Chart = {
       uncertain: true,
       note: 'The date depends on when Solomon\'s reign began, and the Exodus date depends on it in turn.',
       refs: [r('1 Kings 6:1', '1Kgs', 6, 1)],
+    },
+    {
+      id: 'f-teldan',
+      lane: 'Fixed',
+      key: true,
+      name: 'Tel Dan Stele: "House of David"',
+      start: -840,
+      end: -800,
+      dates: 'about 840–800 BC (found 1993–94)',
+      uncertain: true,
+      note: "A broken victory stone found at Tel Dan in northern Israel by Avraham Biran's team. Most scholars date it to the 800s BC and think an Aramean king, probably Hazael, set it up. Its line \"king of the House of David\" is read by most as the earliest mention of David's dynasty outside the Bible. A few scholars question that reading. It shows that a neighboring people spoke of a dynasty named for David within about a century and a half of his time, though it does not prove more than that.",
+      refs: [r('2 Kings 10:32', '2Kgs', 10, 32), r('2 Samuel 7:16', '2Sam', 7, 16)],
     },
     {
       id: 'f-split',
