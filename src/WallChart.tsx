@@ -19,6 +19,7 @@ const PAGES = {
     start: -800,
     zoom: 1,
     allCentred: false,
+    single: false,
   },
   prophecy: {
     title: 'Prophecy chart',
@@ -29,8 +30,10 @@ const PAGES = {
     start: -375,
     zoom: 2.5,
     allCentred: true,
+    // One chart at a time: a tab switches to that chart and shows its own years.
+    single: true,
   },
-} satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean }>
+} satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>
 type Page = keyof typeof PAGES
 const ROW_H = 30
 const GAP = 6
@@ -98,8 +101,7 @@ export function resetWallView(lists: { id: string }[], studyingListId: string | 
 export default function WallChart({ go, page = 'chart' }: { go: (h: string) => void; page?: Page }) {
   const cfg = PAGES[page]
   const CHARTS = cfg.charts
-  const MIN_YEAR = cfg.min
-  const MAX_YEAR = cfg.max
+  const single = cfg.single
   const OLD_END = cfg.oldEnd
   const START_YEAR = cfg.start
   // The prophecy page keeps its own view for each list, apart from the history page.
@@ -109,9 +111,17 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     const r = store.get<string>('rs-wc-list', '')
     return lists.lists.some((l) => l.id === r) ? r : (lists.studying?.listId ?? lists.lists[0]?.id ?? '')
   })
+  const [active, setActive] = useState<string>(() => {
+    const s = store.get<string>('rs-wc-start', '')
+    return cfg.single && CHARTS.some((c) => c.id === s) ? s : CHARTS[0].id
+  })
   const [view0] = useState<View>(() => loadView(vk(listId), cfg.zoom, page !== 'chart'))
   const [ppy, setPpy] = useState<number>(view0.zoom)
   const [hidden, setHidden] = useState<string[]>(view0.hidden)
+  // When one chart shows at a time, the years run just past that chart's own span.
+  const span = single ? CHARTS.find((c) => c.id === active)?.axis : undefined
+  const MIN_YEAR = span ? span.start - 25 : cfg.min
+  const MAX_YEAR = span ? span.end + 25 : cfg.max
   const [openId, setOpenId] = useState<string | null>(null)
   const [marks, setMarks] = useState<Record<string, boolean>>(() => loadMarks(listId))
   const lit = (e: { id: string; key?: boolean }) => marks[e.id] ?? !!e.key
@@ -127,7 +137,6 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   }
   const scroller = useRef<HTMLDivElement>(null)
   const centre = useRef<number | null>(null)
-  const [active, setActive] = useState<string>(CHARTS[0].id)
   const [pad, setPad] = useState<number>(() => Math.round(window.innerWidth / 2))
   useEffect(() => {
     const el = scroller.current
@@ -140,7 +149,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   // The tab for the chart you are looking at lights up as you scroll.
   const onScroll = () => {
     const el = scroller.current
-    if (!el) return
+    if (!el || single) return
     let cur = ''
     for (const c of CHARTS) {
       const sec = document.getElementById('wc-sec-' + c.id)
@@ -149,10 +158,23 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     if (cur) setActive(cur)
   }
 
+  // With one chart at a time, showing a chart puts its own years in the middle of the screen.
+  const centreChart = (id: string, ppyNow = ppy) => {
+    const el = scroller.current
+    const ch = CHARTS.find((c) => c.id === id)
+    if (!el || !ch) return
+    el.scrollTo({ top: 0, left: Math.max(0, ((ch.axis.start + ch.axis.end) / 2 - (ch.axis.start - 25)) * ppyNow - el.clientWidth / 2) })
+  }
+  useEffect(() => {
+    if (single) centreChart(active)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active])
+
   // Opened from the timeline box: start at the chart you were looking at.
   useEffect(() => {
     const start = store.get<string>("rs-wc-start", "")
     store.set("rs-wc-start", "")
+    if (single) return
     if (start) jump(start, false)
     else centreOn(START_YEAR)
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -205,8 +227,11 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     setPpy(v.zoom)
     setOpenId(null)
     scroller.current?.scrollTo({ top: 0 })
-    centreOn(START_YEAR, v.zoom)
-    setActive(CHARTS[0].id)
+    if (single) centreChart(active, v.zoom)
+    else {
+      centreOn(START_YEAR, v.zoom)
+      setActive(CHARTS[0].id)
+    }
   }
 
   const setZoom = (next: number) => {
@@ -232,7 +257,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   }
 
   const width = (MAX_YEAR - MIN_YEAR) * ppy
-  const step = ppy < 0.5 ? 200 : ppy < 3 ? 100 : 50
+  const step = single ? (MAX_YEAR - MIN_YEAR <= 250 ? 20 : MAX_YEAR - MIN_YEAR <= 700 ? 50 : 100) : ppy < 0.5 ? 200 : ppy < 3 ? 100 : 50
   const ticks: number[] = []
   for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) ticks.push(y)
 
@@ -263,7 +288,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
           return { lane, entries, parts }
         }),
       })),
-    [ppy, page],
+    [ppy, page, MIN_YEAR],
   )
 
   const all = CHARTS.flatMap((c) => c.entries)
@@ -295,19 +320,19 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </button>
         <button className="wc-print" onClick={() => window.print()}>Print</button>
         <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
-          {CHARTS.filter((c) => !hidden.includes(c.id)).map((c) => (
+          {CHARTS.filter((c) => single || !hidden.includes(c.id)).map((c) => (
             <button
               key={c.id}
               role="tab"
               className={c.id === active ? 'on' : ''}
               aria-selected={c.id === active}
-              onClick={() => jump(c.id)}
+              onClick={() => (single ? (setActive(c.id), setOpenId(null)) : jump(c.id))}
             >
               {c.tab}
             </button>
           ))}
-          {hidden.length > 0 && <span className="wc-hidden-label">Hidden:</span>}
-          {CHARTS.filter((c) => hidden.includes(c.id)).map((c) => (
+          {!single && hidden.length > 0 && <span className="wc-hidden-label">Hidden:</span>}
+          {CHARTS.filter((c) => !single && hidden.includes(c.id)).map((c) => (
             <button key={c.id} className="wc-restore" title="Show this chart again" onClick={() => toggle(c.id)}>
               + {c.tab}
             </button>
@@ -328,12 +353,12 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
             ))}
           </div>
 
-          {groups.filter((g) => !hidden.includes(g.chart.id)).map(({ chart, lanes }) => (
+          {groups.filter((g) => (single ? g.chart.id === active : !hidden.includes(g.chart.id))).map(({ chart, lanes }) => (
             <section key={chart.id} id={'wc-sec-' + chart.id} className="wc-group">
               <h2>
                 <span>
                   {chart.title}
-                  <button className="wc-hide" title="Hide this chart" onClick={() => toggle(chart.id)}>Hide</button>
+                  {!single && <button className="wc-hide" title="Hide this chart" onClick={() => toggle(chart.id)}>Hide</button>}
                 </span>
               </h2>
               {lanes.map(({ lane, entries, parts }) => (
