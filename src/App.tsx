@@ -296,8 +296,13 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </ol>
           <button
             className="trail-clear"
-            title="Forget the trail and go back to Revelation 1"
-            onClick={() => { setTrail([]); goChapter(REVELATION, 1) }}
+            title="Forget the trail and go back to Revelation 1:1"
+            onClick={() => {
+              // Both cards go back together: the chapter on the left and verse 1's cross-references on the right.
+              setTrail([])
+              setAnchor({ book: REVELATION, chapter: 1 })
+              navigate(REVELATION, 1, 1)
+            }}
           >
             Start over
           </button>
