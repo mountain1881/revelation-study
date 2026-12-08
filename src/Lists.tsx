@@ -166,7 +166,15 @@ function ItemRow({
     return (
       <li className="item editing">
         <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name" aria-label="Name" />
-        <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note" aria-label="Note" />
+        <textarea
+          className="note-box"
+          rows={8}
+          maxLength={20000}
+          value={note}
+          onChange={(e) => setNote(e.target.value)}
+          placeholder="Note. You can paste as much as you like."
+          aria-label="Note"
+        />
         <div className="item-tools">
           <button onClick={() => { api.updateItem(list.id, item.id, { name: name.trim(), note: note.trim() }); setEditing(false) }}>Save</button>
           <button onClick={() => { setName(item.name); setNote(item.note); setEditing(false) }}>Cancel</button>
@@ -180,8 +188,8 @@ function ItemRow({
       <a href={item.hash} onClick={(e) => { e.preventDefault(); go(item.hash) }}>
         <b>{item.name || item.ref}</b>
         {item.name && <span className="item-ref"> {item.ref}</span>}
-        {item.note && <span className="item-note">"{item.note}"</span>}
       </a>
+      {item.note && <div className="item-note-full">{item.note}</div>}
       {isStudying && <span className="now-tag">studying now</span>}
       <div className="item-tools">
         <button
@@ -259,7 +267,14 @@ export function AddToList({
         <input value={listName} onChange={(e) => setListName(e.target.value)} placeholder="List name, e.g. Beasts" autoFocus />
       )}
       <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Name (optional), e.g. Scarlet beast" />
-      <input value={note} onChange={(e) => setNote(e.target.value)} placeholder="Note (optional), e.g. woman rides it" />
+      <textarea
+        className="note-box"
+        rows={4}
+        maxLength={20000}
+        value={note}
+        onChange={(e) => setNote(e.target.value)}
+        placeholder="Note (optional). You can paste as much as you like."
+      />
       <div className="item-tools">
         <button type="submit">Add</button>
         <button type="button" onClick={() => setOpen(false)}>Cancel</button>

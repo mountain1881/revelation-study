@@ -467,3 +467,16 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-legend { font-size: .75rem; color: var(--muted); display: inline-flex; align-items: center; gap: .35rem; }
 .shared-key { display: inline-block; width: 1.4rem; height: .55rem; border-radius: 2px; background: #8a6d3b; position: relative; overflow: hidden; }
 .shared-key::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 50%; background: rgba(255,255,255,.62); border-right: 2px solid var(--paper); }
+
+/* Notes: a roomy box to paste into, and the whole note shown with its line breaks */
+.note-box {
+  width: 100%; box-sizing: border-box; font: inherit; font-size: .88rem; line-height: 1.4;
+  padding: .4rem .5rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper);
+  color: var(--ink); resize: vertical;
+}
+.note-box:focus { outline: none; border-color: var(--accent); }
+.item-note-full {
+  margin: .25rem 0 0; padding: .4rem .6rem; border-left: 3px solid var(--line); background: var(--accent-soft);
+  border-radius: 0 6px 6px 0; font-family: system-ui, sans-serif; font-size: .85rem; line-height: 1.45;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 18rem; overflow-y: auto;
+}

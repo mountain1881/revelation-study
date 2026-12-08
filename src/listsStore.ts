@@ -54,7 +54,7 @@ function readFile(text: string): State | null {
         ref: str(it.ref, 80),
         text: str(it.text, 2000),
         name: str(it.name, 200),
-        note: str(it.note, 2000),
+        note: str(it.note, 20000),
       })
     }
     lists.push({ id: str(raw.id, 40) || uid(), name: str(raw.name, 200) || 'Imported list', items })
