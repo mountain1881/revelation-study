@@ -3458,12 +3458,12 @@ const revelation: Chart = {
     {
       id: 'v-s-bowls',
       lane: 'RSeq',
-      name: "The seven bowls",
+      name: "The seven bowls and Armageddon",
       start: 0,
       dates: "order of the text",
       undated: true,
       where: "Revelation 15–16",
-      note: "The last judgments, ending at Armageddon.",
+      note: "The last judgments. At the sixth bowl the kings of the earth are gathered at the place called Armageddon (16:12–16), and the seventh bowl ends the series. The verse names the gathering only. Chapter 19 describes the beast and the kings gathered against the rider on the white horse, which many readers link to it.",
       refs: [r("Revelation 15:1", 'Rev', 15, 1), r("Revelation 16:16", 'Rev', 16, 16)],
     },
     {
