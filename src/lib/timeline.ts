@@ -2135,8 +2135,8 @@ const otBooks: Chart = {
       end: -530,
       dates: "traditionally about 605–530 BC",
       uncertain: true,
-      note: "The book dates its visions to the reigns of Babylonian and Persian kings, and tradition says Daniel wrote it in Babylon. Many critical scholars date it to about 167–164 BC, during the persecution under Antiochus IV, mainly because chapter 11 matches events in detail down to his reign. Others hold to the traditional date and say the book foretold those events. This is the most debated dating among the prophets, and the bar shows only the traditional view. Christian Bibles place Daniel among the prophets, and the Hebrew Bible lists it among the Writings. People read this differently, but the placement alone does not settle when the book was written.",
-      refs: [r("Daniel 1:1", "Dan", 1, 1), r("Daniel 12:4", "Dan", 12, 4)],
+      note: "The book dates its visions to Babylonian and Persian kings, and tradition says Daniel wrote it in Babylon. Jesus speaks of \"the abomination of desolation, spoken of through the prophet Daniel\" (Matthew 24:15), and the Jewish historian Josephus also calls Daniel a prophet. Many critical scholars date the book to about 167–164 BC, mainly because chapter 11 matches events in detail down to Antiochus IV. Others hold to the traditional date and say the book foretold them. Christian Bibles place Daniel among the prophets, and the Hebrew Bible lists it among the Writings. The bar shows only the traditional view.",
+      refs: [r("Daniel 1:1", "Dan", 1, 1), r("Daniel 12:4", "Dan", 12, 4), r("Matthew 24:15", "Matt", 24, 15)],
       books: ["Dan"],
     },
     {
