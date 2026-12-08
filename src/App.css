@@ -444,3 +444,10 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-RBook { background: #5d7a4a; }
 .tl-bar.lane-RChurches { background: #8a6d3b; }
 .tl-bar.lane-RSeq { background: #7a4a7a; }
+
+.tl-bar.lane-DPersia { background: #5d7a4a; }
+.tl-bar.lane-DGreece { background: #7a4a7a; }
+.tl-bar.lane-DSouth { background: #8a6d3b; }
+.tl-bar.lane-DNorth { background: #3f6b8a; }
+.tl-bar.lane-DWars { background: #7a3b2e; }
+.tl-bar.lane-DJudea { background: #26221d; }

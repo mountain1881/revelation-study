@@ -239,8 +239,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               go={go}
               onClose={() => setTlOpen(false)}
               focus={tlFocus}
-              defaultChart={chartForBook(books[a.book].abbr, a.book >= OT_BOOKS)}
-              near={{ abbr: books[a.book].abbr, lo, hi }}
+              defaultChart={chartForBook(books[a.book].abbr, a.book >= OT_BOOKS, a.chapter)}
+              near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
             />
           )}
         </div>

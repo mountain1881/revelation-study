@@ -35,6 +35,25 @@ export function linkNames(
   })
 }
 
+/** What you are reading: the book, the chapters on screen, and the verse you picked, if any. */
+export type Near = { abbr: string; name: string; lo: number; hi: number; chapter: number; verse: number | null }
+
+/** Verse ranges a row names for one book, from text like "Daniel 8:14; 12:11–12". */
+function whereRanges(where: string, bookName: string): { ch: number; from: number; to: number }[] {
+  const out: { ch: number; from: number; to: number }[] = []
+  let current = ''
+  for (const seg of where.split(';')) {
+    const s = seg.trim()
+    const named = s.match(/^((?:[1-3] )?[A-Za-z][A-Za-z ]*?)\s+\d/)
+    if (named) current = named[1]
+    if (current !== bookName) continue
+    for (const m of s.matchAll(/(\d+):(\d+)(?:[–-](\d+))?/g)) {
+      out.push({ ch: Number(m[1]), from: Number(m[2]), to: Number(m[3] ?? m[2]) })
+    }
+  }
+  return out
+}
+
 export function Timeline({
   go,
   onClose,
@@ -46,7 +65,7 @@ export function Timeline({
   onClose: () => void
   focus: Target | null
   defaultChart: string
-  near: { abbr: string; lo: number; hi: number }
+  near: Near
 }) {
   const [chartId, setChartId] = useState(focus?.chart ?? defaultChart)
   const [openId, setOpenId] = useState<string | null>(focus?.id ?? null)
@@ -153,17 +172,23 @@ function ChartView({
   setOpenId: (id: string | null) => void
   go: (h: string) => void
   onClose: () => void
-  near: { abbr: string; lo: number; hi: number }
+  near: Near
 }) {
   const { start: axisStart, end: axisEnd, ticks } = chart.axis
   const pct = (year: number) => Math.min(100, Math.max(0, ((year - axisStart) / (axisEnd - axisStart)) * 100))
 
-  const isNear = (e: TimelineEntry) =>
-    (e.books?.includes(near.abbr) ?? false) ||
+  const isNear = (e: TimelineEntry) => {
+    // With a verse picked, a row that names verses is marked only when your verse is one of them.
+    if (near.verse && e.where) {
+      const ranges = whereRanges(e.where, near.name)
+      if (ranges.length) return ranges.some((x) => x.ch === near.chapter && near.verse! >= x.from && near.verse! <= x.to)
+    }
+    return (e.books?.includes(near.abbr) ?? false) ||
     e.refs.some((ref) => {
       const [abbr, ch] = ref.hash.slice(1).split('.')
       return abbr === near.abbr && Number(ch) >= near.lo && Number(ch) <= near.hi
     })
+  }
 
   const grid = (
     <>
