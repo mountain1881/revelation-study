@@ -9,6 +9,8 @@ import WallNotes from './WallNotes'
 
 const MIN_YEAR = -2200
 const MAX_YEAR = 120
+/** Where the chart opens: halfway between the Judges (about 1200 BC) and Malachi (about 400 BC). */
+const START_YEAR = -800
 const ROW_H = 30
 const GAP = 6
 
@@ -87,11 +89,17 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
   // Opened from the timeline box: start at the chart you were looking at.
   useEffect(() => {
     const start = store.get<string>("rs-wc-start", "")
-    if (!start) return
     store.set("rs-wc-start", "")
-    jump(start, false)
+    if (start) jump(start, false)
+    else centreOn(START_YEAR)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // Scroll sideways so the given year is in the middle of the screen.
+  const centreOn = (year: number, ppyNow = ppy) => {
+    const el = scroller.current
+    if (el) el.scrollLeft = Math.max(0, (year - MIN_YEAR) * ppyNow - el.clientWidth / 2)
+  }
 
   // A tab takes you to that chart: down to its section and across to the years it covers.
   const jump = (id: string, smooth = true) => {
@@ -116,7 +124,8 @@ export default function WallChart({ go }: { go: (h: string) => void }) {
     setHidden(v.hidden)
     setPpy(v.zoom)
     setOpenId(null)
-    scroller.current?.scrollTo({ top: 0, left: 0 })
+    scroller.current?.scrollTo({ top: 0 })
+    centreOn(START_YEAR, v.zoom)
     setActive(CHARTS[0].id)
   }
 
