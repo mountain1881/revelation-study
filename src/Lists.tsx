@@ -147,7 +147,11 @@ function ItemRow({
       {isStudying && <span className="now-tag">studying now</span>}
       <div className="item-tools">
         <button
-          onClick={() => (isStudying ? api.clearStudying() : api.setStudying(list.id, item.id))}
+          onClick={() => {
+            if (isStudying) return api.clearStudying()
+            api.setStudying(list.id, item.id)
+            go(item.hash) // marking it also takes you there
+          }}
           title={isStudying ? 'Stop marking this as the one you are studying' : 'Mark as the one you are studying now'}
         >
           {isStudying ? '★ Done' : '☆ Studying'}
