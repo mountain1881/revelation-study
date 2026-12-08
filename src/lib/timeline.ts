@@ -2130,6 +2130,7 @@ const otBooks: Chart = {
     {
       id: 'bk-dan',
       lane: 'BProphets',
+      key: true,
       name: "Daniel",
       start: -605,
       end: -530,
