@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import type { Item, List, ListsApi } from './listsStore'
 
 function copyText(text: string) {
@@ -29,6 +29,33 @@ export function ListsPanel({
   onClose: () => void
 }) {
   const [newName, setNewName] = useState('')
+  const [message, setMessage] = useState('')
+  const picker = useRef<HTMLInputElement>(null)
+
+  const saveFile = () => {
+    const blob = new Blob([api.exportText()], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const a = document.createElement('a')
+    a.href = url
+    a.download = `revelation-study-lists-${new Date().toISOString().slice(0, 10)}.json`
+    document.body.appendChild(a)
+    a.click()
+    a.remove()
+    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    setMessage('Saved. Look in your Downloads folder.')
+  }
+  const loadFile = async (file: File | undefined) => {
+    if (!file) return
+    const result = api.importText(await file.text())
+    setMessage(
+      !result.ok
+        ? result.error
+        : result.items === 0
+          ? 'Nothing new in that file. You already have all of it.'
+          : `Added ${result.items} verse${result.items === 1 ? '' : 's'}${result.lists ? ` and ${result.lists} list${result.lists === 1 ? '' : 's'}` : ''}.`,
+    )
+    if (picker.current) picker.current.value = ''
+  }
   const create = () => {
     const n = newName.trim()
     if (!n) return
@@ -52,6 +79,17 @@ export function ListsPanel({
         />
         <button type="submit" className="more">+ New list</button>
       </form>
+
+      <div className="lists-file">
+        <button type="button" onClick={saveFile} disabled={api.lists.length === 0} title="Download all your lists as one file">
+          Save to file
+        </button>
+        <button type="button" onClick={() => picker.current?.click()} title="Add the lists from a file you saved before">
+          Load from file
+        </button>
+        <input ref={picker} type="file" accept=".json,application/json" hidden onChange={(e) => loadFile(e.target.files?.[0])} />
+        {message && <span className="lists-msg" role="status">{message}</span>}
+      </div>
 
       {api.lists.length === 0 && (
         <p className="empty">
