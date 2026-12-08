@@ -1399,6 +1399,269 @@ const kings: Chart = {
       refs: [r('2 Kings 14:23', '2Kgs', 14, 23), r('Amos 1:1', 'Amos', 1, 1)],
     },
     {
+      id: 'nadab',
+      lane: 'Israel',
+      name: "Nadab",
+      start: -910,
+      end: -909,
+      dates: "about 910–909 BC",
+      note: "Son of Jeroboam I. Baasha killed him while he besieged Gibbethon and wiped out the house of Jeroboam.",
+      refs: [r("1 Kings 15:25", '1Kgs', 15, 25), r("1 Kings 15:27", '1Kgs', 15, 27)],
+    },
+    {
+      id: 'baasha',
+      lane: 'Israel',
+      name: "Baasha",
+      start: -909,
+      end: -886,
+      dates: "about 909–886 BC",
+      note: "Took the throne by killing Nadab. He fought Asa of Judah over the border at Ramah, and the prophet Jehu son of Hanani spoke against him.",
+      refs: [r("1 Kings 15:33", '1Kgs', 15, 33), r("1 Kings 16:1", '1Kgs', 16, 1)],
+    },
+    {
+      id: 'elah',
+      lane: 'Israel',
+      name: "Elah",
+      start: -886,
+      end: -885,
+      dates: "about 886–885 BC",
+      note: "Killed while drinking himself drunk at Tirzah by Zimri, the commander of half his chariots.",
+      refs: [r("1 Kings 16:8", '1Kgs', 16, 8)],
+    },
+    {
+      id: 'zimri',
+      lane: 'Israel',
+      name: "Zimri",
+      start: -885,
+      end: -884.9,
+      dates: "about 885 BC (seven days)",
+      note: "Reigned seven days. When Omri and the army came against Tirzah, he burned the palace down over himself.",
+      refs: [r("1 Kings 16:15", '1Kgs', 16, 15)],
+    },
+    {
+      id: 'tibni',
+      lane: 'Israel',
+      name: "Tibni",
+      start: -885,
+      end: -880,
+      dates: "about 885–880 BC",
+      uncertain: true,
+      note: "Half the people followed Tibni son of Ginath and half followed Omri, until Omri's side won. Thiele counts him as a rival, not as a king in his own right.",
+      refs: [r("1 Kings 16:21", '1Kgs', 16, 21)],
+    },
+    {
+      id: 'omri',
+      lane: 'Israel',
+      name: "Omri",
+      start: -885,
+      end: -874,
+      dates: "about 885–874 BC (sole king from 880)",
+      note: "Army commander made king. He built Samaria as the capital (1 Kings 16:24). Assyrian records still called Israel \"the land of Omri\" long after, and the Moabite king Mesha names him on his stone.",
+      refs: [r("1 Kings 16:23", '1Kgs', 16, 23), r("1 Kings 16:24", '1Kgs', 16, 24)],
+    },
+    {
+      id: 'ahaziah-i',
+      lane: 'Israel',
+      name: "Ahaziah of Israel",
+      start: -853,
+      end: -852,
+      dates: "about 853–852 BC",
+      note: "Ahab's son. He fell through a lattice, and Elijah told him he would die because he had sent to ask Baal-zebub of Ekron.",
+      refs: [r("1 Kings 22:51", '1Kgs', 22, 51), r("2 Kings 1:2", '2Kgs', 1, 2)],
+    },
+    {
+      id: 'jehoram-i',
+      lane: 'Israel',
+      name: "Jehoram of Israel",
+      start: -852,
+      end: -841,
+      dates: "about 852–841 BC",
+      note: "Another son of Ahab, also called Joram. He joined Judah against Moab (2 Kings 3), was wounded in the war with Aram, and Jehu killed him.",
+      refs: [r("2 Kings 3:1", '2Kgs', 3, 1), r("2 Kings 9:24", '2Kgs', 9, 24)],
+    },
+    {
+      id: 'jehoahaz-i',
+      lane: 'Israel',
+      name: "Jehoahaz of Israel",
+      start: -814,
+      end: -798,
+      dates: "about 814–798 BC",
+      note: "Son of Jehu. Aram under Hazael oppressed Israel through his reign, and he sought the Lord's help.",
+      refs: [r("2 Kings 13:1", '2Kgs', 13, 1)],
+    },
+    {
+      id: 'jehoash-i',
+      lane: 'Israel',
+      name: "Jehoash of Israel",
+      start: -798,
+      end: -782,
+      dates: "about 798–782 BC",
+      note: "Also called Joash. He wept over the dying Elisha (2 Kings 13:14), and defeated Amaziah of Judah at Beth-shemesh.",
+      refs: [r("2 Kings 13:10", '2Kgs', 13, 10), r("2 Kings 14:11", '2Kgs', 14, 11)],
+    },
+    {
+      id: 'zechariah-i',
+      lane: 'Israel',
+      name: "Zechariah of Israel",
+      start: -753,
+      end: -752,
+      dates: "about 753–752 BC (six months)",
+      note: "The last of Jehu's line, which God had promised would last four generations (2 Kings 10:30). Shallum killed him.",
+      refs: [r("2 Kings 15:8", '2Kgs', 15, 8)],
+    },
+    {
+      id: 'shallum',
+      lane: 'Israel',
+      name: "Shallum",
+      start: -752,
+      end: -751.9,
+      dates: "about 752 BC (one month)",
+      note: "Killed Zechariah and reigned one month before Menahem killed him.",
+      refs: [r("2 Kings 15:13", '2Kgs', 15, 13)],
+    },
+    {
+      id: 'menahem',
+      lane: 'Israel',
+      name: "Menahem",
+      start: -752,
+      end: -742,
+      dates: "about 752–742 BC",
+      note: "Took the throne from Shallum. He paid tribute to Pul, which is Tiglath-pileser III of Assyria, by taxing the wealthy. Assyrian records name him too.",
+      refs: [r("2 Kings 15:14", '2Kgs', 15, 14), r("2 Kings 15:19", '2Kgs', 15, 19)],
+    },
+    {
+      id: 'pekahiah',
+      lane: 'Israel',
+      name: "Pekahiah",
+      start: -742,
+      end: -740,
+      dates: "about 742–740 BC",
+      note: "Menahem's son. His officer Pekah killed him in the palace at Samaria.",
+      refs: [r("2 Kings 15:23", '2Kgs', 15, 23)],
+    },
+    {
+      id: 'pekah',
+      lane: 'Israel',
+      name: "Pekah",
+      start: -752,
+      end: -732,
+      dates: "about 752–732 BC",
+      uncertain: true,
+      note: "Second Kings 15:27 gives him twenty years, which only fits if his rule began as a rival in Gilead while Menahem reigned in Samaria. He joined Aram against Judah, and Assyria took much of his land (2 Kings 15:29). Hoshea killed him.",
+      refs: [r("2 Kings 15:27", '2Kgs', 15, 27), r("2 Kings 15:29", '2Kgs', 15, 29)],
+    },
+    {
+      id: 'hoshea',
+      lane: 'Israel',
+      name: "Hoshea",
+      start: -732,
+      end: -722,
+      dates: "about 732–722 BC",
+      note: "The last king of Israel. He stopped paying tribute to Assyria, and Shalmaneser V besieged Samaria for three years.",
+      refs: [r("2 Kings 17:1", '2Kgs', 17, 1), r("2 Kings 17:6", '2Kgs', 17, 6)],
+    },
+    {
+      id: 'abijam',
+      lane: 'Judah',
+      name: "Abijam",
+      start: -913,
+      end: -911,
+      dates: "about 913–911 BC",
+      note: "Rehoboam's son, called Abijah in Chronicles. He was at war with Jeroboam throughout his reign.",
+      refs: [r("1 Kings 15:1", '1Kgs', 15, 1), r("2 Chronicles 13:1", '2Chr', 13, 1)],
+    },
+    {
+      id: 'jehoram-j',
+      lane: 'Judah',
+      name: "Jehoram of Judah",
+      start: -853,
+      end: -841,
+      dates: "about 853–841 BC",
+      note: "Jehoshaphat's son. He married Athaliah, Ahab's daughter, and Edom broke free from Judah in his time.",
+      refs: [r("2 Kings 8:16", '2Kgs', 8, 16), r("2 Chronicles 21:4", '2Chr', 21, 4)],
+    },
+    {
+      id: 'ahaziah-j',
+      lane: 'Judah',
+      name: "Ahaziah of Judah",
+      start: -841,
+      end: -840,
+      dates: "about 841 BC (one year)",
+      note: "Visiting Joram of Israel, he was killed by Jehu's men.",
+      refs: [r("2 Kings 8:25", '2Kgs', 8, 25), r("2 Kings 9:27", '2Kgs', 9, 27)],
+    },
+    {
+      id: 'athaliah',
+      lane: 'Judah',
+      name: "Athaliah",
+      start: -841,
+      end: -835,
+      dates: "about 841–835 BC",
+      note: "The only queen to rule Judah. She seized the throne and killed the royal family, except the infant Joash, who was hidden in the temple.",
+      refs: [r("2 Kings 11:1", '2Kgs', 11, 1), r("2 Kings 11:3", '2Kgs', 11, 3)],
+    },
+    {
+      id: 'joash',
+      lane: 'Judah',
+      name: "Joash of Judah",
+      start: -835,
+      end: -796,
+      dates: "about 835–796 BC",
+      note: "Crowned at seven years old. He repaired the temple, and his own servants killed him.",
+      refs: [r("2 Kings 12:1", '2Kgs', 12, 1), r("2 Chronicles 24:1", '2Chr', 24, 1)],
+    },
+    {
+      id: 'amaziah',
+      lane: 'Judah',
+      name: "Amaziah",
+      start: -796,
+      end: -767,
+      dates: "about 796–767 BC",
+      note: "He defeated Edom, then challenged Israel and lost to Jehoash at Beth-shemesh. He was killed in a conspiracy at Lachish.",
+      refs: [r("2 Kings 14:1", '2Kgs', 14, 1), r("2 Chronicles 25:1", '2Chr', 25, 1)],
+    },
+    {
+      id: 'jotham',
+      lane: 'Judah',
+      name: "Jotham",
+      start: -750,
+      end: -735,
+      dates: "about 750–735 BC (shared rule at first)",
+      note: "He governed for his father Uzziah, who had leprosy (2 Kings 15:5), and then reigned in his own right.",
+      refs: [r("2 Kings 15:32", '2Kgs', 15, 32), r("2 Chronicles 27:1", '2Chr', 27, 1)],
+    },
+    {
+      id: 'ahaz',
+      lane: 'Judah',
+      name: "Ahaz",
+      start: -735,
+      end: -715,
+      dates: "about 735–715 BC",
+      uncertain: true,
+      note: "Faced Aram and Israel (Isaiah 7), and sent to Assyria for help instead of trusting God. He built an altar copied from Damascus. The end of his reign overlaps Hezekiah's in some chronologies.",
+      refs: [r("2 Kings 16:1", '2Kgs', 16, 1), r("Isaiah 7:1", 'Isa', 7, 1)],
+    },
+    {
+      id: 'amon',
+      lane: 'Judah',
+      name: "Amon",
+      start: -642,
+      end: -640,
+      dates: "about 642–640 BC",
+      note: "Manasseh's son. His servants killed him after two years.",
+      refs: [r("2 Kings 21:19", '2Kgs', 21, 19)],
+    },
+    {
+      id: 'jehoahaz-j',
+      lane: 'Judah',
+      name: "Jehoahaz of Judah",
+      start: -609,
+      end: -608.75,
+      dates: "about 609 BC (three months)",
+      note: "Josiah's son. Pharaoh Necho removed him after three months and took him to Egypt. The last three kings of Judah are on the Daniel and the exile chart.",
+      refs: [r("2 Kings 23:31", '2Kgs', 23, 31)],
+    },
+    {
       id: 'p-samuel',
       lane: 'Prophets',
       name: 'Samuel',
@@ -2050,6 +2313,32 @@ const WHERE: Record<string, string> = {
   manasseh: '2 Kings 21',
   josiah: '2 Kings 22–23',
   'jeroboam-1': '1 Kings 11–14',
+  nadab: '1 Kings 15:25–31',
+  baasha: '1 Kings 15:33 – 16:7',
+  elah: '1 Kings 16:8–14',
+  zimri: '1 Kings 16:9–20',
+  tibni: '1 Kings 16:21–22',
+  omri: '1 Kings 16:21–28',
+  'ahaziah-i': '1 Kings 22:51 – 2 Kings 1',
+  'jehoram-i': '2 Kings 3; 9',
+  'jehoahaz-i': '2 Kings 13:1–9',
+  'jehoash-i': '2 Kings 13:10–25',
+  'zechariah-i': '2 Kings 15:8–12',
+  shallum: '2 Kings 15:10–15',
+  menahem: '2 Kings 15:14–22',
+  pekahiah: '2 Kings 15:23–26',
+  pekah: '2 Kings 15:27–31',
+  hoshea: '2 Kings 17',
+  abijam: '1 Kings 15:1–8',
+  'jehoram-j': '2 Kings 8:16–24',
+  'ahaziah-j': '2 Kings 8:25–29',
+  athaliah: '2 Kings 11',
+  joash: '2 Kings 12',
+  amaziah: '2 Kings 14; 2 Chronicles 25',
+  jotham: '2 Kings 15:32–38',
+  ahaz: '2 Kings 16; Isaiah 7',
+  amon: '2 Kings 21:19–26',
+  'jehoahaz-j': '2 Kings 23:31–35',
   ahab: '1 Kings 16–22',
   jehu: '2 Kings 9–10',
   'jeroboam-2': '2 Kings 14:23–29',
@@ -2074,6 +2363,8 @@ const WHERE: Record<string, string> = {
   'x-mal': 'Malachi',
 }
 
+kings.entries.sort((a, b) => a.start - b.start)
+
 export const CHARTS: Chart[] = [origins, kings, exile, otBooks, nt]
 for (const chart of CHARTS) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
@@ -2094,7 +2385,7 @@ export function chartForBook(abbr: string, isNewTestament: boolean): string {
 export type Target = { chart: string; id: string }
 
 export const NAME_PATTERN =
-  /\b(Nebuchadnezzar|Belshazzar|Darius|Cyrus|Jehoiakim|Augustus|Tiberius|Claudius|Pilate|Herod|Felix|Festus|Agrippa|Gallio|Solomon|Rehoboam|Jeroboam|Ahab|Jehu|Uzziah|Hezekiah|Josiah|Sennacherib|Shishak)\b/
+  /\b(Nebuchadnezzar|Belshazzar|Darius|Cyrus|Jehoiakim|Augustus|Tiberius|Claudius|Pilate|Herod|Felix|Festus|Agrippa|Gallio|Solomon|Rehoboam|Jeroboam|Ahab|Jehu|Uzziah|Hezekiah|Josiah|Sennacherib|Shishak|Nadab|Baasha|Elah|Zimri|Tibni|Omri|Menahem|Pekahiah|Pekah|Hoshea|Jehoahaz|Jehoash|Joash|Ahaziah|Jehoram|Joram|Athaliah|Amaziah|Jotham|Ahaz|Abijam|Amon)\b/
 
 const inChapters = (abbr: string, chapter: number, book: string, from: number, to: number) =>
   abbr === book && chapter >= from && chapter <= to
@@ -2181,6 +2472,64 @@ export function nameTarget(abbr: string, chapter: number, name: string, verse = 
       return ['2Kgs', '2Chr', 'Isa'].includes(abbr) ? t('kings', 'f-sennacherib') : null
     case 'Shishak':
       return ['1Kgs', '2Chr'].includes(abbr) ? t('kings', 'f-shishak') : null
+    case 'Nadab':
+      return inChapters(abbr, chapter, '1Kgs', 14, 16) ? t('kings', 'nadab') : null
+    case 'Baasha':
+      return inChapters(abbr, chapter, '1Kgs', 15, 16) || inChapters(abbr, chapter, '2Chr', 16, 16) ? t('kings', 'baasha') : null
+    case 'Elah':
+      return inChapters(abbr, chapter, '1Kgs', 16, 16) ? t('kings', 'elah') : null
+    case 'Zimri':
+      return inChapters(abbr, chapter, '1Kgs', 16, 16) ? t('kings', 'zimri') : null
+    case 'Tibni':
+      return inChapters(abbr, chapter, '1Kgs', 16, 16) ? t('kings', 'tibni') : null
+    case 'Omri':
+      return abbr === '1Kgs' || abbr === '2Kgs' || abbr === 'Mic' ? t('kings', 'omri') : null
+    case 'Menahem':
+      return inChapters(abbr, chapter, '2Kgs', 15, 15) ? t('kings', 'menahem') : null
+    case 'Pekahiah':
+      return inChapters(abbr, chapter, '2Kgs', 15, 15) ? t('kings', 'pekahiah') : null
+    case 'Pekah':
+      return inChapters(abbr, chapter, '2Kgs', 15, 16) || inChapters(abbr, chapter, '2Chr', 28, 28) ? t('kings', 'pekah') : null
+    case 'Hoshea':
+      return abbr === '2Kgs' ? t('kings', 'hoshea') : null
+    case 'Jehoahaz':
+      // Israel's Jehoahaz is Jehu's son; Judah's is Josiah's son. Elsewhere the name means someone else.
+      if (inChapters(abbr, chapter, '2Kgs', 10, 14)) return t('kings', 'jehoahaz-i')
+      if (inChapters(abbr, chapter, '2Kgs', 23, 23) || inChapters(abbr, chapter, '2Chr', 36, 36)) return t('kings', 'jehoahaz-j')
+      return null
+    case 'Jehoash':
+    case 'Joash':
+      // Two kings and Gideon's father share these names; only Judah's Joash is unmistakable.
+      return inChapters(abbr, chapter, '2Kgs', 11, 12) || inChapters(abbr, chapter, '2Chr', 22, 24) ? t('kings', 'joash') : null
+    case 'Ahaziah':
+      if (inChapters(abbr, chapter, '1Kgs', 22, 22) || inChapters(abbr, chapter, '2Kgs', 1, 1)) return t('kings', 'ahaziah-i')
+      if (inChapters(abbr, chapter, '2Kgs', 8, 12) || inChapters(abbr, chapter, '2Chr', 22, 22)) return t('kings', 'ahaziah-j')
+      return null
+    case 'Jehoram':
+    case 'Joram':
+      if (inChapters(abbr, chapter, '2Kgs', 1, 1) || inChapters(abbr, chapter, '2Kgs', 3, 3) || inChapters(abbr, chapter, '2Kgs', 9, 9))
+        return t('kings', 'jehoram-i')
+      if (abbr === '2Kgs' && chapter === 8) return verse >= 16 && verse <= 24 ? t('kings', 'jehoram-j') : verse >= 25 ? t('kings', 'jehoram-i') : null
+      if (inChapters(abbr, chapter, '2Chr', 21, 21)) return t('kings', 'jehoram-j')
+      return null
+    case 'Athaliah':
+      return inChapters(abbr, chapter, '2Kgs', 8, 11) || inChapters(abbr, chapter, '2Chr', 22, 24) ? t('kings', 'athaliah') : null
+    case 'Amaziah':
+      return inChapters(abbr, chapter, '2Kgs', 12, 15) || inChapters(abbr, chapter, '2Chr', 24, 26) ? t('kings', 'amaziah') : null
+    case 'Jotham':
+      return inChapters(abbr, chapter, '2Kgs', 15, 16) || inChapters(abbr, chapter, '2Chr', 26, 28) || ['Isa', 'Hos', 'Mic'].includes(abbr)
+        ? t('kings', 'jotham')
+        : null
+    case 'Ahaz':
+      return inChapters(abbr, chapter, '2Kgs', 15, 23) || inChapters(abbr, chapter, '2Chr', 27, 29) || ['Isa', 'Hos', 'Mic'].includes(abbr)
+        ? t('kings', 'ahaz')
+        : null
+    case 'Abijam':
+      return inChapters(abbr, chapter, '1Kgs', 14, 15) ? t('kings', 'abijam') : null
+    case 'Amon':
+      return inChapters(abbr, chapter, '2Kgs', 21, 22) || inChapters(abbr, chapter, '2Chr', 33, 34) || inChapters(abbr, chapter, 'Jer', 1, 1) || inChapters(abbr, chapter, 'Zeph', 1, 1)
+        ? t('kings', 'amon')
+        : null
     default:
       return null
   }
