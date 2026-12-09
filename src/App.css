@@ -117,7 +117,7 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
 }
 .search input:focus { outline: none; border-color: var(--accent); }
 .search-results {
-  position: absolute; top: calc(100% + .5rem); right: 0; width: min(38rem, calc(100vw - 2rem));
+  position: absolute; top: calc(100% + .5rem); left: 0; width: min(38rem, calc(100vw - 2rem));
   max-height: 70vh; overflow-y: auto; background: var(--paper); border: 1px solid var(--line);
   border-radius: 10px; box-shadow: 0 8px 28px rgba(0,0,0,.2); padding: .6rem .9rem .9rem;
 }
