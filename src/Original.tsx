@@ -1,40 +1,46 @@
 import { useEffect, useState, type ReactNode } from 'react'
 
-/** The Hebrew behind an English word: [Hebrew, how it is said, Strong's definition, KJV renderings]. */
+/** The Hebrew or Greek behind an English word: [the word, how it is said, Strong's definition, KJV renderings]. */
 type Entry = [string, string, string, string]
 
 const base = import.meta.env.BASE_URL
 const books = new Map<string, Promise<Record<string, string[]>>>()
-let dictionary: Promise<Record<string, Entry>> | null = null
+const dictionaries = new Map<string, Promise<Record<string, Entry>>>()
 
-function loadBook(abbr: string) {
-  if (!books.has(abbr)) {
-    books.set(abbr, fetch(`${base}data/ot/${abbr}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))
+function loadBook(abbr: string, greek: boolean) {
+  const key = (greek ? 'nt/' : 'ot/') + abbr
+  if (!books.has(key)) {
+    books.set(key, fetch(`${base}data/${key}.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))
   }
-  return books.get(abbr)!
+  return books.get(key)!
 }
-function loadDictionary() {
-  dictionary ??= fetch(`${base}data/strongs-heb.json`).then((r) => r.json())
-  return dictionary
+function loadDictionary(greek: boolean) {
+  const file = greek ? 'strongs-grk.json' : 'strongs-heb.json'
+  if (!dictionaries.has(file)) dictionaries.set(file, fetch(`${base}data/${file}`).then((r) => r.json()))
+  return dictionaries.get(file)!
 }
 
 /**
- * A verse from the Old Testament with its Hebrew words behind them. Tap an underlined word to see the
- * Hebrew word, what it means in Strong's dictionary, and how the King James Bible renders it.
+ * A verse with its Hebrew (Old Testament) or Greek (New Testament) words behind it. Tap an underlined word
+ * to see the original word, what it means in Strong's dictionary, and how the King James Bible renders it.
  * The tags come from the World English Bible's own file. Only the ones that match the dictionary are
- * kept, so a word with no underline has no reliable Hebrew word matched to it.
+ * kept, so a word with no underline has no reliable original word matched to it.
  */
 export function OriginalVerse({
   abbr,
   chapter,
   verse,
   text,
+  greek,
 }: {
   abbr: string
   chapter: number
   verse: number
   text: string
+  /** The New Testament has Greek behind it, the Old Testament Hebrew. */
+  greek: boolean
 }) {
+  const language = greek ? 'Greek' : 'Hebrew'
   const [tags, setTags] = useState<string[] | null>(null)
   const [dict, setDict] = useState<Record<string, Entry> | null>(null)
   const [pick, setPick] = useState<number | null>(null) // which tagged word, by position in the verse
@@ -43,9 +49,9 @@ export function OriginalVerse({
     let live = true
     setTags(null)
     setPick(null)
-    loadBook(abbr).then((b) => live && setTags(b[`${chapter}.${verse}`] ?? []))
+    loadBook(abbr, greek).then((b) => live && setTags(b[`${chapter}.${verse}`] ?? []))
     return () => { live = false }
-  }, [abbr, chapter, verse])
+  }, [abbr, chapter, verse, greek])
 
   // Walk the verse and the tagged words together, so each tagged word is found where it is spoken.
   const parts: ReactNode[] = []
@@ -67,7 +73,7 @@ export function OriginalVerse({
           onClick={(e) => {
             e.stopPropagation()
             setPick(pick === index ? null : index)
-            if (!dict) loadDictionary().then(setDict).catch(() => undefined)
+            if (!dict) loadDictionary(greek).then(setDict).catch(() => undefined)
           }}
         >
           {text.slice(at, at + word.length)}
@@ -85,27 +91,27 @@ export function OriginalVerse({
     <>
       <blockquote className="focus">{found.length > 0 ? parts : text}</blockquote>
       {found.length > 0 && pick === null && (
-        <p className="orig-hint">Tap an underlined word to see the Hebrew behind it.</p>
+        <p className="orig-hint">Tap an underlined word to see the {language} behind it.</p>
       )}
       {chosen && (
-        <aside className="orig-card" aria-label={`Hebrew word behind ${chosen.word}`}>
+        <aside className="orig-card" aria-label={`${language} word behind ${chosen.word}`}>
           <button className="orig-x" aria-label="Close" onClick={() => setPick(null)}>✕</button>
           {entry ? (
             <>
               <p className="orig-top">
-                <span className="orig-heb" lang="he" dir="rtl">{entry[0]}</span>
+                <span className="orig-heb" lang={greek ? 'el' : 'he'} dir={greek ? 'ltr' : 'rtl'}>{entry[0]}</span>
                 <span className="orig-say">{entry[1]}</span>
-                <span className="orig-num">H{chosen.num}</span>
+                <span className="orig-num">{greek ? 'G' : 'H'}{chosen.num}</span>
               </p>
               <p className="orig-eng">English here: <b>{chosen.word}</b></p>
               <p className="orig-def">{entry[2]}</p>
               {entry[3] && <p className="orig-kjv">King James renderings: {entry[3].replace(/\.$/, '')}</p>}
               <p className="orig-note">
-                From Strong's dictionary, a starting point. A Hebrew word is often translated several ways, so the English here is one choice among them.
+                From Strong's dictionary, a starting point. A {language} word is often translated several ways, so the English here is one choice among them.
               </p>
             </>
           ) : (
-            <p className="orig-def">Looking up the Hebrew…</p>
+            <p className="orig-def">Looking up the {language}…</p>
           )}
         </aside>
       )}

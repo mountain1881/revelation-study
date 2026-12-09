@@ -1,16 +1,16 @@
-// Builds the Hebrew word data for the Old Testament, from two raw files in data/raw:
+// Builds the Hebrew and Greek word data, from raw files in data/raw:
 //   - the WEB text with Strong's tags (eBible.org USFX XML, already used by build-data.mjs)
-//   - Strong's Hebrew dictionary (Open Scriptures JSON, CC-BY-SA):
-//     https://github.com/openscriptures/strongs  ->  hebrew/strongs-hebrew-dictionary.js
-//       saved as data/raw/strongs-hebrew-dictionary.js
+//   - Strong's dictionaries (Open Scriptures JSON, CC-BY-SA), from https://github.com/openscriptures/strongs
+//       hebrew/strongs-hebrew-dictionary.js  ->  data/raw/strongs-hebrew-dictionary.js
+//       greek/strongs-greek-dictionary.js    ->  data/raw/strongs-greek-dictionary.js
 // Output:
-//   public/data/ot/<Abbr>.json   { "45.7": ["form","H3335", ...] }   one file per book
-//   public/data/strongs-heb.json { "H3335": [lemma, transliteration, definition, KJV renderings] }
+//   public/data/ot/<Abbr>.json and public/data/nt/<Abbr>.json   { "45.7": ["form","3335", ...] }, one file per book
+//   public/data/strongs-heb.json and strongs-grk.json            { "3335": [word, how it is said, definition, KJV renderings] }
 //
 // The tags in the WEB file are loose: content words are mostly right, but small words often carry a
 // neighbour's tag, and a few content words are wrong. So a tag is kept only when the English word
 // shows up in that Strong's entry's own definition or KJV renderings. Anything else is left untagged
-// and the app says so, instead of showing a wrong Hebrew word.
+// and the app says so, instead of showing a wrong original word.
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +19,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const rawDir = join(root, 'data', 'raw');
 const outDir = join(root, 'public', 'data');
 mkdirSync(join(outDir, 'ot'), { recursive: true });
+mkdirSync(join(outDir, 'nt'), { recursive: true });
 
 // USFX id -> app abbreviation, Old Testament only
 const OT = [
@@ -30,11 +31,22 @@ const OT = [
   ['OBA', 'Obad'], ['JON', 'Jonah'], ['MIC', 'Mic'], ['NAM', 'Nah'], ['HAB', 'Hab'], ['ZEP', 'Zeph'],
   ['HAG', 'Hag'], ['ZEC', 'Zech'], ['MAL', 'Mal'],
 ];
-const abbrOf = new Map(OT);
+const NT = [
+  ['MAT', 'Matt'], ['MRK', 'Mark'], ['LUK', 'Luke'], ['JHN', 'John'], ['ACT', 'Acts'], ['ROM', 'Rom'],
+  ['1CO', '1Cor'], ['2CO', '2Cor'], ['GAL', 'Gal'], ['EPH', 'Eph'], ['PHP', 'Phil'], ['COL', 'Col'],
+  ['1TH', '1Thess'], ['2TH', '2Thess'], ['1TI', '1Tim'], ['2TI', '2Tim'], ['TIT', 'Titus'], ['PHM', 'Phlm'],
+  ['HEB', 'Heb'], ['JAS', 'Jas'], ['1PE', '1Pet'], ['2PE', '2Pet'], ['1JN', '1John'], ['2JN', '2John'],
+  ['3JN', '3John'], ['JUD', 'Jude'], ['REV', 'Rev'],
+];
+const folderOf = new Map([...OT.map((b) => [b[0], 'ot']), ...NT.map((b) => [b[0], 'nt'])]);
+const abbrOf = new Map([...OT, ...NT]);
 
 // ---------- dictionary ----------
-const dictSrc = readFileSync(join(rawDir, 'strongs-hebrew-dictionary.js'), 'utf8');
-const dict = JSON.parse(dictSrc.slice(dictSrc.indexOf('{"H1"'), dictSrc.lastIndexOf('}') + 1));
+function readDict(file, first) {
+  const src = readFileSync(join(rawDir, file), 'utf8');
+  return JSON.parse(src.slice(src.indexOf('{"' + first), src.lastIndexOf('}') + 1));
+}
+const dict = { ...readDict('strongs-hebrew-dictionary.js', 'H1"'), ...readDict('strongs-greek-dictionary.js', 'G') };
 
 // ---------- matching an English word to a Strong's entry ----------
 const STOP = new Set(
@@ -66,6 +78,7 @@ function defTokens(num) {
 }
 // The name of the LORD is printed "Yahweh" here, and "Jehovah" or "LORD" in Strong's.
 const NAME_OK = { H3068: ['yahweh', 'lord', 'god'], H3069: ['yahweh', 'lord', 'god'] };
+const translit = (e) => e.xlit ?? e.translit ?? '';
 function keep(word, num) {
   const lower = word.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
   if (!lower || STOP.has(lower)) return false;
@@ -90,7 +103,7 @@ for (let m; (m = bookRe.exec(xml)); ) {
   for (let v; (v = verseRe.exec(m[2])); ) {
     const body = v[4].replace(/<f\b[\s\S]*?<\/f>/g, '').replace(/<x\b[\s\S]*?<\/x>/g, '');
     const list = [];
-    for (const w of body.matchAll(/<w s="(H\d+)"[^>]*>([^<]*)<\/w>/g)) {
+    for (const w of body.matchAll(/<w s="([HG]\d+)"[^>]*>([^<]*)<\/w>/g)) {
       total++;
       const word = w[2].replace(/&(amp|lt|gt|quot|apos);/g, (e) => ENT[e]).trim();
       if (!keep(word, w[1])) continue;
@@ -103,14 +116,17 @@ for (let m; (m = bookRe.exec(xml)); ) {
       out[key] = out[key] ? out[key].concat(list) : list;
     }
   }
-  writeFileSync(join(outDir, 'ot', `${abbr}.json`), JSON.stringify(out));
+  writeFileSync(join(outDir, folderOf.get(m[1]), `${abbr}.json`), JSON.stringify(out));
 }
 
 // ---------- only the dictionary entries that are used ----------
-const small = {};
-for (const num of used) {
-  const e = dict[num];
-  small[num.slice(1)] = [e.lemma ?? '', e.xlit ?? '', e.strongs_def ?? '', e.kjv_def ?? ''];
+for (const [letter, file] of [['H', 'strongs-heb.json'], ['G', 'strongs-grk.json']]) {
+  const small = {};
+  for (const num of used) {
+    if (num[0] !== letter) continue;
+    const e = dict[num];
+    small[num.slice(1)] = [e.lemma ?? '', translit(e), (e.strongs_def ?? '').trim(), e.kjv_def ?? ''];
+  }
+  writeFileSync(join(outDir, file), JSON.stringify(small));
 }
-writeFileSync(join(outDir, 'strongs-heb.json'), JSON.stringify(small));
 console.log(`tags: ${total}, kept: ${kept} (${Math.round((kept / total) * 100)}%), entries: ${used.size}`);
