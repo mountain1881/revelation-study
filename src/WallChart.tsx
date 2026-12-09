@@ -146,7 +146,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     return () => ro.disconnect()
   }, [])
 
-  // The tab for the chart you are looking at lights up as you scroll.
+  const activeRef = useRef(active)
+  const lockUntil = useRef(0)
+
+  // The tab for the chart you are looking at lights up as you scroll, and the years follow it.
   const onScroll = () => {
     const el = scroller.current
     if (!el || single) return
@@ -155,7 +158,15 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       const sec = document.getElementById('wc-sec-' + c.id)
       if (sec && sec.offsetTop <= el.scrollTop + 60) cur = c.id
     }
-    if (cur) setActive(cur)
+    if (cur && cur !== activeRef.current) {
+      activeRef.current = cur
+      setActive(cur)
+      // Scrolling down into the next chart brings its own years into view, as its tab does.
+      if (Date.now() >= lockUntil.current) {
+        const left = leftFor(cur)
+        if (left !== null) el.scrollTo({ left, behavior: 'smooth' })
+      }
+    }
   }
 
   // With one chart at a time, showing a chart puts its own years in the middle of the screen.
@@ -186,12 +197,11 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     if (el) el.scrollLeft = Math.max(0, (year - MIN_YEAR) * ppyNow - el.clientWidth / 2)
   }
 
-  // A tab takes you to that chart: down to its section and across to the years it covers.
-  const jump = (id: string, smooth = true) => {
+  // Where to scroll sideways to see a chart's own years.
+  const leftFor = (id: string): number | null => {
     const el = scroller.current
-    const sec = document.getElementById('wc-sec-' + id)
     const chart = CHARTS.find((c) => c.id === id)
-    if (!el || !sec || !chart) return
+    if (!el || !chart) return null
     // How far right the chart went before the extra room was added: the last year, or the end of the
     // longest label past it. The older tabs never scroll beyond this, so they keep their usual view.
     const farthestRight = () => {
@@ -208,9 +218,21 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     const left = centred
       ? ((chart.axis.start + chart.axis.end) / 2 - MIN_YEAR) * ppy - el.clientWidth / 2
       : Math.min((chart.axis.start - MIN_YEAR) * ppy - 20, farthestRight() - el.clientWidth)
+    return Math.max(0, left)
+  }
+
+  // A tab takes you to that chart: down to its section and across to the years it covers.
+  const jump = (id: string, smooth = true) => {
+    const el = scroller.current
+    const sec = document.getElementById('wc-sec-' + id)
+    const left = leftFor(id)
+    if (!el || !sec || left === null) return
+    // While this scroll is under way, passing other charts must not pull the view sideways.
+    lockUntil.current = Date.now() + (smooth ? 1500 : 500)
+    activeRef.current = id
     el.scrollTo({
       top: sec.offsetTop - 28,
-      left: Math.max(0, left),
+      left,
       behavior: smooth ? 'smooth' : 'auto',
     })
     setActive(id)
@@ -230,6 +252,8 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     if (single) centreChart(active, v.zoom)
     else {
       centreOn(START_YEAR, v.zoom)
+      lockUntil.current = Date.now() + 500
+      activeRef.current = CHARTS[0].id
       setActive(CHARTS[0].id)
     }
   }
