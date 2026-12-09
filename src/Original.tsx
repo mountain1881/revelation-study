@@ -36,6 +36,7 @@ export function OriginalVerse({
   greek,
   books,
   go,
+  onLookup,
 }: {
   abbr: string
   chapter: number
@@ -45,6 +46,7 @@ export function OriginalVerse({
   greek: boolean
   books: Book[]
   go: (hash: string) => void
+  onLookup?: (code: string) => void
 }) {
   const language = greek ? 'Greek' : 'Hebrew'
   const [tags, setTags] = useState<string[] | null>(null)
@@ -107,7 +109,11 @@ export function OriginalVerse({
               <p className="orig-top">
                 <span className="orig-heb" lang={greek ? 'el' : 'he'} dir={greek ? 'ltr' : 'rtl'}>{entry[0]}</span>
                 <span className="orig-say">{entry[1]}</span>
-                <span className="orig-num">{greek ? 'G' : 'H'}{chosen.num}</span>
+                <button
+                  className="orig-num orig-numlink"
+                  title="Open in Strong's dictionary"
+                  onClick={() => onLookup?.((greek ? 'G' : 'H') + chosen.num)}
+                >{greek ? 'G' : 'H'}{chosen.num}</button>
               </p>
               <p className="orig-eng">English here: <b>{chosen.word}</b></p>
               <p className="orig-def">{entry[2]}</p>

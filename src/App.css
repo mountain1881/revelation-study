@@ -597,3 +597,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .orig-verses li a b { color: var(--accent); }
 .orig-verses li a em { margin-left: .3rem; padding: 0 .35rem; background: #f6e3a1; border-radius: 3px; font-style: normal; font-size: .78rem; }
 .orig-verses li a span { display: block; color: var(--muted); font-size: .8rem; }
+
+.orig-numlink { background: none; cursor: pointer; text-decoration: underline; }
+.orig-numlink:hover { filter: brightness(1.2); }
+.str-pop .tl-drag { cursor: move; user-select: none; touch-action: none; }

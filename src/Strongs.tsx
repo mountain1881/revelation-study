@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { PointerEvent } from 'react'
 import type { Book } from './lib/bible'
 import { WhereElse } from './Uses'
 
@@ -72,11 +73,41 @@ function EntryView({ row, onBack, books, go }: { row: Row; onBack?: () => void; 
 }
 
 /** Look up a Strong's entry by number (H7451, G3056) or by an English word or the sound of the word. */
-export function StrongsLookup({ onClose, books, go }: { onClose: () => void; books: Book[]; go: (hash: string) => void }) {
+export function StrongsLookup({ onClose, books, go, start }: { onClose: () => void; books: Book[]; go: (hash: string) => void; start?: { q: string; n: number } | null }) {
   const [rows, setRows] = useState<Row[] | null>(null)
-  const [query, setQuery] = useState('')
+  const [query, setQuery] = useState(start?.q ?? '')
+  const [pos, setPos] = useState<{ x: number; y: number } | null>(() => {
+    try { return JSON.parse(localStorage.getItem('rs-str-pos') || 'null') } catch { return null }
+  })
+  const grab = useRef<{ dx: number; dy: number } | null>(null)
+  const isPhone = () => window.matchMedia('(max-width: 860px)').matches
+  const clampPos = (x: number, y: number) => ({
+    x: Math.min(Math.max(0, x), Math.max(0, window.innerWidth - 120)),
+    y: Math.min(Math.max(0, y), Math.max(0, window.innerHeight - 60)),
+  })
+  const startDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (isPhone() || (e.target as HTMLElement).closest('button, a')) return
+    const rect = box.current?.getBoundingClientRect()
+    if (!rect) return
+    grab.current = { dx: e.clientX - rect.left, dy: e.clientY - rect.top }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const moveDrag = (e: PointerEvent<HTMLDivElement>) => {
+    if (grab.current) setPos(clampPos(e.clientX - grab.current.dx, e.clientY - grab.current.dy))
+  }
+  const endDrag = () => {
+    if (!grab.current) return
+    grab.current = null
+    localStorage.setItem('rs-str-pos', JSON.stringify(pos))
+  }
+  const resetPos = () => { setPos(null); localStorage.removeItem('rs-str-pos') }
   const [lang, setLang] = useState<'' | Lang>('')
   const [picked, setPicked] = useState<Row | null>(null)
+
+  // Another number was tapped on a word card: look that one up.
+  useEffect(() => {
+    if (start) { setQuery(start.q); setLang(''); setPicked(null) }
+  }, [start?.n]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => { loadAll().then(setRows).catch(() => setRows([])) }, [])
 
@@ -87,6 +118,7 @@ export function StrongsLookup({ onClose, books, go }: { onClose: () => void; boo
       const el = box.current
       if (!el) return
       el.style.transform = ''
+      if (el.style.position === 'fixed') return // moved by hand
       if (window.matchMedia('(max-width: 860px)').matches) return // on a phone it is a sheet at the bottom
       const r = el.getBoundingClientRect()
       let dx = 0
@@ -126,8 +158,22 @@ export function StrongsLookup({ onClose, books, go }: { onClose: () => void; boo
   }, [rows, query, lang])
 
   return (
-    <div ref={box} className="lists-pop str-pop" role="region" aria-label="Strong's dictionary">
-      <div className="lists-head">
+    <div
+      ref={box}
+      className="lists-pop str-pop"
+      role="region"
+      aria-label="Strong's dictionary"
+      style={pos && !isPhone() ? { position: 'fixed', left: pos.x, top: pos.y, right: 'auto', transform: 'none' } : undefined}
+    >
+      <div
+        className="lists-head tl-drag"
+        onPointerDown={startDrag}
+        onPointerMove={moveDrag}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onDoubleClick={(e) => { if (!(e.target as HTMLElement).closest('button')) resetPos() }}
+        title="Drag to move; double-click to put it back"
+      >
         <strong>Strong's dictionary</strong>
         <button className="search-close" onClick={onClose} aria-label="Close Strong's">✕</button>
       </div>

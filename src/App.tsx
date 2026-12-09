@@ -202,6 +202,12 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const [tlOpen, setTlOpen] = useState(false)
   const [prOpen, setPrOpen] = useState(false)
   const [strOpen, setStrOpen] = useState(false)
+  const [strStart, setStrStart] = useState<{ q: string; n: number } | null>(null)
+  const lookUp = (code: string) => {
+    setListsOpen(false); setTlOpen(false); setPrOpen(false)
+    setStrStart({ q: code, n: Date.now() })
+    setStrOpen(true)
+  }
   const [tlFocus, setTlFocus] = useState<Target | null>(null)
   // Tapping a name in the text (a king, Pilate, a Herod) opens the timeline already pointing at it.
   const openTimeline = (target: Target) => {
@@ -284,7 +290,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           >
             Strong's
           </button>
-          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} />}
+          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} start={strStart} />}
         </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
@@ -481,6 +487,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               pos={shownPos}
               go={go}
               lists={lists}
+              onLookup={lookUp}
             />
           ) : (
             <p className="empty">Select a verse to see its cross-references.</p>
@@ -504,7 +511,9 @@ function Connections({
   pos,
   go,
   lists,
+  onLookup,
 }: {
+  onLookup: (code: string) => void
   data: BibleData
   pos: { book: number; chapter: number; verse: number }
   go: (h: string) => void
@@ -526,6 +535,7 @@ function Connections({
         greek={pos.book >= OT_BOOKS}
         books={books}
         go={go}
+        onLookup={onLookup}
       />
       <AddToList
         api={lists}
