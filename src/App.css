@@ -548,3 +548,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 
 /* On the prophecy charts a dashed line is drawn as real dashes, so it is easy to tell from a solid one. */
 .tl-bar.dashed { background-image: repeating-linear-gradient(90deg, transparent 0 6px, var(--paper) 6px 10px); }
+
+/* The rows with no agreed date: a soft tint and a small square in the lane's color, so they are easy to find. */
+.wc-undated button { background: #fbf4de; border-color: #cdbb85; padding: .1rem .4rem .1rem .3rem; }
+.wc-undated button:hover { background: var(--focus); }
+.wc-undated button.lit { background: #f6e3a1; border: 1px solid #c9a227; }
+.wc-chipdot.tl-bar { position: static; display: inline-block; width: .6rem; height: .6rem; margin-right: .3rem; vertical-align: -1px; border-radius: 2px; }

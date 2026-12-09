@@ -394,7 +394,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                         <p key={i} className="wc-undated">
                           No agreed date:{' '}
                           {part.items.map((e) => (
-                            <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>{lit(e) ? '★ ' : ''}{e.name}</button>
+                            <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>
+                              <i className={`tl-bar lane-${e.lane} wc-chipdot`} />
+                              {lit(e) ? '★ ' : ''}{e.name}
+                            </button>
                           ))}
                         </p>
                       ),
