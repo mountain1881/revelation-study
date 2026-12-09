@@ -133,7 +133,7 @@ export function StrongsLookup({ onClose, books, go, start }: { onClose: () => vo
 
   const results = useMemo(() => {
     const q = query.trim()
-    if (!rows || !q) return null
+    if (!rows || !q || (q.length < 2 && !/^[0-9]$/.test(q))) return null
     const wanted = (r: Row) => !lang || r.lang === lang
     // A number: H7451, g3056, or just 7451 (shows the Hebrew and the Greek one).
     const n = q.match(/^([hg])?\s*0*([0-9]{1,4})$/i)
@@ -147,11 +147,20 @@ export function StrongsLookup({ onClose, books, go, start }: { onClose: () => vo
     for (const r of rows) {
       if (!wanted(r)) continue
       let s = 0
-      if (want.length && want.every((w) => r.kjv.has(w))) s = 3 // the King James uses this word for it
+      if (want.length && want.every((w) => r.kjv.has(w))) {
+        s = 3 // the King James uses this word for it
+        // ahead of those that only contain it ("godless"): its own definition says it, or it is the first rendering listed
+        if (want.every((w) => r.words.has(w)) && want.every((w) => tokens(r.entry[2]).includes(w))) s += 0.5
+        if (want.length === 1 && tokens(r.entry[3].split(/[,;(]/)[0])[0] === want[0]) s += 0.5
+      }
       else if (want.length && want.every((w) => r.words.has(w))) s = 2 // it is in the definition
-      if (sound.length > 1 && (r.say === sound || plain(r.entry[0]) === sound)) s = Math.max(s, 4)
+      if (sound.length > 1 && (r.say === sound || plain(r.entry[0]) === sound)) s = Math.max(s, 5)
       else if (sound.length > 2 && r.say.startsWith(sound)) s = Math.max(s, 1)
       if (s) scored.push({ r, s })
+    }
+    // A very short search ("el") is usually a sound. Keep the entries that match it, not every definition that mentions it.
+    if (q.length <= 3 && scored.some((x) => x.s >= 3)) {
+      for (let i = scored.length - 1; i >= 0; i--) if (scored[i].s < 3) scored.splice(i, 1)
     }
     scored.sort((a, b) => b.s - a.s || a.r.num.length - b.r.num.length || Number(a.r.num) - Number(b.r.num))
     return scored.map((x) => x.r)
