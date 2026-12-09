@@ -50,6 +50,12 @@ function loadAll(): Promise<Row[]> {
   return loading
 }
 
+/** Short notes for words people often look for under another name. */
+export const WORD_NOTES: Record<string, string> = {
+  H7706: 'Shaddai. With El before it (El Shaddai) it is "God Almighty" in this Bible: Genesis 17:1, 28:3, 35:11, 43:14, 48:3, Exodus 6:3 and Ezekiel 10:5. On its own it is "the Almighty", mostly in Job.',
+  H410: 'El is a short word for God. Elohim (H430) is the usual plural form. This Bible says "God", so El shows in English only inside names such as El Paran and Beth El.',
+}
+
 const short = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
 
 function EntryView({ row, onBack, books, go }: { row: Row; onBack?: () => void; books: Book[]; go: (hash: string) => void }) {
@@ -64,6 +70,7 @@ function EntryView({ row, onBack, books, go }: { row: Row; onBack?: () => void; 
       </p>
       <p className="orig-def">{def}</p>
       {kjv && <p className="orig-kjv">King James renderings: {kjv.replace(/\.$/, '')}</p>}
+      {WORD_NOTES[row.code] && <p className="orig-note"><b>Note:</b> {WORD_NOTES[row.code]}</p>}
       <p className="orig-note">
         From Strong's dictionary, a starting point. A {row.lang === 'G' ? 'Greek' : 'Hebrew'} word is often translated several ways.
       </p>

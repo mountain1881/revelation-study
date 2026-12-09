@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import type { Book } from './lib/bible'
 import { WhereElse } from './Uses'
+import { WORD_NOTES } from './Strongs'
 
 /** The Hebrew or Greek behind an English word: [the word, how it is said, Strong's definition, KJV renderings]. */
 type Entry = [string, string, string, string]
@@ -118,6 +119,7 @@ export function OriginalVerse({
               <p className="orig-eng">English here: <b>{chosen.word}</b></p>
               <p className="orig-def">{entry[2]}</p>
               {entry[3] && <p className="orig-kjv">King James renderings: {entry[3].replace(/\.$/, '')}</p>}
+              {WORD_NOTES[(greek ? 'G' : 'H') + chosen.num] && <p className="orig-note"><b>Note:</b> {WORD_NOTES[(greek ? 'G' : 'H') + chosen.num]}</p>}
               <p className="orig-note">
                 From Strong's dictionary, a starting point. A {language} word is often translated several ways, so the English here is one choice among them.
               </p>
