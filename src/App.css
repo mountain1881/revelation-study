@@ -554,3 +554,18 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-undated button:hover { background: var(--focus); }
 .wc-undated button.lit { background: #f6e3a1; border: 1px solid #c9a227; }
 .wc-chipdot.tl-bar { position: static; display: inline-block; width: .6rem; height: .6rem; margin-right: .3rem; vertical-align: -1px; border-radius: 2px; }
+
+/* Tap a word in an Old Testament verse to see the Hebrew behind it. */
+.orig-word { font: inherit; color: inherit; background: none; border: none; padding: 0; margin: 0; cursor: pointer; border-bottom: 1.5px dotted var(--accent); }
+.orig-word:hover, .orig-word.on { background: #f6e3a1; border-bottom-style: solid; }
+.orig-hint { margin: -.7rem 0 1rem; font-size: .75rem; color: var(--muted); font-family: system-ui, sans-serif; }
+.orig-card { position: relative; margin: -.4rem 0 1rem; padding: .7rem .9rem; background: #fbf4de; border: 1px solid #cdbb85; border-radius: 8px; }
+.orig-card p { margin: 0 0 .4rem; }
+.orig-x { position: absolute; top: .3rem; right: .4rem; background: none; border: none; cursor: pointer; color: var(--muted); font-size: .9rem; }
+.orig-top { display: flex; align-items: baseline; gap: .7rem; flex-wrap: wrap; padding-right: 1.5rem; }
+.orig-heb { font-size: 1.6rem; line-height: 1.2; }
+.orig-say { font-style: italic; }
+.orig-num { font-family: system-ui, sans-serif; font-size: .75rem; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 .3rem; }
+.orig-eng, .orig-def { font-size: .9rem; }
+.orig-kjv { font-size: .82rem; color: var(--muted); }
+.orig-note { font-size: .72rem; color: var(--muted); font-family: system-ui, sans-serif; margin-bottom: 0 !important; }

@@ -5,6 +5,7 @@ import { Timeline, linkNames } from './Timeline'
 import WallChart, { resetWallView } from './WallChart'
 import { chartForBook, nameTarget, PROPHECY_CHARTS, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
+import { OriginalVerse } from './Original'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
 import {
@@ -478,7 +479,9 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       <footer className="footer">
         Text: World English Bible (public domain). Cross-references:{' '}
         <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a>{' '}
-        (CC-BY), ranked by community votes.
+        (CC-BY), ranked by community votes. Hebrew words: Strong's dictionary, from{' '}
+        <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noreferrer">Open Scriptures</a>{' '}
+        (CC-BY-SA), matched to the text by the World English Bible's own tags.
       </footer>
     </div>
   )
@@ -503,7 +506,11 @@ function Connections({
   return (
     <>
       <h3>{books[pos.book].name} {pos.chapter}:{pos.verse}</h3>
-      <blockquote className="focus">{verseText(books, pos)}</blockquote>
+      {pos.book < OT_BOOKS ? (
+        <OriginalVerse abbr={books[pos.book].abbr} chapter={pos.chapter} verse={pos.verse} text={verseText(books, pos)} />
+      ) : (
+        <blockquote className="focus">{verseText(books, pos)}</blockquote>
+      )}
       <AddToList
         api={lists}
         verse={{
