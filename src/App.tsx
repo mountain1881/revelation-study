@@ -99,8 +99,14 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     setPanelPos(null)
     if (pos.verse) navigate(pos.book, pos.chapter, null)
   }
+  // After Start over the cards sit on Revelation 1:1, but that verse must not put itself back on the trail.
+  const skipTrailKey = useRef<string | null>(null)
   useEffect(() => {
     if (!activeKey) return
+    if (skipTrailKey.current === activeKey) {
+      skipTrailKey.current = null
+      return
+    }
     setTrail((t) => {
       if (t.some((s) => s.key === activeKey)) return t
       const stop = {
@@ -323,6 +329,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             onClick={() => {
               // Both cards go back together: the chapter on the left and verse 1's cross-references on the right.
               setTrail([])
+              const home = posKey({ book: REVELATION, chapter: 1, verse: 1 })
+              skipTrailKey.current = activeKey === home ? null : home
               resetWallView(lists.lists, lists.studying?.listId ?? null) // the full-page chart shows every chart again
               setAnchor({ book: REVELATION, chapter: 1 })
               navigate(REVELATION, 1, 1)
