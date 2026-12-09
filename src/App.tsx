@@ -284,7 +284,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           >
             Strong's
           </button>
-          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} />}
+          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} />}
         </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
@@ -524,6 +524,8 @@ function Connections({
         verse={pos.verse}
         text={verseText(books, pos)}
         greek={pos.book >= OT_BOOKS}
+        books={books}
+        go={go}
       />
       <AddToList
         api={lists}

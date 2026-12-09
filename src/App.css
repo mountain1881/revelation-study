@@ -585,3 +585,15 @@ button.tl-row:hover { background: var(--accent-soft); }
 .str-back { background: none; border: none; cursor: pointer; color: var(--accent); font: inherit; font-size: .8rem; padding: 0; margin-bottom: .4rem; }
 .str-eg { font: inherit; background: none; border: none; border-bottom: 1px dotted var(--accent); color: var(--accent); cursor: pointer; padding: 0; }
 .str-entry { margin-top: .6rem; }
+
+/* Where else a word is used. */
+.orig-where { font: inherit; font-size: .8rem; padding: .2rem .7rem; border: 1px solid var(--accent); border-radius: 6px; background: var(--paper); color: var(--accent); cursor: pointer; margin-top: .3rem; }
+.orig-ways { display: flex; flex-wrap: wrap; gap: .3rem .5rem; font-size: .85rem; }
+.orig-ways span { background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0 .55rem; }
+.orig-ways i { color: var(--muted); font-size: .75rem; }
+.orig-verses { list-style: none; margin: .4rem 0 0; padding: 0; max-height: 18rem; overflow-y: auto; }
+.orig-verses li a { display: block; padding: .3rem .2rem; border-top: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .85rem; line-height: 1.4; }
+.orig-verses li a:hover { background: var(--accent-soft); }
+.orig-verses li a b { color: var(--accent); }
+.orig-verses li a em { margin-left: .3rem; padding: 0 .35rem; background: #f6e3a1; border-radius: 3px; font-style: normal; font-size: .78rem; }
+.orig-verses li a span { display: block; color: var(--muted); font-size: .8rem; }

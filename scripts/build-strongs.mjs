@@ -6,6 +6,7 @@
 // Output:
 //   public/data/ot/<Abbr>.json and public/data/nt/<Abbr>.json   { "45.7": ["form","3335", ...] }, one file per book
 //   public/data/strongs-heb.json and strongs-grk.json            { "3335": [word, how it is said, definition, KJV renderings] }
+//   public/data/uses-heb.json and uses-grk.json                  where each word is used, for the "where else" list
 //   public/data/dict-heb.json and dict-grk.json                  the same, for every entry, for the Strong's lookup box
 //
 // The tags in the WEB file are loose: content words are mostly right, but small words often carry a
@@ -92,6 +93,9 @@ function keep(word, num) {
 const xml = readFileSync(join(rawDir, 'web', 'eng-web_usfx.xml'), 'utf8');
 const ENT = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&apos;': "'" };
 const used = new Set();
+// Where each word is used: uses['H7451'] = { w: [English words], u: [book, chapter, verse, word, ...] }
+const ORDER = [...OT, ...NT].map((b) => b[0]);
+const uses = {};
 let total = 0;
 let kept = 0;
 
@@ -111,6 +115,16 @@ for (let m; (m = bookRe.exec(xml)); ) {
       kept++;
       used.add(w[1]);
       list.push(word, w[1].slice(1));
+      const bookIdx = ORDER.indexOf(m[1]);
+      const u = (uses[w[1]] ??= { w: [], u: [], seen: new Set() });
+      const english = word.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
+      const mark = bookIdx + '.' + v[2] + '.' + v[3] + '.' + english;
+      if (!u.seen.has(mark)) {
+        u.seen.add(mark);
+        let wi = u.w.indexOf(english);
+        if (wi < 0) wi = u.w.push(english) - 1;
+        u.u.push(bookIdx, Number(v[2]), Number(v[3]), wi);
+      }
     }
     if (list.length) {
       const key = `${v[2]}.${v[3]}`;
@@ -129,6 +143,15 @@ for (const [letter, file] of [['H', 'strongs-heb.json'], ['G', 'strongs-grk.json
     small[num.slice(1)] = [e.lemma ?? '', translit(e), (e.strongs_def ?? '').trim(), e.kjv_def ?? ''];
   }
   writeFileSync(join(outDir, file), JSON.stringify(small));
+}
+
+// Where each word is used, for the "where else" list.
+for (const [letter, file] of [['H', 'uses-heb.json'], ['G', 'uses-grk.json']]) {
+  const out = {};
+  for (const [num, u] of Object.entries(uses)) {
+    if (num[0] === letter) out[num.slice(1)] = { w: u.w, u: u.u };
+  }
+  writeFileSync(join(outDir, file), JSON.stringify(out));
 }
 
 // The whole of each dictionary, for the Strong's lookup box.

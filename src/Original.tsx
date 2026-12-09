@@ -1,4 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
+import type { Book } from './lib/bible'
+import { WhereElse } from './Uses'
 
 /** The Hebrew or Greek behind an English word: [the word, how it is said, Strong's definition, KJV renderings]. */
 type Entry = [string, string, string, string]
@@ -32,6 +34,8 @@ export function OriginalVerse({
   verse,
   text,
   greek,
+  books,
+  go,
 }: {
   abbr: string
   chapter: number
@@ -39,6 +43,8 @@ export function OriginalVerse({
   text: string
   /** The New Testament has Greek behind it, the Old Testament Hebrew. */
   greek: boolean
+  books: Book[]
+  go: (hash: string) => void
 }) {
   const language = greek ? 'Greek' : 'Hebrew'
   const [tags, setTags] = useState<string[] | null>(null)
@@ -109,6 +115,7 @@ export function OriginalVerse({
               <p className="orig-note">
                 From Strong's dictionary, a starting point. A {language} word is often translated several ways, so the English here is one choice among them.
               </p>
+              <WhereElse lang={greek ? 'G' : 'H'} num={chosen.num} books={books} go={go} />
             </>
           ) : (
             <p className="orig-def">Looking up the {language}…</p>

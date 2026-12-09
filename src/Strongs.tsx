@@ -1,4 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import type { Book } from './lib/bible'
+import { WhereElse } from './Uses'
 
 /** [Hebrew or Greek word, how it is said, Strong's definition, KJV renderings] */
 type Entry = [string, string, string, string]
@@ -49,7 +51,7 @@ function loadAll(): Promise<Row[]> {
 
 const short = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
 
-function EntryView({ row, onBack }: { row: Row; onBack?: () => void }) {
+function EntryView({ row, onBack, books, go }: { row: Row; onBack?: () => void; books: Book[]; go: (hash: string) => void }) {
   const [heb, say, def, kjv] = row.entry
   return (
     <aside className="orig-card str-entry" aria-label={`Strong's ${row.code}`}>
@@ -64,12 +66,13 @@ function EntryView({ row, onBack }: { row: Row; onBack?: () => void }) {
       <p className="orig-note">
         From Strong's dictionary, a starting point. A {row.lang === 'G' ? 'Greek' : 'Hebrew'} word is often translated several ways.
       </p>
+      <WhereElse lang={row.lang} num={row.num} books={books} go={go} />
     </aside>
   )
 }
 
 /** Look up a Strong's entry by number (H7451, G3056) or by an English word or the sound of the word. */
-export function StrongsLookup({ onClose }: { onClose: () => void }) {
+export function StrongsLookup({ onClose, books, go }: { onClose: () => void; books: Book[]; go: (hash: string) => void }) {
   const [rows, setRows] = useState<Row[] | null>(null)
   const [query, setQuery] = useState('')
   const [lang, setLang] = useState<'' | Lang>('')
@@ -150,9 +153,9 @@ export function StrongsLookup({ onClose }: { onClose: () => void }) {
           <button className="str-eg" onClick={() => setQuery('agape')}>agape</button>.
         </p>
       )}
-      {picked && <EntryView row={picked} onBack={() => setPicked(null)} />}
+      {picked && <EntryView row={picked} onBack={() => setPicked(null)} books={books} go={go} />}
       {!picked && results && results.length === 0 && <p className="empty">Nothing found. Try another word, or a number like H430.</p>}
-      {!picked && results && results.length === 1 && <EntryView row={results[0]} />}
+      {!picked && results && results.length === 1 && <EntryView row={results[0]} books={books} go={go} />}
       {!picked && results && results.length > 1 && (
         <>
           <p className="str-count">{results.length > 40 ? `Showing 40 of ${results.length}. Add a word to narrow it.` : `${results.length} entries`}</p>
