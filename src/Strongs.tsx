@@ -1,0 +1,175 @@
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+
+/** [Hebrew or Greek word, how it is said, Strong's definition, KJV renderings] */
+type Entry = [string, string, string, string]
+type Lang = 'H' | 'G'
+type Row = { code: string; lang: Lang; num: string; entry: Entry; words: Set<string>; kjv: Set<string>; say: string }
+
+const base = import.meta.env.BASE_URL
+let loading: Promise<Row[]> | null = null
+
+// Shorten a word so "created" and "create" meet. Short words are left alone.
+function stem(w: string) {
+  let t = w.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '')
+  if (t.length > 4 && t.endsWith('ies')) t = t.slice(0, -3) + 'y'
+  else if (t.length > 5 && t.endsWith('ing')) t = t.slice(0, -3)
+  else if (t.length > 5 && t.endsWith('ed')) t = t.slice(0, -2)
+  else if (t.length > 5 && t.endsWith('es')) t = t.slice(0, -2)
+  else if (t.length > 4 && t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1)
+  if (t.length > 3 && t.endsWith('e')) t = t.slice(0, -1)
+  return t
+}
+const tokens = (s: string) => s.toLowerCase().split(/[^a-z]+/).filter(Boolean).map(stem)
+// Letters with marks (ʼ, â, ó) so a search for "ra" or "logos" still finds them.
+const plain = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '')
+
+function loadAll(): Promise<Row[]> {
+  loading ??= Promise.all([
+    fetch(`${base}data/dict-heb.json`).then((r) => r.json() as Promise<Record<string, Entry>>),
+    fetch(`${base}data/dict-grk.json`).then((r) => r.json() as Promise<Record<string, Entry>>),
+  ]).then(([h, g]) => {
+    const rows: Row[] = []
+    for (const [lang, dict] of [['H', h], ['G', g]] as const) {
+      for (const [num, entry] of Object.entries(dict)) {
+        rows.push({
+          code: lang + num,
+          lang,
+          num,
+          entry,
+          words: new Set(tokens(`${entry[2]} ${entry[3]}`)),
+          kjv: new Set(tokens(entry[3])),
+          say: plain(entry[1]),
+        })
+      }
+    }
+    return rows
+  })
+  return loading
+}
+
+const short = (s: string, n: number) => (s.length > n ? s.slice(0, n).replace(/\s+\S*$/, '') + '…' : s)
+
+function EntryView({ row, onBack }: { row: Row; onBack?: () => void }) {
+  const [heb, say, def, kjv] = row.entry
+  return (
+    <aside className="orig-card str-entry" aria-label={`Strong's ${row.code}`}>
+      {onBack && <button className="str-back" onClick={onBack}>← Results</button>}
+      <p className="orig-top">
+        <span className="orig-heb" lang={row.lang === 'G' ? 'el' : 'he'} dir={row.lang === 'G' ? 'ltr' : 'rtl'}>{heb}</span>
+        <span className="orig-say">{say}</span>
+        <span className="orig-num">{row.code}</span>
+      </p>
+      <p className="orig-def">{def}</p>
+      {kjv && <p className="orig-kjv">King James renderings: {kjv.replace(/\.$/, '')}</p>}
+      <p className="orig-note">
+        From Strong's dictionary, a starting point. A {row.lang === 'G' ? 'Greek' : 'Hebrew'} word is often translated several ways.
+      </p>
+    </aside>
+  )
+}
+
+/** Look up a Strong's entry by number (H7451, G3056) or by an English word or the sound of the word. */
+export function StrongsLookup({ onClose }: { onClose: () => void }) {
+  const [rows, setRows] = useState<Row[] | null>(null)
+  const [query, setQuery] = useState('')
+  const [lang, setLang] = useState<'' | Lang>('')
+  const [picked, setPicked] = useState<Row | null>(null)
+
+  useEffect(() => { loadAll().then(setRows).catch(() => setRows([])) }, [])
+
+  // The box opens under its button. If that would run off either side of the window, slide it back on.
+  const box = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const fit = () => {
+      const el = box.current
+      if (!el) return
+      el.style.transform = ''
+      if (window.matchMedia('(max-width: 860px)').matches) return // on a phone it is a sheet at the bottom
+      const r = el.getBoundingClientRect()
+      let dx = 0
+      if (r.left < 8) dx = 8 - r.left
+      else if (r.right > window.innerWidth - 8) dx = window.innerWidth - 8 - r.right
+      if (dx) el.style.transform = `translateX(${dx}px)`
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
+  }, [])
+
+  const results = useMemo(() => {
+    const q = query.trim()
+    if (!rows || !q) return null
+    const wanted = (r: Row) => !lang || r.lang === lang
+    // A number: H7451, g3056, or just 7451 (shows the Hebrew and the Greek one).
+    const n = q.match(/^([hg])?\s*0*([0-9]{1,4})$/i)
+    if (n) {
+      const only = n[1]?.toUpperCase()
+      return rows.filter((r) => r.num === n[2] && (!only || r.lang === only) && wanted(r))
+    }
+    const want = tokens(q)
+    const sound = plain(q)
+    const scored: { r: Row; s: number }[] = []
+    for (const r of rows) {
+      if (!wanted(r)) continue
+      let s = 0
+      if (want.length && want.every((w) => r.kjv.has(w))) s = 3 // the King James uses this word for it
+      else if (want.length && want.every((w) => r.words.has(w))) s = 2 // it is in the definition
+      if (sound.length > 1 && (r.say === sound || plain(r.entry[0]) === sound)) s = Math.max(s, 4)
+      else if (sound.length > 2 && r.say.startsWith(sound)) s = Math.max(s, 1)
+      if (s) scored.push({ r, s })
+    }
+    scored.sort((a, b) => b.s - a.s || a.r.num.length - b.r.num.length || Number(a.r.num) - Number(b.r.num))
+    return scored.map((x) => x.r)
+  }, [rows, query, lang])
+
+  return (
+    <div ref={box} className="lists-pop str-pop" role="region" aria-label="Strong's dictionary">
+      <div className="lists-head">
+        <strong>Strong's dictionary</strong>
+        <button className="search-close" onClick={onClose} aria-label="Close Strong's">✕</button>
+      </div>
+      <input
+        autoFocus
+        value={query}
+        onChange={(e) => { setQuery(e.target.value); setPicked(null) }}
+        placeholder="A number (H7451, G3056), an English word, or how it sounds"
+        aria-label="Search Strong's dictionary"
+      />
+      <div className="str-filter" role="group" aria-label="Language">
+        {([['', 'Both'], ['H', 'Hebrew'], ['G', 'Greek']] as const).map(([v, label]) => (
+          <button key={v} className={lang === v ? 'on' : ''} onClick={() => { setLang(v); setPicked(null) }}>{label}</button>
+        ))}
+      </div>
+
+      {!rows && <p className="empty">Loading the dictionary…</p>}
+      {rows && !query.trim() && (
+        <p className="empty">
+          Try <button className="str-eg" onClick={() => setQuery('H7451')}>H7451</button>,{' '}
+          <button className="str-eg" onClick={() => setQuery('G3056')}>G3056</button>,{' '}
+          <button className="str-eg" onClick={() => setQuery('calamity')}>calamity</button> or{' '}
+          <button className="str-eg" onClick={() => setQuery('agape')}>agape</button>.
+        </p>
+      )}
+      {picked && <EntryView row={picked} onBack={() => setPicked(null)} />}
+      {!picked && results && results.length === 0 && <p className="empty">Nothing found. Try another word, or a number like H430.</p>}
+      {!picked && results && results.length === 1 && <EntryView row={results[0]} />}
+      {!picked && results && results.length > 1 && (
+        <>
+          <p className="str-count">{results.length > 40 ? `Showing 40 of ${results.length}. Add a word to narrow it.` : `${results.length} entries`}</p>
+          <ul className="str-list">
+            {results.slice(0, 40).map((r) => (
+              <li key={r.code}>
+                <button onClick={() => setPicked(r)}>
+                  <span className="str-code">{r.code}</span>
+                  <span className="str-heb" lang={r.lang === 'G' ? 'el' : 'he'}>{r.entry[0]}</span>
+                  <span className="str-say">{r.entry[1]}</span>
+                  <span className="str-def">{short(r.entry[2], 90)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
+    </div>
+  )
+}

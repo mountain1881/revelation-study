@@ -6,6 +6,7 @@ import WallChart, { resetWallView } from './WallChart'
 import { chartForBook, nameTarget, PROPHECY_CHARTS, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { OriginalVerse } from './Original'
+import { StrongsLookup } from './Strongs'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
 import {
@@ -200,6 +201,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const [listsOpen, setListsOpen] = useState(false)
   const [tlOpen, setTlOpen] = useState(false)
   const [prOpen, setPrOpen] = useState(false)
+  const [strOpen, setStrOpen] = useState(false)
   const [tlFocus, setTlFocus] = useState<Target | null>(null)
   // Tapping a name in the text (a king, Pilate, a Herod) opens the timeline already pointing at it.
   const openTimeline = (target: Target) => {
@@ -228,7 +230,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setTlOpen(false); setPrOpen(false); setListsOpen(!listsOpen) }}
+            onClick={() => { setTlOpen(false); setPrOpen(false); setStrOpen(false); setListsOpen(!listsOpen) }}
             aria-expanded={listsOpen}
           >
             Lists{totalEntries > 0 && <span className="count">{totalEntries}</span>}
@@ -238,7 +240,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(!prOpen) }}
+            onClick={() => { setListsOpen(false); setTlOpen(false); setStrOpen(false); setPrOpen(!prOpen) }}
             aria-expanded={prOpen}
           >
             Prophecy
@@ -259,7 +261,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setListsOpen(false); setPrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
+            onClick={() => { setListsOpen(false); setPrOpen(false); setStrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
             aria-expanded={tlOpen}
           >
             Timeline
@@ -273,6 +275,16 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
             />
           )}
+        </div>
+        <div className="lists-wrap">
+          <button
+            className="lists-btn"
+            onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setStrOpen(!strOpen) }}
+            aria-expanded={strOpen}
+          >
+            Strong's
+          </button>
+          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} />}
         </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>

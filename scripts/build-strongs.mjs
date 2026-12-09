@@ -6,6 +6,7 @@
 // Output:
 //   public/data/ot/<Abbr>.json and public/data/nt/<Abbr>.json   { "45.7": ["form","3335", ...] }, one file per book
 //   public/data/strongs-heb.json and strongs-grk.json            { "3335": [word, how it is said, definition, KJV renderings] }
+//   public/data/dict-heb.json and dict-grk.json                  the same, for every entry, for the Strong's lookup box
 //
 // The tags in the WEB file are loose: content words are mostly right, but small words often carry a
 // neighbour's tag, and a few content words are wrong. So a tag is kept only when the English word
@@ -128,5 +129,15 @@ for (const [letter, file] of [['H', 'strongs-heb.json'], ['G', 'strongs-grk.json
     small[num.slice(1)] = [e.lemma ?? '', translit(e), (e.strongs_def ?? '').trim(), e.kjv_def ?? ''];
   }
   writeFileSync(join(outDir, file), JSON.stringify(small));
+}
+
+// The whole of each dictionary, for the Strong's lookup box.
+for (const [letter, file] of [['H', 'dict-heb.json'], ['G', 'dict-grk.json']]) {
+  const all = {};
+  for (const [num, e] of Object.entries(dict)) {
+    if (num[0] !== letter) continue;
+    all[num.slice(1)] = [e.lemma ?? '', translit(e), (e.strongs_def ?? '').trim(), e.kjv_def ?? ''];
+  }
+  writeFileSync(join(outDir, file), JSON.stringify(all));
 }
 console.log(`tags: ${total}, kept: ${kept} (${Math.round((kept / total) * 100)}%), entries: ${used.size}`);
