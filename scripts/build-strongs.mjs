@@ -79,7 +79,17 @@ function defTokens(num) {
   return t;
 }
 // The name of the LORD is printed "Yahweh" here, and "Jehovah" or "LORD" in Strong's.
-const NAME_OK = { H3068: ['yahweh', 'lord', 'god'], H3069: ['yahweh', 'lord', 'god'] };
+const NAME_OK = { H3068: ['yahweh', 'lord'], H3069: ['yahweh', 'lord'] };
+
+// The source text never tags the word God with its own Hebrew word (Elohim), and often tags it with a
+// neighbour's number (in Genesis 1:1 it is the number for "heavens"). So in the Old Testament the English
+// word "God" is matched here by rule: Elohim (H430), or El (H410) in "God Almighty" (El Shaddai).
+// Parts of Ezra, Daniel and Jeremiah are in Aramaic, where the word differs, so they are left unmarked.
+const ARAMAIC = {
+  EZR: (c, v) => (c === 4 && v >= 8) || c === 5 || (c === 6 && v <= 18) || (c === 7 && v >= 12 && v <= 26),
+  DAN: (c, v) => (c === 2 && v >= 5) || (c >= 3 && c <= 7),
+  JER: (c, v) => c === 10 && v === 11,
+};
 const translit = (e) => e.xlit ?? e.translit ?? '';
 function keep(word, num) {
   const lower = word.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
@@ -108,15 +118,31 @@ for (let m; (m = bookRe.exec(xml)); ) {
   for (let v; (v = verseRe.exec(m[2])); ) {
     const body = v[4].replace(/<f\b[\s\S]*?<\/f>/g, '').replace(/<x\b[\s\S]*?<\/x>/g, '');
     const list = [];
-    for (const w of body.matchAll(/<w s="([HG]\d+)"[^>]*>([^<]*)<\/w>/g)) {
+    const isOT = OT.some((b) => b[0] === m[1]);
+    const aramaic = ARAMAIC[m[1]]?.(Number(v[2]), Number(v[3])) ?? false;
+    const items = [];
+    for (const w of body.matchAll(/<w s="([HG]\d+)"[^>]*>([^<]*)<\/w>|<[^>]+>|([^<]+)/g)) {
+      if (w[1]) {
+        items.push({ num: w[1], word: w[2].replace(/&(amp|lt|gt|quot|apos);/g, (e) => ENT[e]).trim() });
+      } else if (w[3] && isOT) {
+        for (const g of w[3].matchAll(/\bgods?\b/gi)) items.push({ num: 'H430', word: g[0], plain: true });
+      }
+    }
+    for (let i = 0; i < items.length; i++) {
+      const it = items[i];
+      let num = it.num;
+      const word = it.word;
+      if (isOT && /^god(s|[’']s)?$/i.test(word)) {
+        if (aramaic) continue;
+        num = word === 'God' && /^Almighty$/.test(items[i + 1]?.word ?? '') ? 'H410' : 'H430';
+      }
       total++;
-      const word = w[2].replace(/&(amp|lt|gt|quot|apos);/g, (e) => ENT[e]).trim();
-      if (!keep(word, w[1])) continue;
+      if (!keep(word, num)) continue;
       kept++;
-      used.add(w[1]);
-      list.push(word, w[1].slice(1));
+      used.add(num);
+      list.push(word, num.slice(1));
       const bookIdx = ORDER.indexOf(m[1]);
-      const u = (uses[w[1]] ??= { w: [], u: [], seen: new Set() });
+      const u = (uses[num] ??= { w: [], u: [], seen: new Set() });
       const english = word.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
       const mark = bookIdx + '.' + v[2] + '.' + v[3] + '.' + english;
       if (!u.seen.has(mark)) {

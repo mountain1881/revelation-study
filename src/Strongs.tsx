@@ -53,6 +53,7 @@ function loadAll(): Promise<Row[]> {
 /** Short notes for words people often look for under another name. */
 export const WORD_NOTES: Record<string, string> = {
   H7706: 'Shaddai. With El before it (El Shaddai) it is "God Almighty" in this Bible: Genesis 17:1, 28:3, 35:11, 43:14, 48:3, Exodus 6:3 and Ezekiel 10:5. On its own it is "the Almighty", mostly in Job.',
+  H430: 'Elohim. The English word "God" in the Old Testament is matched to this word by rule, because the text this tool draws on does not mark it. Nearly always it is right. In a few verses the Hebrew behind "God" is El (H410) or Eloah (H433) instead.',
   H410: 'El is a short word for God. Elohim (H430) is the usual plural form. This Bible says "God", so El shows in English only inside names such as El Paran and Beth El.',
 }
 
