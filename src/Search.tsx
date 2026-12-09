@@ -25,7 +25,8 @@ function parseQuery(q: string): RegExp[] {
   // Little words like "the" and "who" are skipped so they don't crowd out the real ones.
   const kept = mapped.filter((t) => t.quoted || !STOP.has(t.text.toLowerCase()))
   return (kept.length ? kept : mapped).map(
-    (t) => new RegExp(`(^|[^\\p{L}\\p{N}])(${esc(t.text)})`, 'iu'),
+    // A one- or two-letter word ("el") must be the whole word, or it matches every word that starts with it.
+    (t) => new RegExp(`(^|[^\\p{L}\\p{N}])(${esc(t.text)})${!t.quoted && t.text.length <= 2 ? '(?![\\p{L}\\p{N}])' : ''}`, 'iu'),
   )
 }
 
