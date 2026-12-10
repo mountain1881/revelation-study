@@ -212,7 +212,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   // The Charts menu closes when you click elsewhere or press Escape.
   useEffect(() => {
     if (!menuOpen) return
-    const away = (e: PointerEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false) }
+    const away = (e: Event) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false) }
     const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
     document.addEventListener('pointerdown', away)
     document.addEventListener('keydown', esc)
