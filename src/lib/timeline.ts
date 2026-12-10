@@ -5520,7 +5520,7 @@ const zechp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Zechariah 11:4–14",
-      note: "Zechariah is told to shepherd a flock marked for slaughter. He takes two staffs, \u201cFavor\u201d and \u201cUnion,\u201d and asks for his wages: \u201cthey weighed for my wages thirty pieces of silver.\u201d God says, \u201cThrow it to the potter,\u201d and he throws the silver into the house of Yahweh. Matthew 27:3–10 quotes this when Judas returns the thirty pieces of silver, and names Jeremiah. Readers explain the name in different ways, such as Matthew joining Zechariah's words with Jeremiah's passages about a potter and a field.",
+      note: "Zechariah is told to shepherd a flock marked for slaughter. He takes two staffs, \u201cFavor\u201d and \u201cUnion,\u201d and asks for his wages: \u201cthey weighed for my wages thirty pieces of silver.\u201d God says, \u201cThrow it to the potter,\u201d and he throws the silver into the house of Yahweh. Matthew 27:3–10 quotes this when Judas returns the thirty pieces of silver, and names Jeremiah. Christians read the thirty pieces as the price of Jesus's betrayal (Matthew 26:15). Readers explain the name in different ways, such as Matthew joining Zechariah's words with Jeremiah's passages about a potter and a field.",
       refs: [r("Zechariah 11:7", 'Zech', 11, 7), r("Zechariah 11:12", 'Zech', 11, 12), r("Zechariah 11:13", 'Zech', 11, 13), r("Matthew 27:9", 'Matt', 27, 9)],
     },
     {
@@ -5553,7 +5553,7 @@ const zechp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Zechariah 13:1–9",
-      note: "\u201cIn that day there will be a fountain opened to David\u2019s house and to the inhabitants of Jerusalem, for sin and for uncleanness.\u201d Then: \u201cStrike the shepherd, and the sheep will be scattered.\u201d Jesus quotes the line about the shepherd on the night he is arrested (Matthew 26:31; Mark 14:27). A refining of the remnant follows (13:8–9).",
+      note: "\u201cIn that day there will be a fountain opened to David\u2019s house and to the inhabitants of Jerusalem, for sin and for uncleanness.\u201d Then: \u201cStrike the shepherd, and the sheep will be scattered.\u201d Jesus quotes the line about the shepherd on the night he is arrested (Matthew 26:31; Mark 14:27), and Christians read the struck shepherd as Jesus and the fountain as the cleansing from sin that he brings. A refining of the remnant follows (13:8–9).",
       refs: [r("Zechariah 13:1", 'Zech', 13, 1), r("Zechariah 13:7", 'Zech', 13, 7), r("Matthew 26:31", 'Matt', 26, 31)],
     },
     {
@@ -5564,7 +5564,7 @@ const zechp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Zechariah 14:1–5",
-      note: "The nations gather against Jerusalem, and Yahweh goes out to fight. \u201cHis feet will stand in that day on the Mount of Olives, which is before Jerusalem on the east,\u201d and the mountain splits in two. Readers differ on whether this is a future event, a figure for God's rescue of his people, or already fulfilled. Acts 1:11–12 places the ascension on the Mount of Olives, and some readers link the two.",
+      note: "The nations gather against Jerusalem, and Yahweh goes out to fight. \u201cHis feet will stand in that day on the Mount of Olives, which is before Jerusalem on the east,\u201d and the mountain splits in two. Readers differ on whether this is a future event, a figure for God's rescue of his people, or already fulfilled. Acts 1:11–12 places the ascension on the Mount of Olives, and many Christians read the verse of Christ's return there.",
       refs: [r("Zechariah 14:1", 'Zech', 14, 1), r("Zechariah 14:4", 'Zech', 14, 4), r("Acts 1:12", 'Acts', 1, 12)],
     },
     {
