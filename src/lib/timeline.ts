@@ -5544,12 +5544,105 @@ const zechp: Chart = {
   ],
 }
 
+const hagp: Chart = {
+  id: 'hagp',
+  marks: 'lines',
+  tab: 'Haggai',
+  title: 'The prophecies of Haggai',
+  intro:
+    'What the book of Haggai says, in the order of the text. All of it falls in the second year of King Darius, 520 BC, within about four months, and the book gives the month and day of each message. That is too close to tell apart on a chart of years, so the lines sit together and the dates are written beside the names. A solid line means the text gives the date. Zechariah began to prophesy in the same year, two months after Haggai first spoke, so the two charts can be read together.',
+  axis: {
+    start: -524,
+    end: -511,
+    ticks: [
+      { year: -520, label: '520 BC' },
+      { year: -515, label: '515' },
+    ],
+  },
+  lanes: [
+    { id: 'HG1', title: 'Chapter 1: build the house', inOrder: true },
+    { id: 'HG2', title: 'Chapter 2: the glory of this house, and the signet ring', inOrder: true },
+  ],
+  entries: [
+    {
+      id: 'hg-build',
+      lane: 'HG1',
+      name: "Is it a time to live in paneled houses?",
+      start: -520,
+      dates: "520 BC (sixth month, first day)",
+      where: "Haggai 1:1–11",
+      note: "Haggai speaks to Zerubbabel the governor and Joshua the high priest. The people say, \u201cThe time hasn\u2019t yet come, the time for Yahweh\u2019s house to be built.\u201d God answers, \u201cIs it a time for you yourselves to dwell in your paneled houses, while this house lies waste?\u201d He tells them to \u201cconsider your ways\u201d: they sow much and harvest little, and the drought is a result. \u201cGo up to the mountain, bring wood, and build the house.\u201d Work on the temple had stopped for years, as Ezra 4:24 tells.",
+      refs: [r("Haggai 1:1", 'Hag', 1, 1), r("Haggai 1:4", 'Hag', 1, 4), r("Haggai 1:8", 'Hag', 1, 8), r("Ezra 4:24", 'Ezra', 4, 24)],
+    },
+    {
+      id: 'hg-obey',
+      lane: 'HG1',
+      name: "The people obey and begin to work",
+      start: -520,
+      dates: "520 BC (sixth month, twenty-fourth day)",
+      where: "Haggai 1:12–15",
+      note: "Zerubbabel, Joshua and the remnant of the people obey, and Haggai tells them, \u201cI am with you.\u201d Yahweh stirs up their spirits and they begin work on the house, twenty-three days after the first message. Ezra 5:1–2 tells the same story and names Zechariah alongside Haggai.",
+      refs: [r("Haggai 1:12", 'Hag', 1, 12), r("Haggai 1:13", 'Hag', 1, 13), r("Haggai 1:15", 'Hag', 1, 15), r("Ezra 5:1", 'Ezra', 5, 1)],
+    },
+    {
+      id: 'hg-glory',
+      lane: 'HG2',
+      name: "The latter glory of this house",
+      start: -520,
+      dates: "520 BC (seventh month, twenty-first day)",
+      where: "Haggai 2:1–9",
+      note: "Some of the older people had seen the first temple, and Haggai asks, \u201cWho is left among you who saw this house in its former glory? How do you see it now?\u201d Then, \u201cYet once more, it is a little while, and I will shake the heavens, the earth, the sea, and the dry land; and I will shake all nations. The treasure of all nations will come, and I will fill this house with glory.\u201d \u201cThe latter glory of this house will be greater than the former.\u201d The older King James Version reads \u201cthe desire of all nations,\u201d which some have taken as the Messiah. Most modern versions read \u201ctreasure\u201d or \u201ctreasures.\u201d Readers differ on how the promise was met: in the rebuilt temple as it was enlarged by Herod, in the coming of Jesus to it, or in a future temple. Hebrews 12:26–27 quotes the shaking of the heavens and the earth.",
+      refs: [r("Haggai 2:3", 'Hag', 2, 3), r("Haggai 2:7", 'Hag', 2, 7), r("Haggai 2:9", 'Hag', 2, 9), r("Hebrews 12:26", 'Heb', 12, 26)],
+    },
+    {
+      id: 'hg-priests',
+      lane: 'HG2',
+      name: "Ask the priests: holy and unclean",
+      start: -520,
+      dates: "520 BC (ninth month, twenty-fourth day)",
+      where: "Haggai 2:10–14",
+      note: "Haggai asks the priests whether holy meat carried in a garment makes other food holy. They answer no. Then he asks whether something touched by a person made unclean by a dead body becomes unclean. They answer that it does. He applies it: \u201cSo is this people, and so is this nation before me.\u201d Holiness is not passed on by touch, but uncleanness is.",
+      refs: [r("Haggai 2:11", 'Hag', 2, 11), r("Haggai 2:12", 'Hag', 2, 12), r("Haggai 2:14", 'Hag', 2, 14)],
+    },
+    {
+      id: 'hg-bless',
+      lane: 'HG2',
+      name: "From today I will bless you",
+      start: -520,
+      dates: "520 BC (ninth month, twenty-fourth day)",
+      where: "Haggai 2:15–19",
+      note: "The people are told to look back at the years before the work began, when the harvest fell short, and then to look at this day, \u201cthe twenty-fourth day of the ninth month, since the day that the foundation of Yahweh\u2019s temple was laid.\u201d The promise is, \u201cFrom today I will bless you.\u201d Ezra 3:10 describes a foundation being laid earlier, under Cyrus. Readers differ on whether the same foundation is meant or the work began again on this day.",
+      refs: [r("Haggai 2:18", 'Hag', 2, 18), r("Haggai 2:19", 'Hag', 2, 19), r("Ezra 3:10", 'Ezra', 3, 10)],
+    },
+    {
+      id: 'hg-signet',
+      lane: 'HG2',
+      name: "Zerubbabel, my servant, like a signet ring",
+      start: -520,
+      dates: "520 BC (ninth month, twenty-fourth day, the second word)",
+      where: "Haggai 2:20–23",
+      note: "On the same day God says to Zerubbabel, \u201cI will shake the heavens and the earth. I will overthrow the throne of kingdoms,\u201d and then, \u201cI will take you, Zerubbabel my servant\u2026 and will make you like a signet ring, for I have chosen you.\u201d Zerubbabel was a grandson of Jehoiachin, and some readers see here a reversal of Jeremiah 22:24, where God says that Jehoiachin, even as a signet ring, would be pulled off. Zerubbabel is named in the lines of Jesus in Matthew 1:12–13 and Luke 3:27. Readers differ on whether the promise was met in Zerubbabel's own time or looks ahead to a king from his line.",
+      refs: [r("Haggai 2:21", 'Hag', 2, 21), r("Haggai 2:23", 'Hag', 2, 23), r("Jeremiah 22:24", 'Jer', 22, 24), r("Matthew 1:13", 'Matt', 1, 13)],
+    },
+    {
+      id: 'hg-finished',
+      lane: 'HG2',
+      name: "The temple is finished",
+      start: -515,
+      dates: "about 515 BC (Darius's sixth year)",
+      where: "Ezra 6:14–15",
+      note: "Haggai does not record this. Ezra 6:14–15 says the elders built and finished the house \u201cthrough the prophesying of Haggai the prophet and Zechariah the son of Iddo,\u201d on the third day of Adar in the sixth year of Darius. That is about March 515 BC, about five years after the work began again.",
+      refs: [r("Ezra 6:14", 'Ezra', 6, 14), r("Ezra 6:15", 'Ezra', 6, 15)],
+    },
+  ],
+}
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
-export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp]
+export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp]
 
 for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
