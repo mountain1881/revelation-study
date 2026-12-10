@@ -4866,7 +4866,7 @@ const jerp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Jeremiah 31:15–17",
-      note: "\u201cA voice is heard in Ramah, lamentation and bitter weeping, Rachel weeping for her children.\u201d In the context it is a picture of the exile, and God answers with a promise that the children will return to their own border. Matthew 2:17–18 quotes the verse when Herod kills the boys of Bethlehem.",
+      note: "\u201cA voice is heard in Ramah, lamentation and bitter weeping, Rachel weeping for her children.\u201d In the context it is a picture of the exile, and God answers with a promise that the children will return to their own border. Matthew 2:17–18 quotes the verse when Herod kills the boys of Bethlehem and says it was fulfilled then. Christians read it as a second picture of Rachel's grief, now for the children of Bethlehem.",
       refs: [r("Jeremiah 31:15", 'Jer', 31, 15), r("Jeremiah 31:16", 'Jer', 31, 16), r("Matthew 2:18", 'Matt', 2, 18)],
     },
     {
@@ -4877,7 +4877,7 @@ const jerp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Jeremiah 31:31–34",
-      note: "\u201cI will make a new covenant with the house of Israel, and with the house of Judah,\u201d not like the one made at the exodus. \u201cI will put my law in their inward parts, and I will write it in their heart,\u201d and \u201cI will remember their sin no more.\u201d The New Testament quotes it in Hebrews 8:8–12 and 10:16–17, and Jesus speaks of the new covenant at the Last Supper (Luke 22:20). Readers differ on how the promise to Israel and Judah relates to the church.",
+      note: "\u201cI will make a new covenant with the house of Israel, and with the house of Judah,\u201d not like the one made at the exodus. \u201cI will put my law in their inward parts, and I will write it in their heart,\u201d and \u201cI will remember their sin no more.\u201d The New Testament quotes it in Hebrews 8:8–12 and 10:16–17, and Jesus speaks of the new covenant at the Last Supper (Luke 22:20). Christians read it as the covenant made through his death, for Jews and Gentiles alike. Jewish readers take it as a renewal of God's covenant with Israel. Christians differ on how the promise to Israel and Judah relates to the church.",
       refs: [r("Jeremiah 31:31", 'Jer', 31, 31), r("Jeremiah 31:33", 'Jer', 31, 33), r("Hebrews 8:8", 'Heb', 8, 8), r("Luke 22:20", 'Luke', 22, 20)],
     },
     {
