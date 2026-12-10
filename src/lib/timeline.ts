@@ -7632,6 +7632,17 @@ const writ: Chart = {
       refs: [],
     },
     {
+      id: 'wr-egypt-count',
+      lane: 'WR1',
+      name: 'Egypt counts in tens',
+      start: -3000,
+      end: -2000,
+      uncertain: true,
+      dates: 'about 3000 BC onward',
+      note: 'Egyptian numbers were in tens, as ours are, but written another way. Each power of ten had its own sign: a stroke for 1, a heel-bone for 10, a coil of rope for 100, a lotus for 1,000, and so on up to a million. Signs were repeated and added, with no place value and no zero. Fractions were written as parts such as 1/3 or 1/5, and multiplying was done by doubling. Egypt also gave us the 24-hour day, with 12 hours of daylight and 12 of night. The best-known math text is the Rhind Papyrus, a copy from about 1550 BC.',
+      refs: [],
+    },
+    {
       id: 'wr-elam',
       lane: 'WR1',
       name: 'Proto-Elamite, in Elam',
