@@ -25,6 +25,20 @@
   .topbar > .lists-wrap { grid-area: lists; }
   .topbar > .nav { grid-area: nav; justify-self: end; }
   .topbar > .tools { grid-area: tools; display: flex; gap: .5rem; justify-self: end; }
+  /* A tighter header, so the reading area keeps more of the screen. */
+  .topbar { padding: .35rem 1.5rem; gap: .3rem 1.5rem; }
+  .topbar .search input { padding: .28rem .7rem; }
+  .topbar .lists-btn { padding: .22rem .65rem; }
+  .topbar .tools .lists-btn { font-size: .85rem; padding: .18rem .6rem; }
+  .topbar .nav select, .topbar .nav button { padding: .22rem .5rem; }
+  .sticky-head::after { height: .6rem; }
+  /* The trail and the "Studying" line share one row. */
+  .subbar { display: flex; align-items: stretch; }
+  .subbar .trail { flex: 1 1 auto; min-width: 0; padding: .3rem 1.5rem; }
+  .subbar .studying { flex: 0 1 auto; max-width: 46%; padding: .3rem 1.5rem 0 1rem; border-left: 1px solid var(--line); white-space: nowrap; }
+  .subbar .studying a { overflow: hidden; text-overflow: ellipsis; }
+  .subbar .studying-list { flex: none; }
+  .subbar .studying:only-child { flex: 1 1 auto; max-width: none; border-left: 0; padding-left: 1.5rem; }
 }
 .nav select, .nav button {
   padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px;

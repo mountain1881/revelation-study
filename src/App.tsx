@@ -341,62 +341,64 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         </div>
       </header>
 
-      {trail.length > 0 && (
-        <nav className="trail" aria-label="Your trail">
-          <span className="trail-label">Trail</span>
-          <ol>
-            {trail.map((s, i) => (
-              <li key={s.key}>
-                <a
-                  href={s.hash}
-                  className={s.key === activeKey ? 'current' : ''}
-                  title={i === 0 ? 'Where you started' : undefined}
-                  onClick={(e) => { e.preventDefault(); go(s.hash) }}
-                >
-                  {i === 0 && <span className="flag">Start </span>}{s.label}
-                </a>
-                <button
-                  className="trail-x"
-                  title={`Remove ${s.label} from the trail`}
-                  aria-label={`Remove ${s.label} from the trail`}
-                  onClick={() => setTrail((t) => t.filter((x) => x.key !== s.key))}
-                >
-                  ×
-                </button>
-              </li>
-            ))}
-          </ol>
-          <button
-            className="trail-clear"
-            title="Forget the trail and go back to Revelation 1:1"
-            onClick={() => {
-              // Both cards go back together: the chapter on the left and verse 1's cross-references on the right.
-              setTrail([])
-              const home = posKey({ book: REVELATION, chapter: 1, verse: 1 })
-              skipTrailKey.current = activeKey === home ? null : home
-              resetWallView(lists.lists, lists.studying?.listId ?? null) // the full-page chart shows every chart again
-              setAnchor({ book: REVELATION, chapter: 1 })
-              navigate(REVELATION, 1, 1)
-            }}
-          >
-            Start over
-          </button>
-        </nav>
-      )}
-      {studyingItem && studyingList && (
-        <div className="studying" role="status">
-          <span className="trail-label">Studying</span>
-          <a
-            href={studyingItem.hash}
-            onClick={(e) => { e.preventDefault(); go(studyingItem.hash) }}
-          >
-            <b>{studyingItem.name || studyingItem.ref}</b>
-            {studyingItem.name && ` (${studyingItem.ref})`}
-          </a>
-          <span className="studying-list">in {studyingList.name}</span>
-          <button className="trail-clear" onClick={() => lists.clearStudying()}>Done</button>
-        </div>
-      )}
+      <div className="subbar">
+        {trail.length > 0 && (
+          <nav className="trail" aria-label="Your trail">
+            <span className="trail-label">Trail</span>
+            <ol>
+              {trail.map((s, i) => (
+                <li key={s.key}>
+                  <a
+                    href={s.hash}
+                    className={s.key === activeKey ? 'current' : ''}
+                    title={i === 0 ? 'Where you started' : undefined}
+                    onClick={(e) => { e.preventDefault(); go(s.hash) }}
+                  >
+                    {i === 0 && <span className="flag">Start </span>}{s.label}
+                  </a>
+                  <button
+                    className="trail-x"
+                    title={`Remove ${s.label} from the trail`}
+                    aria-label={`Remove ${s.label} from the trail`}
+                    onClick={() => setTrail((t) => t.filter((x) => x.key !== s.key))}
+                  >
+                    ×
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button
+              className="trail-clear"
+              title="Forget the trail and go back to Revelation 1:1"
+              onClick={() => {
+                // Both cards go back together: the chapter on the left and verse 1's cross-references on the right.
+                setTrail([])
+                const home = posKey({ book: REVELATION, chapter: 1, verse: 1 })
+                skipTrailKey.current = activeKey === home ? null : home
+                resetWallView(lists.lists, lists.studying?.listId ?? null) // the full-page chart shows every chart again
+                setAnchor({ book: REVELATION, chapter: 1 })
+                navigate(REVELATION, 1, 1)
+              }}
+            >
+              Start over
+            </button>
+          </nav>
+        )}
+        {studyingItem && studyingList && (
+          <div className="studying" role="status">
+            <span className="trail-label">Studying</span>
+            <a
+              href={studyingItem.hash}
+              onClick={(e) => { e.preventDefault(); go(studyingItem.hash) }}
+            >
+              <b>{studyingItem.name || studyingItem.ref}</b>
+              {studyingItem.name && ` (${studyingItem.ref})`}
+            </a>
+            <span className="studying-list">in {studyingList.name}</span>
+            <button className="trail-clear" onClick={() => lists.clearStudying()}>Done</button>
+          </div>
+        )}
+      </div>
       </div>
 
       <main
