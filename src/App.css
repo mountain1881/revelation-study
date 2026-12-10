@@ -703,3 +703,8 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-WR1 { background-color: #5d7a4a; }
 .tl-bar.lane-WR2 { background-color: #5a5a8a; }
 .tl-bar.lane-WR3 { background-color: #7a3b2e; }
+
+/* On a phone the pop-ups are sheets across the bottom. Lift them above the search box, which is drawn last there. */
+@media (max-width: 860px) {
+  .timeline-pop, .lists-pop { z-index: 6; }
+}
