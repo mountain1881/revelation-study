@@ -2754,8 +2754,8 @@ const danp: Chart = {
       dates: "about 539–538 BC (first year of Darius)",
       uncertain: true,
       where: "Daniel 9:1–3, 20–23",
-      note: "Daniel reads in Jeremiah that Jerusalem's desolation would last seventy years, prays, and Gabriel comes with the answer about \"seventy weeks.\"",
-      refs: [r("Daniel 9:1", 'Dan', 9, 1), r("Daniel 9:2", 'Dan', 9, 2), r("Daniel 9:21", 'Dan', 9, 21)],
+      note: "Daniel reads in Jeremiah that Jerusalem's desolation would last seventy years, and he confesses the nation's sins and prays. While he prays, Gabriel comes with a longer answer: \"seventy weeks\" (seventy sevens) are set for his people and the holy city. This passage is one of the best-known in Christianity, because it gives a time frame for the coming of the anointed one, and Christians have read it as pointing to Jesus since the early church. Jewish readers have counted it too, and the main ways of counting it end in the first century AD, not far apart. The next rows show the three possible starting decrees and where the count lands.",
+      refs: [r("Daniel 9:1", 'Dan', 9, 1), r("Daniel 9:2", 'Dan', 9, 2), r("Daniel 9:21", 'Dan', 9, 21), r("Daniel 9:24", 'Dan', 9, 24)],
     },
     {
       id: 'p9-cyrus',
@@ -2810,7 +2810,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 9:24–27",
-      note: "Seventy \"weeks\" (usually read as sets of seven years, so 490 years) are set for the people and the holy city, with seven weeks, then sixty-two, then one. An anointed one is \"cut off,\" and a ruler's people destroy the city and sanctuary. The reading held since the early church, by most Protestants, Catholics and Orthodox, takes the anointed one as Jesus and the cutting off as his death. The Ezra and Nehemiah starts below bring the sixty-nine weeks to about AD 27\u201333, the years usually given for his ministry and death, and the choice of decree and how the years are counted account for the few years' difference. Another reading, common in Jewish and critical scholarship, takes the anointed one as a high priest such as Onias III in the second century BC. Readers also differ on whether the count is continuous and on what the last week means.",
+      note: "Seventy \"weeks\" (usually read as sets of seven years, so 490 years) are set for the people and the holy city, with seven weeks, then sixty-two, then one. An anointed one is \"cut off,\" and a ruler's people destroy the city and sanctuary. The reading held since the early church, by most Protestants, Catholics and Orthodox, takes the anointed one as Jesus and the cutting off as his death. The Ezra and Nehemiah starts below bring the sixty-nine weeks to about AD 27\u201333, the years usually given for his ministry and death, and the choice of decree and how the years are counted account for the few years' difference. Another reading, common in Jewish and critical scholarship, takes the anointed one as a high priest such as Onias III in the second century BC. Traditional Jewish commentators count the 490 years to the destruction of the second temple in AD 70, which is within decades of the Christian count. Readers also differ on whether the count is continuous and on what the last week means.",
       refs: [r("Daniel 9:24", 'Dan', 9, 24), r("Daniel 9:25", 'Dan', 9, 25), r("Daniel 9:26", 'Dan', 9, 26), r("Daniel 9:27", 'Dan', 9, 27)],
     },
     {
