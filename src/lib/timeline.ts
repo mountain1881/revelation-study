@@ -2487,7 +2487,7 @@ const danp: Chart = {
     'What the book of Daniel says in each vision, in the order of the text. A solid line means the text names the kingdom or king. A dashed line means readers match it to history, or the date is estimated, and the note gives the usual matches. A short line marks a single year. Many parts have no agreed date. This chart sets out the readings and does not choose among them.',
   axis: {
     start: -620,
-    end: -130,
+    end: 110,
     ticks: [
       { year: -600, label: '600 BC' },
       { year: -550, label: '550' },
@@ -2499,6 +2499,9 @@ const danp: Chart = {
       { year: -250, label: '250' },
       { year: -200, label: '200' },
       { year: -150, label: '150' },
+      { year: -100, label: '100' },
+      { year: -50, label: '50' },
+      { year: 1, label: 'AD 1' },
     ],
   },
   lanes: [
@@ -2661,7 +2664,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 7:13–14",
-      note: "Comes with the clouds to the Ancient of Days and receives an everlasting kingdom. Jesus uses this language of himself (Matthew 26:64). Jewish readers have taken the figure as the holy ones of Israel, or as a heavenly Messiah.",
+      note: "Comes with the clouds to the Ancient of Days and receives an everlasting kingdom. Jesus uses this language of himself (Matthew 26:64), and Christians read the figure as Jesus. Jewish readers have taken the figure as the holy ones of Israel, or as a heavenly Messiah.",
       refs: [r("Daniel 7:13", 'Dan', 7, 13), r("Daniel 7:14", 'Dan', 7, 14), r("Matthew 26:64", 'Matt', 26, 64)],
     },
     {
@@ -2785,6 +2788,18 @@ const danp: Chart = {
       where: "Daniel 9:25",
       note: "The twentieth year of Artaxerxes I, when Nehemiah is sent to rebuild the walls.",
       refs: [r("Daniel 9:25", 'Dan', 9, 25), r("Nehemiah 2:1", 'Neh', 2, 1)],
+    },
+    {
+      id: 'p9-jesus-time',
+      lane: 'PD9',
+      name: "The count reaches Jesus",
+      start: 27,
+      end: 33,
+      dates: "about AD 27\u201333",
+      uncertain: true,
+      where: "Daniel 9:25\u201326",
+      note: "On the reading held since the early church, the sixty-nine weeks (483 years) run from the Ezra or Nehemiah decree to the anointed one, who is then \u201ccut off.\u201d Counted from 457 BC in ordinary years the end is about AD 27, and from 444 BC in 360-day years about AD 33. Those are the years usually given for Jesus's ministry and death. After this, \u201cthe people of the prince who come will destroy the city and the sanctuary,\u201d which this reading ties to the Roman destruction of Jerusalem in AD 70.",
+      refs: [r("Daniel 9:25", 'Dan', 9, 25), r("Daniel 9:26", 'Dan', 9, 26)],
     },
     {
       id: 'p9-weeks',
@@ -4329,7 +4344,7 @@ const isap: Chart = {
       dates: "about 734 BC, given to Ahaz",
       uncertain: true,
       where: "Isaiah 7:10–17",
-      note: "Ahaz refuses to ask for a sign, so Isaiah gives one: \u201cthe virgin will conceive, and bear a son, and shall call his name Immanuel.\u201d The Hebrew word is almah, which means a young woman. Matthew follows the Greek Old Testament, which says \u201cvirgin.\u201d Before the boy knows right from wrong, the lands of the two kings will be forsaken (7:16). Matthew 1:22–23 applies the verse to the birth of Jesus. Readers differ on how the sign for Ahaz and the words in Matthew fit together.",
+      note: "Ahaz refuses to ask for a sign, so Isaiah gives one: \u201cthe virgin will conceive, and bear a son, and shall call his name Immanuel.\u201d The Hebrew word is almah, which means a young woman. Matthew follows the Greek Old Testament, which says \u201cvirgin.\u201d Before the boy knows right from wrong, the lands of the two kings will be forsaken (7:16). Matthew 1:22–23 applies the verse to the birth of Jesus, and Christians read it as fulfilled there. Many also see a nearer sign for Ahaz's own time, and readers differ on how the two fit together.",
       refs: [r("Isaiah 7:14", 'Isa', 7, 14), r("Isaiah 7:16", 'Isa', 7, 16), r("Matthew 1:23", 'Matt', 1, 23)],
     },
     {
@@ -4633,7 +4648,7 @@ const isap: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Isaiah 52:13–53:12",
-      note: "\u201cHe was pierced for our transgressions. He was crushed for our iniquities.\u201d The New Testament applies the passage to Jesus (Matthew 8:17; Acts 8:32–35; 1 Peter 2:22–25). Jewish readers have often taken the servant to be Israel, and in some readings the righteous remnant of it. The text gives no date.",
+      note: "\u201cHe was pierced for our transgressions. He was crushed for our iniquities.\u201d The New Testament applies the passage to Jesus (Matthew 8:17; Acts 8:32–35; 1 Peter 2:22–25), and Christians have read the servant as Jesus since the earliest church. Jewish readers have often taken the servant to be Israel, and in some readings the righteous remnant of it. The text gives no date.",
       refs: [r("Isaiah 53:5", 'Isa', 53, 5), r("Acts 8:32", 'Acts', 8, 32), r("1 Peter 2:24", '1Pet', 2, 24)],
     },
     {
@@ -5224,7 +5239,7 @@ const ezkp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Ezekiel 34:1–31",
-      note: "\u201cWoe to the shepherds of Israel who feed themselves!\u201d God will search for his sheep himself, and then \u201cI will set up one shepherd over them\u2026 even my servant David\u201d (34:23). Jesus calls himself the good shepherd in John 10:11. Readers differ on whether David here means a future king from his line or the Messiah, which many Christians hold to be Jesus.",
+      note: "\u201cWoe to the shepherds of Israel who feed themselves!\u201d God will search for his sheep himself, and then \u201cI will set up one shepherd over them\u2026 even my servant David\u201d (34:23). Jesus calls himself the good shepherd in John 10:11, and Christians read David here as Jesus, the promised king from David's line. Jewish readers have taken it of a future king from that line.",
       refs: [r("Ezekiel 34:2", 'Ezek', 34, 2), r("Ezekiel 34:23", 'Ezek', 34, 23), r("John 10:11", 'John', 10, 11)],
     },
     {
@@ -5536,7 +5551,7 @@ const zechp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Zechariah 12:10–14",
-      note: "God pours out \u201cthe spirit of grace and of supplication,\u201d and \u201cthey will look to me whom they have pierced; and they shall mourn for him as one mourns for his only son.\u201d John 19:37 applies the words to the piercing of Jesus's side, and Revelation 1:7 uses them of his return. Readers differ on who the pierced one is in Zechariah's own setting.",
+      note: "God pours out \u201cthe spirit of grace and of supplication,\u201d and \u201cthey will look to me whom they have pierced; and they shall mourn for him as one mourns for his only son.\u201d John 19:37 applies the words to the piercing of Jesus's side, and Revelation 1:7 uses them of his return. Christians read the pierced one as Jesus. Other readers look for someone in Zechariah's own setting.",
       refs: [r("Zechariah 12:10", 'Zech', 12, 10), r("John 19:37", 'John', 19, 37), r("Revelation 1:7", 'Rev', 1, 7)],
     },
     {
