@@ -2794,7 +2794,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 9:24–27",
-      note: "Seventy \"weeks\" (usually read as sets of seven years, so 490 years) are set for the people and the holy city, with seven weeks, then sixty-two, then one. An anointed one is \"cut off,\" and a ruler's people destroy the city and sanctuary. Readers differ on where the count starts, on whether it is continuous, on who the anointed one is (some say Jesus, some say a high priest such as Onias III), and on what the last week means.",
+      note: "Seventy \"weeks\" (usually read as sets of seven years, so 490 years) are set for the people and the holy city, with seven weeks, then sixty-two, then one. An anointed one is \"cut off,\" and a ruler's people destroy the city and sanctuary. The reading held since the early church, by most Protestants, Catholics and Orthodox, takes the anointed one as Jesus and the cutting off as his death. The Ezra and Nehemiah starts below bring the sixty-nine weeks to about AD 27\u201333, the years usually given for his ministry and death, and the choice of decree and how the years are counted account for the few years' difference. Another reading, common in Jewish and critical scholarship, takes the anointed one as a high priest such as Onias III in the second century BC. Readers also differ on whether the count is continuous and on what the last week means.",
       refs: [r("Daniel 9:24", 'Dan', 9, 24), r("Daniel 9:25", 'Dan', 9, 25), r("Daniel 9:26", 'Dan', 9, 26), r("Daniel 9:27", 'Dan', 9, 27)],
     },
     {
@@ -8305,7 +8305,7 @@ const feast: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Daniel 9:24\u201327',
-      note: '\u201cSeventy weeks are decreed on your people and on your holy city, to finish disobedience, to make an end of sins, to make reconciliation for iniquity, to bring in everlasting righteousness, to seal up vision and prophecy, and to anoint the most holy.\u201d It is given after Daniel read Jeremiah\u2019s seventy years (Daniel 9:2). The Hebrew word means sevens, and many readers take them as sevens of years, 490 in all, the same pattern as the Sabbath year and the Jubilee. The passage splits them into seven, sixty-two and one. Readers differ on where the count starts (a decree of Cyrus, or one of Artaxerxes), on who the anointed one is, and on whether the last seven is past or still to come.',
+      note: '\u201cSeventy weeks are decreed on your people and on your holy city, to finish disobedience, to make an end of sins, to make reconciliation for iniquity, to bring in everlasting righteousness, to seal up vision and prophecy, and to anoint the most holy.\u201d It is given after Daniel read Jeremiah\u2019s seventy years (Daniel 9:2). The Hebrew word means sevens, and many readers take them as sevens of years, 490 in all, the same pattern as the Sabbath year and the Jubilee. The passage splits them into seven, sixty-two and one. The reading held since the early church takes the anointed one as Jesus, with the count reaching his time (about AD 27\u201333, depending on the decree used and how the years are counted). Another reading takes the anointed one as a high priest of the second century BC. Readers also differ on whether the last seven is past or still to come.',
       refs: [r('Daniel 9:2', 'Dan', 9, 2), r('Daniel 9:24', 'Dan', 9, 24), r('Daniel 9:25\u201327', 'Dan', 9, 25), r('Leviticus 25:8', 'Lev', 25, 8)],
     },
     {
