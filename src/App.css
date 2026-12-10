@@ -745,3 +745,13 @@ button.tl-row:hover { background: var(--accent-soft); }
   .studying-list { display: none; }
   .studying .trail-clear { margin-left: auto; }
 }
+
+/* Phones: "Also show" with both chapter pickers on one line, and the hint under it. */
+@media (max-width: 860px) {
+  .reading-opts { flex-wrap: nowrap; gap: .3rem .5rem; font-size: .78rem; white-space: nowrap; }
+  .reading-opts label { gap: .25rem; }
+  .reading-opts select { padding: .1rem .15rem; font-size: .78rem; }
+}
+@media (max-width: 380px) {
+  .reading-opts > span:first-child { display: none; }
+}
