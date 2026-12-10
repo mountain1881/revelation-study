@@ -637,3 +637,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-AM1 { background-color: #a05a2c; }
 .tl-bar.lane-AM2 { background-color: #5a5a8a; }
 .tl-bar.lane-AM3 { background-color: #5d7a4a; }
+.tl-bar.lane-OB0 { background-color: #8a6a1e; }
+.tl-bar.lane-OB1 { background-color: #a05a2c; }
+.tl-bar.lane-OB2 { background-color: #5a5a8a; }
+.tl-bar.lane-OB3 { background-color: #5d7a4a; }

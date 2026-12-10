@@ -6003,12 +6003,130 @@ const amosp: Chart = {
   ],
 }
 
+const obadp: Chart = {
+  id: 'obadp',
+  marks: 'lines',
+  tab: 'Obadiah',
+  title: 'The prophecies of Obadiah',
+  intro:
+    'What the book of Obadiah says, in the order of the text. It is one chapter, against Edom, and it gives no date or king. The words describe a day when strangers entered Jerusalem and Edom did not help. Readers match that day to one of two events, shown first as dashed lines. A dashed line means the date is estimated. Everything else has no agreed date, so it is listed in the order of the text.',
+  axis: {
+    start: -870,
+    end: -530,
+    ticks: [
+      { year: -850, label: '850 BC' },
+      { year: -800, label: '800' },
+      { year: -750, label: '750' },
+      { year: -700, label: '700' },
+      { year: -650, label: '650' },
+      { year: -600, label: '600' },
+      { year: -550, label: '550' },
+    ],
+  },
+  lanes: [
+    { id: 'OB0', title: 'When was it written? The book gives no date', inOrder: true },
+    { id: 'OB1', title: 'Verses 1–9: Edom\u2019s pride and fall', inOrder: true },
+    { id: 'OB2', title: 'Verses 10–14: the day of Jerusalem\u2019s disaster', inOrder: true },
+    { id: 'OB3', title: 'Verses 15–21: the day of Yahweh and the kingdom', inOrder: true },
+  ],
+  entries: [
+    {
+      id: 'ob-early',
+      lane: 'OB0',
+      name: "Early date: the raid in the days of Jehoram",
+      start: -845,
+      dates: "about 845 BC, one proposal",
+      uncertain: true,
+      where: "Obadiah 1:10–14",
+      note: "Edom broke away from Judah in the reign of Jehoram of Judah (2 Kings 8:20\u201322). Soon after, Philistines and Arabs \u201ccarried away all the possessions that were found in the king\u2019s house, including his sons and his wives\u201d (2 Chronicles 21:16\u201317). Some readers match Obadiah's \u201cstrangers carried away his substance\u201d to that raid, which would make Obadiah one of the earliest prophets. The text does not say what Edom did then.",
+      refs: [r("Obadiah 1:11", 'Obad', 1, 11), r("2 Kings 8:22", '2Kgs', 8, 22), r("2 Chronicles 21:17", '2Chr', 21, 17)],
+    },
+    {
+      id: 'ob-late',
+      lane: 'OB0',
+      name: "Late date: the fall of Jerusalem",
+      start: -586,
+      dates: "586 BC, the other proposal",
+      uncertain: true,
+      where: "Obadiah 1:10–14",
+      note: "Most readers match \u201cthe day of his disaster\u201d to the fall of Jerusalem to Babylon in 586 BC. Other writings accuse Edom of rejoicing then. Psalm 137:7 says, \u201cRemember, Yahweh, against the children of Edom in the day of Jerusalem, who said, \u2018Raze it!\u2019\u201d Lamentations 4:21 and Ezekiel 25:12 and 35 also speak against Edom. The similarity between Obadiah 1\u20139 and Jeremiah 49:7\u201322 is part of the case, though readers differ on which book came first.",
+      refs: [r("Obadiah 1:11", 'Obad', 1, 11), r("Psalm 137:7", 'Ps', 137, 7), r("Jeremiah 49:14", 'Jer', 49, 14), r("Ezekiel 35:5", 'Ezek', 35, 5)],
+    },
+    {
+      id: 'ob-pride',
+      lane: 'OB1',
+      name: "Edom brought down from the clefts of the rock",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:1–4",
+      note: "\u201cThis is what the Lord Yahweh says about Edom.\u201d An ambassador is sent among the nations to rise against Edom. \u201cThe pride of your heart has deceived you, you who dwell in the clefts of the rock.\u201d \u201cThough you mount on high as the eagle\u2026 I will bring you down from there.\u201d Edom's land was mountainous. The Hebrew word for \u201crock\u201d is sela, which is also the name of an Edomite city (2 Kings 14:7). Jeremiah 49:14\u201316 has almost the same words.",
+      refs: [r("Obadiah 1:1", 'Obad', 1, 1), r("Obadiah 1:3", 'Obad', 1, 3), r("Obadiah 1:4", 'Obad', 1, 4), r("Jeremiah 49:16", 'Jer', 49, 16)],
+    },
+    {
+      id: 'ob-fall',
+      lane: 'OB1',
+      name: "Esau ransacked; the wise men of Edom destroyed",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:5–9",
+      note: "A thief takes only what he needs, but \u201chow Esau will be ransacked! How his hidden treasures are sought out!\u201d Edom's allies deceive it. God says he will \u201cdestroy the wise men out of Edom.\u201d Teman, a chief city of Edom, is named for its wisdom in Jeremiah 49:7. Readers match the fall of Edom to different events: Babylonian campaigns, or the Nabateans taking over its land from about the 400s BC, or later conquests. The text does not say.",
+      refs: [r("Obadiah 1:5", 'Obad', 1, 5), r("Obadiah 1:8", 'Obad', 1, 8), r("Jeremiah 49:7", 'Jer', 49, 7)],
+    },
+    {
+      id: 'ob-brother',
+      lane: 'OB2',
+      name: "You stood on the other side",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:10–14",
+      note: "\u201cFor the violence done to your brother Jacob, shame will cover you.\u201d Edom and Israel come from the twin brothers Esau and Jacob (Genesis 25\u201327). \u201cIn the day that you stood on the other side, in the day that strangers carried away his substance and foreigners entered into his gates and cast lots for Jerusalem, even you were like one of them.\u201d A list of warnings follows: do not look down on your brother, do not rejoice, do not seize his wealth, do not cut off those who escape.",
+      refs: [r("Obadiah 1:10", 'Obad', 1, 10), r("Obadiah 1:11", 'Obad', 1, 11), r("Obadiah 1:14", 'Obad', 1, 14), r("Genesis 25:30", 'Gen', 25, 30)],
+    },
+    {
+      id: 'ob-day',
+      lane: 'OB3',
+      name: "The day of Yahweh is near all the nations",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:15–16",
+      note: "\u201cFor the day of Yahweh is near all the nations! As you have done, it will be done to you. Your deeds will return upon your own head.\u201d The judgment on Edom opens out to all the nations. They will drink as Edom drank on God's holy mountain. Joel 3 and Amos 5 also speak of the day of Yahweh.",
+      refs: [r("Obadiah 1:15", 'Obad', 1, 15), r("Obadiah 1:16", 'Obad', 1, 16), r("Joel 3:14", 'Joel', 3, 14)],
+    },
+    {
+      id: 'ob-zion',
+      lane: 'OB3',
+      name: "Deliverance on Mount Zion; Esau as stubble",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:17–18",
+      note: "\u201cBut in Mount Zion, there will be those who escape, and it will be holy.\u201d \u201cThe house of Jacob will be a fire, the house of Joseph a flame, and the house of Esau for stubble.\u201d \u201cThere will not be any remaining to the house of Esau.\u201d Malachi 1:3 says that Esau's mountains were made a desolation. Readers differ on how the people of Edom, later called Idumeans, fit this. Herod the Great came from an Idumean family.",
+      refs: [r("Obadiah 1:17", 'Obad', 1, 17), r("Obadiah 1:18", 'Obad', 1, 18), r("Malachi 1:3", 'Mal', 1, 3)],
+    },
+    {
+      id: 'ob-kingdom',
+      lane: 'OB3',
+      name: "The kingdom will be Yahweh's",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Obadiah 1:19–21",
+      note: "Those of the South will possess the mountain of Esau, the lowland the land of the Philistines, and the exiles from Jerusalem \u201cin Sepharad\u201d the cities of the Negev. \u201cSaviors will go up on Mount Zion to judge the mountains of Esau, and the kingdom will be Yahweh\u2019s.\u201d Sepharad is not certainly identified. Readers differ on whether the passage was met in the return from exile, concerns the church, or is still to come.",
+      refs: [r("Obadiah 1:19", 'Obad', 1, 19), r("Obadiah 1:20", 'Obad', 1, 20), r("Obadiah 1:21", 'Obad', 1, 21)],
+    },
+  ],
+}
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
-export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp]
+export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp]
 
 for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
