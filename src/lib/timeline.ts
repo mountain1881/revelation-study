@@ -7992,8 +7992,8 @@ const feast: Chart = {
       uncertain: true,
       dates: 'about 586–516 BC (seventy years)',
       where: '2 Chronicles 36:21; Leviticus 26:34–35',
-      note: '“Until the land had enjoyed its Sabbaths. As long as it lay desolate, it kept Sabbath, to fulfill seventy years.” Leviticus 26:34 had said, “Then the land will enjoy its Sabbaths as long as it lies desolate.” Some readers see the seventy years as paying back seventy missed Sabbath years. The text does not give that count.',
-      refs: [r('2 Chronicles 36:21', '2Chr', 36, 21), r('Leviticus 26:34–35', 'Lev', 26, 34), r('Jeremiah 25:11', 'Jer', 25, 11)],
+      note: '“Until the land had enjoyed its Sabbaths. As long as it lay desolate, it kept Sabbath, to fulfill seventy years.” Leviticus 26:34 had said, “Then the land will enjoy its Sabbaths as long as it lies desolate.” Some readers see the seventy years as paying back seventy missed Sabbath years. The text does not give that count. Daniel read these seventy years in Jeremiah (Daniel 9:2), and was then told, “Seventy weeks are decreed on your people and on your holy city” (Daniel 9:24). The Hebrew word means sevens. Many readers take them as sevens of years, which is 490, and readers differ on how to count them. The Daniel visions chart under Prophecy has the passage.',
+      refs: [r('2 Chronicles 36:21', '2Chr', 36, 21), r('Leviticus 26:34–35', 'Lev', 26, 34), r('Jeremiah 25:11', 'Jer', 25, 11), r('Daniel 9:2', 'Dan', 9, 2), r('Daniel 9:24', 'Dan', 9, 24)],
     },
     {
       id: 'fe-neh-booths',
