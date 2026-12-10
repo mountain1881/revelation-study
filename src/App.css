@@ -708,3 +708,22 @@ button.tl-row:hover { background: var(--accent-soft); }
 @media (max-width: 860px) {
   .timeline-pop, .lists-pop { z-index: 6; }
 }
+
+/* Phones: the same minimize button as on a wide screen, to drop the sheet down to a bar. */
+@media (max-width: 860px) {
+  .panel-min {
+    display: block; position: sticky; top: 0; float: right; z-index: 1; margin: -.6rem .4rem 0 0;
+    background: var(--paper); border: 1px solid var(--line); border-radius: 50%;
+    width: 2rem; height: 2rem; cursor: pointer; color: var(--muted); font-size: .9rem;
+  }
+  .panel h3 { padding-right: 5rem; }
+  .layout.sheet-open.sheet-min { padding-bottom: 3.6rem; }
+  .panel.minimized { height: 2.8rem; overflow: hidden; padding: 0; }
+  .panel.minimized::before { display: none; }
+  .panel.minimized > *:not(.panel-restore) { display: none; }
+  .panel.minimized .panel-restore {
+    display: block; width: 100%; height: 100%; background: var(--paper); border: none; cursor: pointer;
+    color: var(--accent); font: inherit; font-size: .9rem; text-align: left; padding: 0 1rem;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+}
