@@ -2929,7 +2929,7 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 4–5",
-      note: "Worship around the throne, then a scroll sealed with seven seals that no one can open until the Lamb who was slain takes it (5:1–9).",
+      note: "Worship around the throne, then a scroll sealed with seven seals that no one can open until the Lamb who was slain takes it (5:1–9). Christians read the Lamb as Jesus (John 1:29).",
       refs: [r("Revelation 4:1", 'Rev', 4, 1), r("Revelation 5:5", 'Rev', 5, 5)],
     },
     {
@@ -3028,7 +3028,7 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 13:1–10",
-      note: "Ten horns, seven heads, a mortal wound that is healed, and authority for 42 months. Many readers link it to Rome or its emperors. Others read it as a power still to come, or as every power that demands worship.",
+      note: "Ten horns, seven heads, a mortal wound that is healed, and authority for 42 months. Christians have linked it to Rome or its emperors, or to an antichrist still to come, and some read it as every power that demands worship.",
       refs: [r("Revelation 13:1", 'Rev', 13, 1), r("Revelation 13:5", 'Rev', 13, 5)],
     },
     {
@@ -3083,7 +3083,7 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 19",
-      note: "The wedding supper of the Lamb, then a rider named Faithful and True who defeats the beast and the false prophet, who are thrown into the lake of fire.",
+      note: "The wedding supper of the Lamb, then a rider named Faithful and True, whose name is also \"The Word of God\" and \"KING OF KINGS AND LORD OF LORDS\" (19:11–16). Christians read the rider as Christ at his return. He defeats the beast and the false prophet, who are thrown into the lake of fire.",
       refs: [r("Revelation 19:7", 'Rev', 19, 7), r("Revelation 19:11", 'Rev', 19, 11), r("Revelation 19:20", 'Rev', 19, 20)],
     },
     {
