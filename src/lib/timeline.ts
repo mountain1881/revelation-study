@@ -5176,7 +5176,7 @@ const ezkp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Ezekiel 28:1–19",
-      note: "The prince of Tyre says, \u201cI am a god, I sit in the seat of God.\u201d Then a lament is taken up for the king of Tyre: \u201cYou were in Eden, the garden of God\u2026 You were the anointed cherub who covers.\u201d Some readers see Satan behind these words, as with Isaiah 14. Others hold that the text speaks only of the human king, as a figure of pride using the language of Eden.",
+      note: "The prince of Tyre says, \u201cI am a god, I sit in the seat of God.\u201d Then a lament is taken up for the king of Tyre: \u201cYou were in Eden, the garden of God\u2026 You were the anointed cherub who covers.\u201d Many Christians have seen Satan behind these words, as with Isaiah 14. Jewish readers, and many others, hold that the text speaks only of the human king, as a figure of pride using the language of Eden.",
       refs: [r("Ezekiel 28:2", 'Ezek', 28, 2), r("Ezekiel 28:13", 'Ezek', 28, 13), r("Ezekiel 28:14", 'Ezek', 28, 14), r("Isaiah 14:12", 'Isa', 14, 12)],
     },
     {
@@ -5263,7 +5263,7 @@ const ezkp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Ezekiel 37:15–28",
-      note: "Ezekiel joins a stick for Judah and a stick for Joseph in his hand. The two kingdoms will be one nation again, and \u201cMy servant David will be king over them.\u201d God will make a covenant of peace and set his sanctuary among them forever (37:26–27). The text gives no date.",
+      note: "Ezekiel joins a stick for Judah and a stick for Joseph in his hand. The two kingdoms will be one nation again, and \u201cMy servant David will be king over them.\u201d God will make a covenant of peace and set his sanctuary among them forever (37:26–27). Christians read David here as Jesus, the promised king from David's line, and the covenant of peace as the new covenant. Jewish readers take it of a future king from that line. The text gives no date.",
       refs: [r("Ezekiel 37:16", 'Ezek', 37, 16), r("Ezekiel 37:24", 'Ezek', 37, 24)],
     },
     {
