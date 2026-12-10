@@ -8298,6 +8298,17 @@ const feast: Chart = {
       refs: [r('Leviticus 25:8–10', 'Lev', 25, 8), r('Leviticus 25:23', 'Lev', 25, 23), r('Leviticus 25:35–42', 'Lev', 25, 35), r('Jeremiah 34:8–17', 'Jer', 34, 8)],
     },
     {
+      id: 'fe-seventy-weeks',
+      lane: 'FE3',
+      name: 'Seventy weeks: seventy sevens',
+      start: 0,
+      undated: true,
+      dates: 'Undated',
+      where: 'Daniel 9:24\u201327',
+      note: '\u201cSeventy weeks are decreed on your people and on your holy city, to finish disobedience, to make an end of sins, to make reconciliation for iniquity, to bring in everlasting righteousness, to seal up vision and prophecy, and to anoint the most holy.\u201d It is given after Daniel read Jeremiah\u2019s seventy years (Daniel 9:2). The Hebrew word means sevens, and many readers take them as sevens of years, 490 in all, the same pattern as the Sabbath year and the Jubilee. The passage splits them into seven, sixty-two and one. Readers differ on where the count starts (a decree of Cyrus, or one of Artaxerxes), on who the anointed one is, and on whether the last seven is past or still to come.',
+      refs: [r('Daniel 9:2', 'Dan', 9, 2), r('Daniel 9:24', 'Dan', 9, 24), r('Daniel 9:25\u201327', 'Dan', 9, 25), r('Leviticus 25:8', 'Lev', 25, 8)],
+    },
+    {
       id: 'fe-isaiah',
       lane: 'FE3',
       name: 'Release and liberty: Isaiah 61 and Luke 4',
