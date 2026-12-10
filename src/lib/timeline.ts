@@ -7628,7 +7628,7 @@ const writ: Chart = {
       end: -2000,
       uncertain: true,
       dates: 'about 3200 BC onward',
-      note: 'Sumerian scribes counted in sixties as well as tens, from the earliest tablets. This base-60 counting is why we still have 60 minutes in an hour, 60 seconds in a minute and 360 degrees in a circle. It began in Sumer, long before Babylon was a great city, and Babylon later took it over. Why sixty is not known. One idea is that people counted the 12 finger segments of one hand with the thumb, and kept the dozens on the five fingers of the other hand (12 \u00d7 5 = 60). That is a theory.',
+      note: 'Sumerian scribes counted in sixties as well as tens, from the earliest tablets. This base-60 counting is why we still have 60 minutes in an hour, 60 seconds in a minute and 360 degrees in a circle. It began in Sumer, long before Babylon was a great city, and Babylon later took it over. Nobody knows why they chose sixty. One idea is that people counted the 12 finger segments of one hand with the thumb, and kept the dozens on the five fingers of the other hand (12 \u00d7 5 = 60). That is a theory.',
       refs: [],
     },
     {
