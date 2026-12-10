@@ -2566,7 +2566,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 2:40",
-      note: "Strong as iron, breaking and crushing everything. Many readers match it to Rome. Others hold that the four kingdoms are Babylon, Media, Persia and Greece, and match it to Greece and its successors. The text does not name it.",
+      note: "Strong as iron, breaking and crushing everything. Most Christians, Protestant and Catholic, match it to Rome, and so do traditional Jewish commentators. Some critical scholars hold that the four kingdoms are Babylon, Media, Persia and Greece, and match it to Greece and its successors. The text does not name it.",
       refs: [r("Daniel 2:40", 'Dan', 2, 40)],
     },
     {
@@ -2588,7 +2588,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 2:34–35, 44–45",
-      note: "A stone strikes the statue, breaks it, and becomes a mountain that fills the earth. Daniel says God will set up a kingdom that will never be destroyed. Readers differ on when and how this happens.",
+      note: "A stone strikes the statue, breaks it, and becomes a mountain that fills the earth. Daniel says that \"in the days of those kings\" God will set up a kingdom that will never be destroyed (2:44). Christians, Protestant and Catholic, read the stone as Jesus and the kingdom as his, begun at his coming under Rome and still growing. They differ on when it fills the earth: now, or at his return. Jewish readers take the stone as the kingdom of the Messiah, or of God, which they still look for.",
       refs: [r("Daniel 2:34", 'Dan', 2, 34), r("Daniel 2:44", 'Dan', 2, 44)],
     },
     {
