@@ -7685,6 +7685,16 @@ const writ: Chart = {
       refs: [r('Daniel 2:38', 'Dan', 2, 38), r('Daniel 7:4', 'Dan', 7, 4)],
     },
     {
+      id: 'wr-babel',
+      lane: 'WR1',
+      name: 'Babel, in the land of Shinar',
+      start: 0,
+      undated: true,
+      dates: 'no agreed date',
+      note: 'After the flood the people settled on a plain in Shinar and built a city and a tower, and God confused their language and scattered them (Genesis 11:1\u20139). Babel is the same name as Babylon, and Genesis 10:10 puts it in the same land as Erech, which is Uruk, the city of the first writing. The Bible gives no date. Some readers take the later Babylon to be the same city that was begun then, and others take it to be a descendant of it or look for the tower elsewhere in the region.',
+      refs: [r('Genesis 10:10', 'Gen', 10, 10), r('Genesis 11:1', 'Gen', 11, 1), r('Genesis 11:9', 'Gen', 11, 9)],
+    },
+    {
       id: 'wr-hammurabi',
       lane: 'WR2',
       name: 'Hammurabi\u2019s laws, in cuneiform',
