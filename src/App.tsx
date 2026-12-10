@@ -256,7 +256,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               go={go}
               onClose={() => setPrOpen(false)}
               focus={null}
-              defaultChart={({ Rev: 'revp', Isa: 'isap', Jer: 'jerp', Ezek: 'ezkp', Zech: 'zechp', Hag: 'hagp', Joel: 'joelp', Amos: 'amosp', Obad: 'obadp', Mic: 'micp', Nah: 'nahp', Hab: 'habp', Zeph: 'zephp', Mal: 'malp' } as Record<string, string>)[books[a.book].abbr] ?? PROPHECY_CHARTS[0].id}
+              defaultChart={({ Rev: 'revp', Isa: 'isap', Jer: 'jerp', Ezek: 'ezkp', Zech: 'zechp', Hag: 'hagp', Joel: 'joelp', Amos: 'amosp', Obad: 'obadp', Mic: 'micp', Nah: 'nahp', Hab: 'habp', Zeph: 'zephp', Mal: 'malp', Hos: 'hosp' } as Record<string, string>)[books[a.book].abbr] ?? PROPHECY_CHARTS[0].id}
               charts={PROPHECY_CHARTS}
               fullHref="#prophecy"
               picker
