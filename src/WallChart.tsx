@@ -70,7 +70,7 @@ function pack(entries: TimelineEntry[], ppy: number, minYear: number, short = fa
 
 // Each list remembers its own view: which charts are shown and how far it is zoomed.
 type View = { hidden: string[]; zoom: number }
-const clampZoom = (z: unknown) => Math.min(8, Math.max(0.3, Number(z) || 1))
+const clampZoom = (z: unknown) => Math.min(16, Math.max(0.3, Number(z) || 1))
 
 function loadView(listId: string, zoom0 = 1, fresh = false): View {
   const all = store.get<Record<string, Partial<View>>>('rs-wc-views', {})
@@ -184,7 +184,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       const el = scroller.current
       if (!el) return
       const years = MAX_YEAR - MIN_YEAR
-      const z = Math.min(8, Math.max(0.3, Math.floor(((el.clientWidth - 24) / years) * 100) / 100))
+      const z = Math.min(16, Math.max(0.3, Math.floor(((el.clientWidth - 24) / years) * 100) / 100))
       setPpy(z)
       centreChart(active, z)
     }
@@ -274,7 +274,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   const setZoom = (next: number) => {
     const el = scroller.current
     if (el) centre.current = MIN_YEAR + (el.scrollLeft + el.clientWidth / 2) / ppy
-    const z = Math.min(8, Math.max(0.3, Math.round(next * 100) / 100))
+    const z = Math.min(16, Math.max(0.3, Math.round(next * 100) / 100))
     setPpy(z)
     saveView(vk(listId), { hidden, zoom: z })
   }
@@ -346,7 +346,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         <div className="wc-zoom" role="group" aria-label="Zoom">
           <button onClick={() => setZoom(ppy / 1.4)} aria-label="Zoom out">−</button>
           <input
-            type="range" min={0.3} max={8} step={0.1} value={ppy}
+            type="range" min={0.3} max={16} step={0.1} value={ppy}
             onChange={(e) => setZoom(Number(e.target.value))} aria-label="Zoom"
           />
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
