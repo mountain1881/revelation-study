@@ -6560,12 +6560,147 @@ const habp: Chart = {
   ],
 }
 
+const zephp: Chart = {
+  id: 'zephp',
+  marks: 'lines',
+  tab: 'Zephaniah',
+  title: 'The prophecies of Zephaniah',
+  intro:
+    'What the book of Zephaniah says, in the order of the text. The book dates itself to the days of Josiah, king of Judah, who reigned from 640 to 609 BC. It does not say in which year. Readers differ on whether it came before or after the reform Josiah began in 622 BC. A solid line means the text or well-known history fixes the date. A dashed line means the date is estimated. Rows with no date are listed in the order of the text.',
+  axis: {
+    start: -650,
+    end: -595,
+    ticks: [
+      { year: -640, label: '640 BC' },
+      { year: -630, label: '630' },
+      { year: -620, label: '620' },
+      { year: -610, label: '610' },
+      { year: -600, label: '600' },
+    ],
+  },
+  lanes: [
+    { id: 'ZP1', title: 'Chapter 1: the day of Yahweh against Judah', inOrder: true },
+    { id: 'ZP2', title: 'Chapter 2: seek Yahweh, and the nations', inOrder: true },
+    { id: 'ZP3', title: 'Chapter 3: Jerusalem, the nations purified and the song', inOrder: true },
+  ],
+  entries: [
+    {
+      id: 'zp-josiah',
+      lane: 'ZP1',
+      name: "Zephaniah, in the days of Josiah",
+      start: -640,
+      end: -609,
+      dates: "640–609 BC (Josiah's reign)",
+      where: "Zephaniah 1:1",
+      note: "\u201cYahweh\u2019s word which came to Zephaniah, the son of Cushi, the son of Gedaliah, the son of Amariah, the son of Hezekiah, in the days of Josiah, the son of Amon, king of Judah.\u201d Few prophets list four generations of ancestors. Some readers think that the Hezekiah named was King Hezekiah, which would make Zephaniah a distant relative of the king. The text does not say. Josiah came to the throne as a boy, after the long reign of Manasseh and the short reign of Amon.",
+      refs: [r("Zephaniah 1:1", 'Zeph', 1, 1), r("2 Kings 22:1", '2Kgs', 22, 1)],
+    },
+    {
+      id: 'zp-reform',
+      lane: 'ZP1',
+      name: "Josiah's reform: the idolatry Zephaniah describes",
+      start: -622,
+      dates: "622 BC (Josiah's eighteenth year)",
+      where: "2 Kings 22:3; 23:4–5",
+      note: "Zephaniah does not mention the reform. In Josiah's eighteenth year the book of the law was found in the temple. Josiah then removed from the temple \u201call the vessels that were made for Baal, for the Asherah, and for all the army of the sky\u201d (2 Kings 23:4). Zephaniah 1:4\u20135 charges the people with Baal worship and worship of \u201cthe army of the sky on the housetops.\u201d Readers who see the book as before 622 BC take it as part of the background of the reform. Others place it after, and see the idolatry as returning.",
+      refs: [r("Zephaniah 1:4", 'Zeph', 1, 4), r("2 Kings 22:3", '2Kgs', 22, 3), r("2 Kings 23:4", '2Kgs', 23, 4)],
+    },
+    {
+      id: 'zp-sweep',
+      lane: 'ZP1',
+      name: "I will utterly sweep away everything",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 1:2–6",
+      note: "\u201cI will utterly sweep away everything from the surface of the earth, says Yahweh.\u201d The words echo the flood and the undoing of creation, taking in man, animals, birds and fish. Then the focus narrows: \u201cI will stretch out my hand against Judah and against all the inhabitants of Jerusalem,\u201d against Baal's priests, those who worship the sky's army on rooftops, and those who swear both by Yahweh and by Malcam.",
+      refs: [r("Zephaniah 1:2", 'Zeph', 1, 2), r("Zephaniah 1:4", 'Zeph', 1, 4), r("Zephaniah 1:5", 'Zeph', 1, 5)],
+    },
+    {
+      id: 'zp-day',
+      lane: 'ZP1',
+      name: "The great day of Yahweh is near",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 1:7–18",
+      note: "\u201cBe silent at the presence of the Lord Yahweh, for the day of Yahweh is at hand.\u201d Cries are heard from the Fish Gate and the Second Quarter of Jerusalem. \u201cThe great day of Yahweh is near\u2026 a day of wrath, a day of distress and anguish\u2026 a day of darkness and gloom.\u201d \u201cNeither their silver nor their gold will be able to deliver them.\u201d Readers match the day to the Babylonian conquest of Jerusalem in 586 BC, and some also see the end of the age. Revelation 6:17 speaks of \u201cthe great day of his wrath.\u201d",
+      refs: [r("Zephaniah 1:7", 'Zeph', 1, 7), r("Zephaniah 1:14", 'Zeph', 1, 14), r("Zephaniah 1:18", 'Zeph', 1, 18), r("Revelation 6:17", 'Rev', 6, 17)],
+    },
+    {
+      id: 'zp-seek',
+      lane: 'ZP2',
+      name: "Seek Yahweh, all you humble of the land",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 2:1–3",
+      note: "\u201cSeek Yahweh, all you humble of the land, who have kept his ordinances. Seek righteousness. Seek humility. It may be that you will be hidden in the day of Yahweh\u2019s anger.\u201d The word \u201cmay\u201d leaves room: the call to seek is not a guarantee of escape.",
+      refs: [r("Zephaniah 2:1", 'Zeph', 2, 1), r("Zephaniah 2:3", 'Zeph', 2, 3)],
+    },
+    {
+      id: 'zp-nations',
+      lane: 'ZP2',
+      name: "Philistia, Moab, Ammon and Cush",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 2:4–12",
+      note: "\u201cGaza will be forsaken, and Ashkelon a desolation.\u201d \u201cMoab will be as Sodom, and the children of Ammon as Gomorrah.\u201d \u201cYou Cushites also, you will be killed by my sword.\u201d The remnant of Judah will pasture on the coast and inherit the land of Moab and Ammon, and \u201cmen will worship him, everyone from his place.\u201d The text gives no dates, and readers match the judgments to different events during and after Josiah's time.",
+      refs: [r("Zephaniah 2:4", 'Zeph', 2, 4), r("Zephaniah 2:9", 'Zeph', 2, 9), r("Zephaniah 2:12", 'Zeph', 2, 12)],
+    },
+    {
+      id: 'zp-nineveh',
+      lane: 'ZP2',
+      name: "Assyria destroyed; Nineveh a desolation",
+      start: -612,
+      dates: "612 BC (the fall of Nineveh)",
+      where: "Zephaniah 2:13–15",
+      note: "\u201cHe will stretch out his hand against the north, destroy Assyria, and will make Nineveh a desolation, as dry as the wilderness.\u201d Herds lie down in the city, and the pelican and porcupine lodge in its capitals. Nineveh is \u201cthe joyous city that lived carelessly, that said in her heart, \u2018I am, and there is no one besides me.\u2019\u201d It fell to Babylon and the Medes in 612 BC. Nahum also speaks of this fall.",
+      refs: [r("Zephaniah 2:13", 'Zeph', 2, 13), r("Zephaniah 2:15", 'Zeph', 2, 15), r("Nahum 3:7", 'Nah', 3, 7)],
+    },
+    {
+      id: 'zp-city',
+      lane: 'ZP3',
+      name: "Woe to the oppressing city",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 3:1–7",
+      note: "\u201cWoe to her who is rebellious and polluted, the oppressing city!\u201d She did not obey, did not receive correction, and did not trust in Yahweh. Her princes are roaring lions, her judges evening wolves, her prophets \u201carrogant and treacherous people,\u201d her priests have \u201cprofaned the sanctuary.\u201d In the midst of her, \u201cYahweh\u2026 is righteous. He will do no wrong.\u201d",
+      refs: [r("Zephaniah 3:1", 'Zeph', 3, 1), r("Zephaniah 3:4", 'Zeph', 3, 4), r("Zephaniah 3:5", 'Zeph', 3, 5)],
+    },
+    {
+      id: 'zp-peoples',
+      lane: 'ZP3',
+      name: "Wait for me: a pure language, and a humble remnant",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 3:8–13",
+      note: "\u201cTherefore wait for me,\u201d says Yahweh, \u201cuntil the day that I rise up to the prey\u201d; the kingdoms are gathered and \u201call the earth will be devoured with the fire of my jealousy.\u201d Then: \u201cFor then I will purify the lips of the peoples, that they may all call on Yahweh\u2019s name, to serve him shoulder to shoulder.\u201d Worshipers come \u201cfrom beyond the rivers of Cush.\u201d God leaves \u201can afflicted and poor people,\u201d who \u201cwill feed and lie down, and no one will make them afraid.\u201d Readers differ on whether this describes a return from exile, the church, or a future age.",
+      refs: [r("Zephaniah 3:8", 'Zeph', 3, 8), r("Zephaniah 3:9", 'Zeph', 3, 9), r("Zephaniah 3:12", 'Zeph', 3, 12)],
+    },
+    {
+      id: 'zp-sing',
+      lane: 'ZP3',
+      name: "Sing, daughter of Zion: he will rejoice over you with singing",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Zephaniah 3:14–20",
+      note: "\u201cSing, daughter of Zion! Shout, Israel!\u201d \u201cThe King of Israel, Yahweh, is among you.\u201d \u201cYahweh, your God, is among you, a mighty one who will save. He will rejoice over you with joy. He will calm you in his love. He will rejoice over you with singing.\u201d God will gather those who were driven away, and \u201cwhen I restore your fortunes before your eyes\u201d he will give them honor and praise among all peoples.",
+      refs: [r("Zephaniah 3:14", 'Zeph', 3, 14), r("Zephaniah 3:17", 'Zeph', 3, 17), r("Zephaniah 3:20", 'Zeph', 3, 20)],
+    },
+  ],
+}
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
-export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp, habp]
+export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp, habp, zephp]
 
 for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]

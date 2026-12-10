@@ -650,3 +650,6 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-HB1 { background-color: #a05a2c; }
 .tl-bar.lane-HB2 { background-color: #5a5a8a; }
 .tl-bar.lane-HB3 { background-color: #5d7a4a; }
+.tl-bar.lane-ZP1 { background-color: #a05a2c; }
+.tl-bar.lane-ZP2 { background-color: #5a5a8a; }
+.tl-bar.lane-ZP3 { background-color: #5d7a4a; }
