@@ -249,8 +249,8 @@ const exile: Chart = {
       start: -538,
       dates: 'about 539–538 BC (first year of Darius)',
       uncertain: true,
-      note: 'Daniel reads that the desolation of Jerusalem was to last seventy years (Daniel 9:2).',
-      refs: [r('Daniel 9:1', 'Dan', 9, 1), r('Daniel 9:2', 'Dan', 9, 2)],
+      note: 'Daniel reads that the desolation of Jerusalem was to last seventy years (Daniel 9:2), and he prays. Gabriel answers with seventy weeks, meaning seventy sevens, set for his people and the holy city (Daniel 9:24\u201327). Christians have read these as 490 years that reach Jesus, the \u201canointed one,\u201d about AD 27\u201333. Other readers differ. The Daniel\u2019s visions chart under Prophecy has the details.',
+      refs: [r('Daniel 9:1', 'Dan', 9, 1), r('Daniel 9:2', 'Dan', 9, 2), r('Daniel 9:24', 'Dan', 9, 24), r('Daniel 9:25', 'Dan', 9, 25)],
     },
     {
       id: 'm-538b',
