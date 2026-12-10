@@ -24,8 +24,9 @@ export function WhereElse({ lang, num, books, go }: { lang: Lang; num: string; b
   const [open, setOpen] = useState(false)
   const [uses, setUses] = useState<Uses | null | undefined>(undefined) // undefined: not asked, null: none
   const [more, setMore] = useState(false)
+  const [only, setOnly] = useState<string | null>(null) // show just the verses that use this English word
 
-  useEffect(() => { setOpen(false); setUses(undefined); setMore(false) }, [lang, num])
+  useEffect(() => { setOpen(false); setUses(undefined); setMore(false); setOnly(null) }, [lang, num])
 
   const show = () => {
     setOpen(true)
@@ -46,15 +47,23 @@ export function WhereElse({ lang, num, books, go }: { lang: Lang; num: string; b
   const counts = new Map<string, number>()
   for (const r of rows) counts.set(r.word, (counts.get(r.word) ?? 0) + 1)
   const ways = [...counts.entries()].sort((a, b) => b[1] - a[1])
-  const verses = new Set(rows.map((r) => `${r.book}.${r.ch}.${r.v}`)).size
-  const list = more ? rows : rows.slice(0, SHOWN)
+  const shown = only ? rows.filter((r) => r.word === only) : rows
+  const verses = new Set(shown.map((r) => `${r.book}.${r.ch}.${r.v}`)).size
+  const list = more ? shown : shown.slice(0, SHOWN)
+  const pick = (w: string) => { setOnly(only === w ? null : w); setMore(false) }
 
   return (
     <div className="orig-uses">
-      <p className="orig-def"><b>{verses} verses</b> use this word. The English here renders it as:</p>
+      <p className="orig-def">
+        {only ? <><b>{verses} verses</b> where it is rendered “{only}”.</> : <><b>{verses} verses</b> use this word.</>}{' '}
+        The English renders it as the words below. Tap one to see only those verses.
+      </p>
       <p className="orig-ways">
-        {ways.slice(0, 12).map(([w, n]) => <span key={w}>{w} <i>{n}</i></span>)}
+        {ways.slice(0, 12).map(([w, n]) => (
+          <button key={w} className={only === w ? 'on' : ''} aria-pressed={only === w} onClick={() => pick(w)}>{w} <i>{n}</i></button>
+        ))}
         {ways.length > 12 && <span>and {ways.length - 12} more</span>}
+        {only && <button className="all" onClick={() => pick(only)}>Clear</button>}
       </p>
       <ul className="orig-verses">
         {list.map((r, i) => {
@@ -70,7 +79,7 @@ export function WhereElse({ lang, num, books, go }: { lang: Lang; num: string; b
           )
         })}
       </ul>
-      {rows.length > SHOWN && !more && <button className="orig-where" onClick={() => setMore(true)}>Show all {rows.length}</button>}
+      {shown.length > SHOWN && !more && <button className="orig-where" onClick={() => setMore(true)}>Show all {shown.length}</button>}
     </div>
   )
 }

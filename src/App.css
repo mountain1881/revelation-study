@@ -601,3 +601,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 .orig-numlink { background: none; cursor: pointer; text-decoration: underline; }
 .orig-numlink:hover { filter: brightness(1.2); }
 .str-pop .tl-drag { cursor: move; user-select: none; touch-action: none; }
+
+.orig-ways button { font: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0 .55rem; cursor: pointer; color: var(--ink); }
+.orig-ways button:hover { border-color: var(--accent); }
+.orig-ways button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.orig-ways button.on i { color: #fff; }
+.orig-ways button.all { border-style: dashed; color: var(--accent); }
