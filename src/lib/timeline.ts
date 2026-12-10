@@ -2643,7 +2643,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 7:7–8, 19–25",
-      note: "Terrifying, with iron teeth and ten horns. A little horn rises among them, speaks great things and wears down the holy ones for \"a time, times and half a time\" (7:25). Many readers match the beast to Rome. Others match it to Greece and the little horn to Antiochus IV. The text calls the beasts \"four kings\" (7:17) and does not name the fourth.",
+      note: "Terrifying, with iron teeth and ten horns. A little horn rises among them, speaks great things and wears down the holy ones for \"a time, times and half a time\" (7:25). Most Christians, Protestant and Catholic, and traditional Jewish commentators match the beast to Rome. Many Christians read the little horn as a later ruler, often called the antichrist, and differ on whether that is past or still ahead. Some critical scholars match the beast to Greece and the little horn to Antiochus IV. The text calls the beasts \"four kings\" (7:17) and does not name the fourth.",
       refs: [r("Daniel 7:7", 'Dan', 7, 7), r("Daniel 7:24", 'Dan', 7, 24), r("Daniel 7:25", 'Dan', 7, 25)],
     },
     {
@@ -2676,7 +2676,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 7:18, 27",
-      note: "The holy ones of the Most High receive the kingdom and keep it forever. Readers differ on who the holy ones are.",
+      note: "The holy ones of the Most High receive the kingdom and keep it forever. Christians read them as God's people, who share the reign of Christ. Jewish readers take them as Israel, and some readers take them as angels.",
       refs: [r("Daniel 7:18", 'Dan', 7, 18), r("Daniel 7:27", 'Dan', 7, 27)],
     },
     {
@@ -2732,7 +2732,7 @@ const danp: Chart = {
       dates: "often matched to Antiochus IV, 175–164 BC",
       uncertain: true,
       where: "Daniel 8:9–12, 23–25",
-      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Most readers match it to Antiochus IV Epiphanes. Others read it as a later figure. The Daniel 11 kings tab follows the same period.",
+      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Jewish readers and most Christians match it to Antiochus IV Epiphanes. Some Christians also read it as a picture of a later figure, such as the antichrist. The Daniel 11 kings tab follows the same period.",
       refs: [r("Daniel 8:9", 'Dan', 8, 9), r("Daniel 8:23", 'Dan', 8, 23), r("Daniel 8:25", 'Dan', 8, 25)],
     },
     {
@@ -2822,7 +2822,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 12:1–3",
-      note: "A time of distress, then deliverance for those written in the book, and many \"who sleep in the dust of the earth\" awake, some to life and some to shame. Among the clearest statements of resurrection in the Old Testament.",
+      note: "A time of distress, then deliverance for those written in the book, and many \"who sleep in the dust of the earth\" awake, some to life and some to shame. Among the clearest statements of resurrection in the Old Testament. Jewish and Christian readers alike take it as the resurrection of the dead at the end.",
       refs: [r("Daniel 12:1", 'Dan', 12, 1), r("Daniel 12:2", 'Dan', 12, 2)],
     },
     {
@@ -3669,7 +3669,7 @@ const dan11: Chart = {
       dates: "readings differ",
       undated: true,
       where: "Daniel 11:36–45",
-      note: "Some read these verses as still about Antiochus IV. Others see a turn to a later ruler, whether Rome or a future figure at the end. This chart does not date them.",
+      note: "Some read these verses as still about Antiochus IV. Many Christians see a turn to a later ruler, whether Rome or a future antichrist at the end. This chart does not date them.",
       refs: [r("Daniel 11:36", 'Dan', 11, 36), r("Daniel 11:40", 'Dan', 11, 40)],
     },
   ],
