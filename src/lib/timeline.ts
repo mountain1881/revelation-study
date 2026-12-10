@@ -952,8 +952,8 @@ const origins: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: 'Adam and Eve and the garden.',
-      refs: [r('Genesis 3:1', 'Gen', 3, 1)],
+      note: "Adam and Eve and the garden. Yahweh God warned the man, \u201cin the day that you eat of it, you will surely die\u201d (Genesis 2:17). The serpent said, \u201cYou won\u2019t really die\u201d (3:4). Readers differ on what \u201cin the day\u201d and \u201cdie\u201d mean: death on that day, separation from God that day, or death that began then and came later. Adam lived 930 years (5:5). After they ate, \u201cYahweh God made garments of animal skins for Adam and for his wife, and clothed them\u201d (3:21). The text does not say the animals were sacrificed. Some readers see a first sacrifice or a picture of covering sin, and others a simple act of care.",
+      refs: [r('Genesis 3:1', 'Gen', 3, 1), r('Genesis 2:17', 'Gen', 2, 17), r('Genesis 3:4', 'Gen', 3, 4), r('Genesis 3:21', 'Gen', 3, 21), r('Genesis 5:5', 'Gen', 5, 5)],
     },
     {
       id: 'o-cain',
@@ -962,8 +962,8 @@ const origins: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: 'The first murder, and the line of Cain.',
-      refs: [r('Genesis 4:1', 'Gen', 4, 1)],
+      note: "The first offerings, the first murder, and the line of Cain. Cain brought \u201cfrom the fruit of the ground,\u201d and Abel brought \u201csome of the firstborn of his flock and of its fat.\u201d \u201cYahweh respected Abel and his offering, but he didn\u2019t respect Cain and his offering\u201d (4:3\u20135). The text does not say why. Hebrews 11:4 says Abel offered \u201cby faith,\u201d and 1 John 3:12 says Cain\u2019s deeds were evil. Cain then killed his brother in the field (4:8), and Yahweh said, \u201cThe voice of your brother\u2019s blood cries to me from the ground\u201d (4:10). Cain\u2019s line follows: his son Enoch and the city built for him, and Lamech, who boasts of killing a man (4:17\u201324). What the offerings were for is taken up later, in Leviticus.",
+      refs: [r('Genesis 4:1', 'Gen', 4, 1), r('Genesis 4:3\u20135', 'Gen', 4, 3), r('Genesis 4:8', 'Gen', 4, 8), r('Genesis 4:17\u201324', 'Gen', 4, 17), r('Hebrews 11:4', 'Heb', 11, 4), r('1 John 3:12', '1John', 3, 12)],
     },
     {
       id: 'o-flood',
