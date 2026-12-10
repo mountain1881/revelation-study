@@ -7691,7 +7691,7 @@ const writ: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: 'After the flood the people settled on a plain in Shinar and built a city and a tower, and God confused their language and scattered them (Genesis 11:1\u20139). Babel is the same name as Babylon, and Genesis 10:10 puts it in the same land as Erech, which is Uruk, the city of the first writing. The Bible gives no date. Some readers take the later Babylon to be the same city that was begun then, and others take it to be a descendant of it or look for the tower elsewhere in the region.',
+      note: 'Shinar is the Bible\u2019s name for southern Mesopotamia, and most scholars connect it to Sumer, the name used for the same land in the early records. After the flood the people settled on a plain in Shinar and built a city and a tower, and God confused their language and scattered them (Genesis 11:1\u20139). Babel is the same name as Babylon, and Genesis 10:10 puts it in the same land as Erech, which is Uruk, the city of the first writing. The Bible gives no date. Some readers take the later Babylon to be the same city that was begun then, and others take it to be a descendant of it or look for the tower elsewhere in the region.',
       refs: [r('Genesis 10:10', 'Gen', 10, 10), r('Genesis 11:1', 'Gen', 11, 1), r('Genesis 11:9', 'Gen', 11, 9)],
     },
     {
