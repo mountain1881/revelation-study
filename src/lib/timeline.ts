@@ -6443,12 +6443,129 @@ const nahp: Chart = {
   ],
 }
 
+const habp: Chart = {
+  id: 'habp',
+  marks: 'lines',
+  tab: 'Habakkuk',
+  title: 'The prophecies of Habakkuk',
+  intro:
+    'What the book of Habakkuk says, in the order of the text. Habakkuk names no king and gives no date. It speaks of the Chaldeans, the Babylonians, as a power God is raising up, which places it in the late 600s BC, before Jerusalem fell in 586 BC. A solid line means the text or well-known history fixes the date. A dashed line means the date is estimated. Rows with no date are listed in the order of the text.',
+  axis: {
+    start: -640,
+    end: -570,
+    ticks: [
+      { year: -630, label: '630 BC' },
+      { year: -620, label: '620' },
+      { year: -610, label: '610' },
+      { year: -600, label: '600' },
+      { year: -590, label: '590' },
+      { year: -580, label: '580' },
+    ],
+  },
+  lanes: [
+    { id: 'HB1', title: 'Chapters 1–2:1: Habakkuk\u2019s complaint and the Chaldeans', inOrder: true },
+    { id: 'HB2', title: 'Chapter 2: the vision and the five woes', inOrder: true },
+    { id: 'HB3', title: 'Chapter 3: the prayer and the song of trust', inOrder: true },
+  ],
+  entries: [
+    {
+      id: 'hb-date',
+      lane: 'HB1',
+      name: "Habakkuk the prophet: the Chaldeans are rising",
+      start: -625,
+      end: -590,
+      dates: "about 625–590 BC",
+      uncertain: true,
+      where: "Habakkuk 1:1, 5–6",
+      note: "\u201cThe revelation which Habakkuk the prophet saw.\u201d The book gives no king and no year, and nothing else is told about Habakkuk. God says, \u201cI am raising up the Chaldeans.\u201d Babylon became independent of Assyria in 626 BC, and the readers who place the book in this span differ on where. Some put it under Josiah, before Babylon was feared. Others put it under Jehoiakim, after the fall of Nineveh in 612 BC and the battle of Carchemish in 605 BC.",
+      refs: [r("Habakkuk 1:1", 'Hab', 1, 1), r("Habakkuk 1:6", 'Hab', 1, 6)],
+    },
+    {
+      id: 'hb-complaint',
+      lane: 'HB1',
+      name: "How long, Yahweh? Why do you tolerate violence?",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 1:2–4",
+      note: "\u201cYahweh, how long will I cry, and you will not hear? I cry out to you \u2018Violence!\u2019 and will you not save?\u201d Habakkuk sees destruction and strife. \u201cTherefore the law is paralyzed, and justice never prevails.\u201d The book is a dialogue between the prophet and God, and this is the first complaint. Readers differ on whether he means the wrongs in Judah or the cruelty of other nations.",
+      refs: [r("Habakkuk 1:2", 'Hab', 1, 2), r("Habakkuk 1:4", 'Hab', 1, 4)],
+    },
+    {
+      id: 'hb-chaldeans',
+      lane: 'HB1',
+      name: "I am raising up the Chaldeans",
+      start: -605,
+      dates: "about 605 BC, by one match",
+      uncertain: true,
+      where: "Habakkuk 1:5–11",
+      note: "\u201cLook among the nations, watch, and wonder marvelously; for I am working a work in your days which you will not believe though it is told you. For, behold, I am raising up the Chaldeans, that bitter and hasty nation.\u201d Their horses are swifter than leopards, and they gather prisoners like sand. Many readers match this to Babylon's rise, which was settled when Nebuchadnezzar defeated Egypt at Carchemish in 605 BC (Jeremiah 46:2). In Acts 13:41 Paul quotes verse 5 as a warning to scoffers.",
+      refs: [r("Habakkuk 1:5", 'Hab', 1, 5), r("Habakkuk 1:6", 'Hab', 1, 6), r("Acts 13:41", 'Acts', 13, 41), r("Jeremiah 46:2", 'Jer', 46, 2)],
+    },
+    {
+      id: 'hb-question',
+      lane: 'HB1',
+      name: "Why do you tolerate those who deal treacherously?",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 1:12–2:1",
+      note: "Habakkuk answers: \u201cAren\u2019t you from everlasting, Yahweh my God, my Holy One?\u201d But he asks how God, who has \u201cpurer eyes than to see evil,\u201d can use a nation worse than Judah. \u201cWhy do you tolerate those who deal treacherously and keep silent when the wicked swallows up the man who is more righteous than he?\u201d He then says, \u201cI will stand at my watch\u2026 and will look out to see what he will say to me.\u201d",
+      refs: [r("Habakkuk 1:12", 'Hab', 1, 12), r("Habakkuk 1:13", 'Hab', 1, 13), r("Habakkuk 2:1", 'Hab', 2, 1)],
+    },
+    {
+      id: 'hb-vision',
+      lane: 'HB2',
+      name: "Write the vision; the righteous will live by his faith",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 2:2–5",
+      note: "\u201cWrite the vision, and make it plain on tablets, that he who runs may read it. For the vision is yet for the appointed time\u2026 Though it takes time, wait for it, because it will surely come.\u201d Then: \u201cthe righteous will live by his faith.\u201d The Hebrew word can mean faith or faithfulness, and readers differ on which fits better here. The New Testament quotes it three times: Romans 1:17, Galatians 3:11 and Hebrews 10:37\u201338, each for a different purpose.",
+      refs: [r("Habakkuk 2:2", 'Hab', 2, 2), r("Habakkuk 2:4", 'Hab', 2, 4), r("Romans 1:17", 'Rom', 1, 17), r("Galatians 3:11", 'Gal', 3, 11), r("Hebrews 10:38", 'Heb', 10, 38)],
+    },
+    {
+      id: 'hb-woes',
+      lane: 'HB2',
+      name: "The five woes",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 2:6–20",
+      note: "Five woes are spoken against the arrogant plunderer: for extortion, for unjust gain, for building a town with blood, for making others drunk and exposed, and for trusting idols. \u201cBecause you have plundered many nations, all the remnant of the peoples will plunder you.\u201d In the middle comes the hope: \u201cFor the earth will be filled with the knowledge of Yahweh\u2019s glory, as the waters cover the sea.\u201d It ends: \u201cBut Yahweh is in his holy temple. Let all the earth be silent before him!\u201d Readers mostly take the plunderer as Babylon, though the text does not name the nation in these verses.",
+      refs: [r("Habakkuk 2:6", 'Hab', 2, 6), r("Habakkuk 2:8", 'Hab', 2, 8), r("Habakkuk 2:14", 'Hab', 2, 14), r("Habakkuk 2:20", 'Hab', 2, 20)],
+    },
+    {
+      id: 'hb-prayer',
+      lane: 'HB3',
+      name: "The prayer: God came from Teman",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 3:1–15",
+      note: "\u201cA prayer of Habakkuk, the prophet, set to victorious music.\u201d \u201cRenew your work in the middle of the years\u2026 In wrath, you remember mercy.\u201d \u201cGod came from Teman, the Holy One from Mount Paran.\u201d The language of storm, shaking mountains, plague and the sea recalls the exodus and Sinai. God goes out \u201cfor the salvation of your people, for the salvation of your anointed.\u201d Readers differ on whether the \u201canointed\u201d is the king of Judah, the whole people, or a coming deliverer.",
+      refs: [r("Habakkuk 3:1", 'Hab', 3, 1), r("Habakkuk 3:2", 'Hab', 3, 2), r("Habakkuk 3:3", 'Hab', 3, 3), r("Habakkuk 3:13", 'Hab', 3, 13)],
+    },
+    {
+      id: 'hb-joy',
+      lane: 'HB3',
+      name: "Though the fig tree doesn't flourish, yet I will rejoice",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Habakkuk 3:16–19",
+      note: "Habakkuk trembles at the thought of waiting for \u201cthe day of trouble, for the coming up of the people who invade us.\u201d Then: \u201cFor even though the fig tree doesn\u2019t flourish\u2026 yet I will rejoice in Yahweh. I will be joyful in the God of my salvation!\u201d \u201cHe makes my feet like deer\u2019s feet, and enables me to go in high places.\u201d The last line directs it \u201cFor the music director, on my stringed instruments,\u201d which shows that the prayer was meant to be sung.",
+      refs: [r("Habakkuk 3:16", 'Hab', 3, 16), r("Habakkuk 3:17", 'Hab', 3, 17), r("Habakkuk 3:19", 'Hab', 3, 19)],
+    },
+  ],
+}
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
-export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp]
+export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp, habp]
 
 for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
