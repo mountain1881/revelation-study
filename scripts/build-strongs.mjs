@@ -62,7 +62,7 @@ function stem(w) {
   let t = w.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
   if (t.length > 4 && t.endsWith('ies')) t = t.slice(0, -3) + 'y';
   else if (t.length > 5 && t.endsWith('ing')) t = t.slice(0, -3);
-  else if (t.length > 5 && t.endsWith('ed')) t = t.slice(0, -2);
+  else if (t.length > 4 && t.endsWith('ed')) t = t.slice(0, -2);
   else if (t.length > 5 && t.endsWith('es')) t = t.slice(0, -2);
   else if (t.length > 4 && t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1);
   if (t.length > 3 && t.endsWith('e')) t = t.slice(0, -1);
