@@ -245,6 +245,7 @@ const exile: Chart = {
     {
       id: 'm-538',
       lane: 'Moments',
+      key: true,
       name: "Daniel's prayer and the seventy weeks",
       start: -538,
       dates: 'about 539–538 BC (first year of Darius)',
