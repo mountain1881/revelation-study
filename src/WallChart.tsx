@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
-import { CHARTS, PROPHECY_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
+import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
 
@@ -31,6 +31,17 @@ const PAGES = {
     zoom: 2.5,
     allCentred: true,
     // One chart at a time: a tab switches to that chart and shows its own years.
+    single: true,
+  },
+  writing: {
+    title: 'Writing chart',
+    charts: WRITING_CHARTS,
+    min: -3600,
+    max: -900,
+    oldEnd: -900,
+    start: -2000,
+    zoom: 1,
+    allCentred: true,
     single: true,
   },
 } satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>

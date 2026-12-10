@@ -1168,8 +1168,9 @@ const origins: Chart = {
       end: -1406,
       dates: 'about 1526–1406 BC (120 years)',
       uncertain: true,
-      note: 'Eighty at the Exodus (Exodus 7:7) and a hundred and twenty when he died on the edge of the land (Deuteronomy 34:7).',
-      refs: [r('Exodus 7:7', 'Exod', 7, 7), r('Deuteronomy 34:7', 'Deut', 34, 7)],
+      key: true,
+      note: "Eighty at the Exodus (Exodus 7:7) and a hundred and twenty when he died on the edge of the land (Deuteronomy 34:7). He was raised in Pharaoh\u2019s house: \u201cshe brought him to Pharaoh\u2019s daughter, and he became her son\u201d (Exodus 2:10), and Stephen says \u201cMoses was instructed in all the wisdom of the Egyptians\u201d (Acts 7:22). So he likely knew the writing of Egypt, the hieroglyphs and the everyday hieratic script. The Bible does not say which system he learned, so that is an inference. The text says he wrote: Exodus 17:14; 24:4; 34:27; Deuteronomy 31:9.",
+      refs: [r('Exodus 2:10', 'Exod', 2, 10), r('Acts 7:22', 'Acts', 7, 22), r('Exodus 24:4', 'Exod', 24, 4), r('Exodus 7:7', 'Exod', 7, 7), r('Deuteronomy 34:7', 'Deut', 34, 7)],
     },
     {
       id: 'o-moses-late',
@@ -1179,8 +1180,9 @@ const origins: Chart = {
       end: -1220,
       dates: 'about 1340–1220 BC (120 years)',
       uncertain: true,
-      note: 'The same lifespan, with the Exodus about 1260 BC.',
-      refs: [r('Exodus 7:7', 'Exod', 7, 7), r('Deuteronomy 34:7', 'Deut', 34, 7)],
+      key: true,
+      note: "The same lifespan, with the Exodus about 1260 BC. He was raised in Pharaoh\u2019s house (Exodus 2:10) and \u201cinstructed in all the wisdom of the Egyptians\u201d (Acts 7:22), so he likely knew Egyptian writing. On this view his life falls in the time of the Ramesside pharaohs. The Bible does not say which writing system he learned, so that is an inference. The text says he wrote: Exodus 17:14; 24:4; 34:27; Deuteronomy 31:9.",
+      refs: [r('Exodus 2:10', 'Exod', 2, 10), r('Acts 7:22', 'Acts', 7, 22), r('Exodus 24:4', 'Exod', 24, 4), r('Exodus 7:7', 'Exod', 7, 7), r('Deuteronomy 34:7', 'Deut', 34, 7)],
     },
     {
       id: 'w-hammurabi',
@@ -7517,6 +7519,115 @@ const jonp: Chart = {
   ],
 }
 
+const writ: Chart = {
+  id: 'writ',
+  marks: 'lines',
+  tab: 'Writing',
+  title: 'The first writing, and Moses',
+  intro:
+    'When writing began, and where Moses fits. The earliest writing is older than any Bible date: cuneiform in Sumer and hieroglyphs in Egypt both appear about 3400\u20133200 BC, and both stayed in use for thousands of years, past the end of this chart. Moses is drawn twice, because the Exodus has two main dates. Dashed lines are estimates, and the dates of the early scripts are approximate.',
+  axis: {
+    start: -3600,
+    end: -900,
+    ticks: [
+      { year: -3500, label: '3500 BC' },
+      { year: -3000, label: '3000' },
+      { year: -2500, label: '2500' },
+      { year: -2000, label: '2000' },
+      { year: -1500, label: '1500' },
+      { year: -1000, label: '1000' },
+    ],
+  },
+  lanes: [
+    { id: 'WR1', title: 'The first writing' },
+    { id: 'WR2', title: 'Laws, letters and the alphabet' },
+    { id: 'WR3', title: 'Moses, raised in Pharaoh\u2019s house' },
+  ],
+  entries: [
+    {
+      id: 'wr-cuneiform',
+      lane: 'WR1',
+      key: true,
+      name: 'Cuneiform appears in Sumer',
+      start: -3400,
+      end: -3200,
+      uncertain: true,
+      dates: 'about 3400\u20133200 BC',
+      note: 'The earliest known writing, from the city of Uruk in Sumer. It began as accounts of grain, beer, sheep and workers, then grew to carry laws, letters, stories and prayers. It was pressed into clay with a reed, and it stayed in use for over three thousand years.',
+      refs: [],
+    },
+    {
+      id: 'wr-egypt',
+      lane: 'WR1',
+      key: true,
+      name: 'Egyptian hieroglyphs appear',
+      start: -3320,
+      end: -3200,
+      uncertain: true,
+      dates: 'about 3320\u20133200 BC',
+      note: 'The oldest Egyptian writing is on tags, pots and seal impressions from tomb U-j at Abydos, about 3320 BC. Hieroglyphs were used on monuments, and the cursive hieratic on papyrus for daily use. Scholars differ on whether Egyptian writing began on its own or was inspired by Mesopotamia. Since the Abydos finds of the 1990s, many favor an independent origin, but the evidence is not conclusive.',
+      refs: [],
+    },
+    {
+      id: 'wr-hammurabi',
+      lane: 'WR2',
+      name: 'Hammurabi\u2019s laws, in cuneiform',
+      start: -1754,
+      uncertain: true,
+      dates: 'about 1754 BC',
+      note: 'Laws of the king of Babylon, written in Akkadian cuneiform and carved on a stone pillar. The date follows one common chronology of Hammurabi\u2019s reign. Cuneiform carried laws and letters as well as receipts.',
+      refs: [],
+    },
+    {
+      id: 'wr-alphabet',
+      lane: 'WR2',
+      name: 'Proto-Sinaitic: the earliest alphabet',
+      start: -1850,
+      end: -1550,
+      uncertain: true,
+      dates: 'about 1850\u20131550 BC (debated)',
+      note: 'The earliest alphabetic writing, with about thirty to forty short inscriptions from Serabit el-Khadim in Sinai and two from Wadi el-Hol in Middle Egypt. The letters are simplified Egyptian signs standing for sounds. Scholars debate an early date (about 1850 BC) against a late one (about 1550 BC), and whether it began in Egypt or Canaan. Phoenician and Hebrew letters descend from it.',
+      refs: [],
+    },
+    {
+      id: 'wr-amarna',
+      lane: 'WR2',
+      name: 'The Amarna letters, in cuneiform',
+      start: -1360,
+      end: -1332,
+      dates: 'about 1360\u20131332 BC',
+      note: 'Clay tablets found at Amarna in Egypt: letters between the pharaoh and the rulers of Canaan and beyond, written in cuneiform in Akkadian, the language of diplomacy. They show that cuneiform was used at Egypt\u2019s court in this period, alongside Egyptian.',
+      refs: [],
+    },
+    {
+      id: 'wr-moses-early',
+      lane: 'WR3',
+      key: true,
+      name: 'Moses: early-date view',
+      start: -1526,
+      end: -1406,
+      uncertain: true,
+      dates: 'about 1526\u20131406 BC (120 years)',
+      note: "Eighty at the Exodus (Exodus 7:7) and a hundred and twenty when he died on the edge of the land (Deuteronomy 34:7). He was raised in Pharaoh\u2019s house: \u201cshe brought him to Pharaoh\u2019s daughter, and he became her son\u201d (Exodus 2:10), and Stephen says \u201cMoses was instructed in all the wisdom of the Egyptians\u201d (Acts 7:22). So he likely knew the writing of Egypt, the hieroglyphs and the everyday hieratic script. The Bible does not say which system he learned, so that is an inference. The text says he wrote: Exodus 17:14; 24:4; 34:27; Deuteronomy 31:9.",
+      refs: [r('Exodus 2:10', 'Exod', 2, 10), r('Acts 7:22', 'Acts', 7, 22), r('Exodus 24:4', 'Exod', 24, 4), r('Exodus 17:14', 'Exod', 17, 14), r('Deuteronomy 31:9', 'Deut', 31, 9)],
+    },
+    {
+      id: 'wr-moses-late',
+      lane: 'WR3',
+      key: true,
+      name: 'Moses: late-date view',
+      start: -1340,
+      end: -1220,
+      uncertain: true,
+      dates: 'about 1340\u20131220 BC (120 years)',
+      note: "Eighty at the Exodus (Exodus 7:7) and a hundred and twenty when he died on the edge of the land (Deuteronomy 34:7). He was raised in Pharaoh\u2019s house: \u201cshe brought him to Pharaoh\u2019s daughter, and he became her son\u201d (Exodus 2:10), and Stephen says \u201cMoses was instructed in all the wisdom of the Egyptians\u201d (Acts 7:22). So he likely knew the writing of Egypt, the hieroglyphs and the everyday hieratic script. The Bible does not say which system he learned, so that is an inference. The text says he wrote: Exodus 17:14; 24:4; 34:27; Deuteronomy 31:9. On this view the Exodus is about 1260 BC.",
+      refs: [r('Exodus 2:10', 'Exod', 2, 10), r('Acts 7:22', 'Acts', 7, 22), r('Exodus 24:4', 'Exod', 24, 4), r('Exodus 17:14', 'Exod', 17, 14), r('Deuteronomy 31:9', 'Deut', 31, 9)],
+    },
+  ],
+}
+
+export const WRITING_CHARTS: Chart[] = [writ]
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
@@ -7524,7 +7635,7 @@ export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revel
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
 export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp, habp, zephp, malp, hosp, jonp]
 
-for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
+for (const chart of [...CHARTS, ...PROPHECY_CHARTS, ...WRITING_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
 }
 
