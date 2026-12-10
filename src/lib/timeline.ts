@@ -4369,7 +4369,7 @@ const isap: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Isaiah 11:1–10",
-      note: "A shoot comes from the stump of Jesse, the father of David, and the Spirit of the Lord rests on him. He judges the poor with righteousness, and \u201cThe wolf will live with the lamb.\u201d Paul quotes 11:10 in Romans 15:12. The text gives no date. Readers differ on whether the peace described is yet to come.",
+      note: "A shoot comes from the stump of Jesse, the father of David, and the Spirit of the Lord rests on him. He judges the poor with righteousness, and \u201cThe wolf will live with the lamb.\u201d Paul quotes 11:10 in Romans 15:12, and Christians read the shoot as Jesus, born of David's line. Jewish readers look for a future king from that line. The text gives no date. Readers differ on whether the peace described is yet to come.",
       refs: [r("Isaiah 11:1", 'Isa', 11, 1), r("Isaiah 11:6", 'Isa', 11, 6), r("Romans 15:12", 'Rom', 15, 12)],
     },
     {
@@ -4391,7 +4391,7 @@ const isap: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Isaiah 14:3–23",
-      note: "The text calls this a taunt against the king of Babylon (14:4). It speaks of one who said, \u201cI will ascend into heaven!\u201d and was brought down to Sheol. \u201cMorning star\u201d is the Hebrew helel, and the Latin form of it is Lucifer. Some readers see a wider meaning beyond the king, such as the fall of Satan. Others hold that it speaks only of the king.",
+      note: "The text calls this a taunt against the king of Babylon (14:4). It speaks of one who said, \u201cI will ascend into heaven!\u201d and was brought down to Sheol. \u201cMorning star\u201d is the Hebrew helel, and the Latin form of it is Lucifer. Many Christians have seen a wider meaning beyond the king, the fall of Satan. Jewish readers, and many others, hold that it speaks only of the king.",
       refs: [r("Isaiah 14:4", 'Isa', 14, 4), r("Isaiah 14:12", 'Isa', 14, 12)],
     },
     {
@@ -4597,7 +4597,7 @@ const isap: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Isaiah 42:1–9",
-      note: "\u201cBehold, my servant, whom I uphold, my chosen, in whom my soul delights.\u201d He brings justice to the nations and will not break a bruised reed. Matthew 12:17–21 quotes it of Jesus. Elsewhere the book calls Israel the Lord's servant (41:8; 49:3), and readers differ on who the servant is in each passage.",
+      note: "\u201cBehold, my servant, whom I uphold, my chosen, in whom my soul delights.\u201d He brings justice to the nations and will not break a bruised reed. Matthew 12:17–21 quotes it of Jesus, and Christians read the servant of this passage as Jesus. Elsewhere the book calls Israel the Lord's servant (41:8; 49:3), and readers differ on who the servant is in each passage.",
       refs: [r("Isaiah 42:1", 'Isa', 42, 1), r("Isaiah 41:8", 'Isa', 41, 8), r("Matthew 12:18", 'Matt', 12, 18)],
     },
     {
@@ -4628,7 +4628,7 @@ const isap: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Isaiah 49:1–7",
-      note: "The servant says, \u201cIt is too light a thing that you should be my servant to raise up the tribes of Jacob,\u201d and he is also given \u201cas a light to the nations\u201d (49:6). Paul and Barnabas quote the verse in Acts 13:47.",
+      note: "The servant says, \u201cIt is too light a thing that you should be my servant to raise up the tribes of Jacob,\u201d and he is also given \u201cas a light to the nations\u201d (49:6). Paul and Barnabas quote the verse of their own mission in Acts 13:47, and Christians read the servant himself as Jesus, the light to the nations.",
       refs: [r("Isaiah 49:6", 'Isa', 49, 6), r("Acts 13:47", 'Acts', 13, 47)],
     },
     {
