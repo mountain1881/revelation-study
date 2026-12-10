@@ -65,6 +65,7 @@ function stem(w) {
   else if (t.length > 4 && t.endsWith('ed')) t = t.slice(0, -2);
   else if (t.length > 5 && t.endsWith('es')) t = t.slice(0, -2);
   else if (t.length > 4 && t.endsWith('s') && !t.endsWith('ss')) t = t.slice(0, -1);
+  if (t.length > 7 && t.endsWith('ation')) t = t.slice(0, -3);
   if (t.length > 3 && t.endsWith('e')) t = t.slice(0, -1);
   return t;
 }
