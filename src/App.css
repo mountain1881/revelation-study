@@ -607,3 +607,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 .orig-ways button.on { background: var(--accent); border-color: var(--accent); color: #fff; }
 .orig-ways button.on i { color: #fff; }
 .orig-ways button.all { border-style: dashed; color: var(--accent); }
+
+.tl-bar.lane-IS1 { background: #a05a2c; }
+.tl-bar.lane-IS2 { background: #5a5a8a; }
+.tl-bar.lane-IS3 { background: #5d7a4a; }
+.tl-bar.lane-IS4 { background: #7a3b2e; }
+.tl-bar.lane-IS5 { background: #26221d; }
