@@ -245,75 +245,6 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           </button>
           {listsOpen && <ListsPanel api={lists} go={go} onClose={() => setListsOpen(false)} />}
         </div>
-        <div className="lists-wrap">
-          <button
-            className="lists-btn"
-            onClick={() => { setListsOpen(false); setTlOpen(false); setStrOpen(false); setWrOpen(false); setPrOpen(!prOpen) }}
-            aria-expanded={prOpen}
-          >
-            Prophecy
-          </button>
-          {prOpen && (
-            <Timeline
-              go={go}
-              onClose={() => setPrOpen(false)}
-              focus={null}
-              defaultChart={({ Rev: 'revp', Isa: 'isap', Jer: 'jerp', Ezek: 'ezkp', Zech: 'zechp', Hag: 'hagp', Joel: 'joelp', Amos: 'amosp', Obad: 'obadp', Mic: 'micp', Nah: 'nahp', Hab: 'habp', Zeph: 'zephp', Mal: 'malp', Hos: 'hosp', Jonah: 'jonp' } as Record<string, string>)[books[a.book].abbr] ?? PROPHECY_CHARTS[0].id}
-              charts={PROPHECY_CHARTS}
-              fullHref="#prophecy"
-              picker
-              near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
-            />
-          )}
-        </div>
-        <div className="lists-wrap">
-          <button
-            className="lists-btn"
-            onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setStrOpen(false); setWrOpen(!wrOpen) }}
-            aria-expanded={wrOpen}
-          >
-            Writing
-          </button>
-          {wrOpen && (
-            <Timeline
-              go={go}
-              onClose={() => setWrOpen(false)}
-              focus={null}
-              defaultChart={WRITING_CHARTS[0].id}
-              charts={WRITING_CHARTS}
-              fullHref="#writing"
-              near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
-            />
-          )}
-        </div>
-        <div className="lists-wrap">
-          <button
-            className="lists-btn"
-            onClick={() => { setListsOpen(false); setPrOpen(false); setWrOpen(false); setStrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
-            aria-expanded={tlOpen}
-          >
-            Timeline
-          </button>
-          {tlOpen && (
-            <Timeline
-              go={go}
-              onClose={() => setTlOpen(false)}
-              focus={tlFocus}
-              defaultChart={chartForBook(books[a.book].abbr, a.book >= OT_BOOKS, a.chapter)}
-              near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
-            />
-          )}
-        </div>
-        <div className="lists-wrap">
-          <button
-            className="lists-btn"
-            onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setStrOpen(!strOpen) }}
-            aria-expanded={strOpen}
-          >
-            Strong's
-          </button>
-          {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} start={strStart} />}
-        </div>
         <div className="nav">
           <button disabled={!prev} onClick={() => prev && goChapter(prev[0], prev[1])} aria-label="Previous chapter">‹</button>
           <select
@@ -336,6 +267,77 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             {chapters.map((_, i) => <option key={i} value={i + 1}>{i + 1}</option>)}
           </select>
           <button disabled={!next} onClick={() => next && goChapter(next[0], next[1])} aria-label="Next chapter">›</button>
+        </div>
+        <div className="tools">
+          <div className="lists-wrap">
+            <button
+              className="lists-btn"
+              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setStrOpen(!strOpen) }}
+              aria-expanded={strOpen}
+            >
+              Strong's
+            </button>
+            {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} start={strStart} />}
+          </div>
+          <div className="lists-wrap">
+            <button
+              className="lists-btn"
+              onClick={() => { setListsOpen(false); setPrOpen(false); setWrOpen(false); setStrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
+              aria-expanded={tlOpen}
+            >
+              Timeline
+            </button>
+            {tlOpen && (
+              <Timeline
+                go={go}
+                onClose={() => setTlOpen(false)}
+                focus={tlFocus}
+                defaultChart={chartForBook(books[a.book].abbr, a.book >= OT_BOOKS, a.chapter)}
+                near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
+              />
+            )}
+          </div>
+          <div className="lists-wrap">
+            <button
+              className="lists-btn"
+              onClick={() => { setListsOpen(false); setTlOpen(false); setStrOpen(false); setWrOpen(false); setPrOpen(!prOpen) }}
+              aria-expanded={prOpen}
+            >
+              Prophecy
+            </button>
+            {prOpen && (
+              <Timeline
+                go={go}
+                onClose={() => setPrOpen(false)}
+                focus={null}
+                defaultChart={({ Rev: 'revp', Isa: 'isap', Jer: 'jerp', Ezek: 'ezkp', Zech: 'zechp', Hag: 'hagp', Joel: 'joelp', Amos: 'amosp', Obad: 'obadp', Mic: 'micp', Nah: 'nahp', Hab: 'habp', Zeph: 'zephp', Mal: 'malp', Hos: 'hosp', Jonah: 'jonp' } as Record<string, string>)[books[a.book].abbr] ?? PROPHECY_CHARTS[0].id}
+                charts={PROPHECY_CHARTS}
+                fullHref="#prophecy"
+                picker
+                near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
+              />
+            )}
+          </div>
+          <div className="lists-wrap">
+            <button
+              className="lists-btn"
+              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setStrOpen(false); setWrOpen(!wrOpen) }}
+              aria-expanded={wrOpen}
+            >
+              Writing
+            </button>
+            {wrOpen && (
+              <Timeline
+                go={go}
+                onClose={() => setWrOpen(false)}
+                focus={null}
+                defaultChart={WRITING_CHARTS[0].id}
+                charts={WRITING_CHARTS}
+                fullHref="#writing"
+                near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
+              />
+            )}
+          </div>
         </div>
       </header>
 

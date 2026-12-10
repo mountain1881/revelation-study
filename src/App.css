@@ -11,6 +11,21 @@
 }
 .topbar h1 { margin: 0; font-size: 1.15rem; color: var(--accent); letter-spacing: .02em; }
 .nav { display: flex; gap: .4rem; align-items: center; }
+.tools { display: contents; }
+/* Wide screens: the title, search and Lists on the first row with the book lookup at the far right,
+   and the four study tools in a row under the book lookup. Narrow screens keep the old wrapping. */
+@media (min-width: 861px) {
+  .topbar {
+    display: grid; grid-template-columns: auto minmax(12rem, 22rem) auto 1fr auto;
+    grid-template-areas: "title search lists . nav" ". . . . tools";
+    align-items: center; justify-content: stretch;
+  }
+  .topbar h1 { grid-area: title; }
+  .topbar > :nth-child(2) { grid-area: search; }
+  .topbar > .lists-wrap { grid-area: lists; }
+  .topbar > .nav { grid-area: nav; justify-self: end; }
+  .topbar > .tools { grid-area: tools; display: flex; gap: .5rem; justify-self: end; }
+}
 .nav select, .nav button {
   padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px;
   background: var(--paper); color: var(--ink); cursor: pointer;
