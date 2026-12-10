@@ -761,3 +761,21 @@ button.tl-row:hover { background: var(--accent-soft); }
 .tl-bar.lane-SA2 { background-color: #5a5a8a; }
 .tl-bar.lane-SA3 { background-color: #5d7a4a; }
 .tl-bar.lane-SA4 { background-color: #8a6a1e; }
+
+.tl-bar.lane-FE0 { background-color: #7a3b2e; }
+.tl-bar.lane-FE1 { background-color: #a05a2c; }
+.tl-bar.lane-FE2 { background-color: #5a5a8a; }
+.tl-bar.lane-FE3 { background-color: #5d7a4a; }
+.tl-bar.lane-FE4 { background-color: #8a6a1e; }
+
+/* The Charts menu */
+.charts-menu {
+  position: absolute; top: calc(100% + .3rem); right: 0; z-index: 7; min-width: 9.5rem;
+  display: flex; flex-direction: column; padding: .3rem; background: var(--paper);
+  border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 6px 20px rgba(0,0,0,.18);
+}
+.charts-menu button {
+  text-align: left; padding: .4rem .7rem; border: none; border-radius: 5px; background: none;
+  color: var(--ink); cursor: pointer; font: inherit; font-size: .9rem;
+}
+.charts-menu button:hover { background: var(--accent-soft); }

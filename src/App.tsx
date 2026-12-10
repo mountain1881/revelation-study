@@ -3,7 +3,7 @@ import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
 import WallChart, { resetWallView } from './WallChart'
-import { chartForBook, nameTarget, PROPHECY_CHARTS, WRITING_CHARTS, SACRIFICE_CHARTS, type Target } from './lib/timeline'
+import { chartForBook, nameTarget, PROPHECY_CHARTS, WRITING_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { OriginalVerse } from './Original'
 import { StrongsLookup } from './Strongs'
@@ -35,7 +35,7 @@ function useHash(): [string, (h: string) => void] {
     if (last) window.history.replaceState(null, '', last)
     return last
   })
-  useEffect(() => { if (hash && hash !== '#chart' && hash !== '#prophecy' && hash !== '#writing' && hash !== '#sacrifice') store.set('rs-last', hash) }, [hash])
+  useEffect(() => { if (hash && hash !== '#chart' && hash !== '#prophecy' && hash !== '#writing' && hash !== '#sacrifice' && hash !== '#feasts') store.set('rs-last', hash) }, [hash])
   useEffect(() => {
     const on = () => setHash(window.location.hash)
     window.addEventListener('hashchange', on)
@@ -55,6 +55,7 @@ export default function App() {
 
   if (hash === '#chart') return <WallChart key="chart" go={go} />
   if (hash === '#prophecy') return <WallChart key="prophecy" go={go} page="prophecy" />
+  if (hash === '#feasts') return <WallChart key="feasts" go={go} page="feasts" />
   if (hash === '#sacrifice') return <WallChart key="sacrifice" go={go} page="sacrifice" />
   if (hash === '#writing') return <WallChart key="writing" go={go} page="writing" />
   if (error) return <p className="status">Could not load the Bible data: {error}</p>
@@ -205,10 +206,27 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
   const [prOpen, setPrOpen] = useState(false)
   const [wrOpen, setWrOpen] = useState(false)
   const [saOpen, setSaOpen] = useState(false)
+  const [feOpen, setFeOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuRef = useRef<HTMLDivElement>(null)
+  // The Charts menu closes when you click elsewhere or press Escape.
+  useEffect(() => {
+    if (!menuOpen) return
+    const away = (e: PointerEvent) => { if (!menuRef.current?.contains(e.target as Node)) setMenuOpen(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false) }
+    document.addEventListener('pointerdown', away)
+    document.addEventListener('keydown', esc)
+    return () => { document.removeEventListener('pointerdown', away); document.removeEventListener('keydown', esc) }
+  }, [menuOpen])
+  const showChart = (which: 'tl' | 'pr' | 'sa' | 'fe' | 'wr') => {
+    setListsOpen(false); setStrOpen(false); setMenuOpen(false)
+    if (which === 'tl') setTlFocus(null)
+    setTlOpen(which === 'tl'); setPrOpen(which === 'pr'); setSaOpen(which === 'sa'); setFeOpen(which === 'fe'); setWrOpen(which === 'wr')
+  }
   const [strOpen, setStrOpen] = useState(false)
   const [strStart, setStrStart] = useState<{ q: string; n: number } | null>(null)
   const lookUp = (code: string) => {
-    setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false)
+    setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setFeOpen(false); setMenuOpen(false)
     setStrStart({ q: code, n: Date.now() })
     setStrOpen(true)
   }
@@ -240,7 +258,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <div className="lists-wrap">
           <button
             className="lists-btn"
-            onClick={() => { setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setStrOpen(false); setListsOpen(!listsOpen) }}
+            onClick={() => { setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setFeOpen(false); setMenuOpen(false); setStrOpen(false); setListsOpen(!listsOpen) }}
             aria-expanded={listsOpen}
           >
             Lists{totalEntries > 0 && <span className="count">{totalEntries}</span>}
@@ -274,21 +292,31 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
           <div className="lists-wrap">
             <button
               className="lists-btn"
-              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setStrOpen(!strOpen) }}
+              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setFeOpen(false); setMenuOpen(false); setStrOpen(!strOpen) }}
               aria-expanded={strOpen}
             >
               Strong's
             </button>
             {strOpen && <StrongsLookup onClose={() => setStrOpen(false)} books={books} go={go} start={strStart} />}
           </div>
-          <div className="lists-wrap">
+          <div className="lists-wrap charts-wrap" ref={menuRef}>
             <button
               className="lists-btn"
-              onClick={() => { setListsOpen(false); setPrOpen(false); setWrOpen(false); setSaOpen(false); setStrOpen(false); setTlFocus(null); setTlOpen(!tlOpen) }}
-              aria-expanded={tlOpen}
+              onClick={() => { setListsOpen(false); setStrOpen(false); setMenuOpen(!menuOpen) }}
+              aria-expanded={menuOpen || tlOpen || prOpen || saOpen || feOpen || wrOpen}
+              aria-haspopup="menu"
             >
-              Timeline
+              Charts ▾
             </button>
+            {menuOpen && (
+              <div className="charts-menu" role="menu">
+                <button role="menuitem" onClick={() => showChart('tl')}>Timeline</button>
+                <button role="menuitem" onClick={() => showChart('pr')}>Prophecy</button>
+                <button role="menuitem" onClick={() => showChart('sa')}>Sacrifice</button>
+                <button role="menuitem" onClick={() => showChart('fe')}>Feasts</button>
+                <button role="menuitem" onClick={() => showChart('wr')}>Writing</button>
+              </div>
+            )}
             {tlOpen && (
               <Timeline
                 go={go}
@@ -298,15 +326,6 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                 near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
               />
             )}
-          </div>
-          <div className="lists-wrap">
-            <button
-              className="lists-btn"
-              onClick={() => { setListsOpen(false); setTlOpen(false); setStrOpen(false); setWrOpen(false); setSaOpen(false); setPrOpen(!prOpen) }}
-              aria-expanded={prOpen}
-            >
-              Prophecy
-            </button>
             {prOpen && (
               <Timeline
                 go={go}
@@ -319,15 +338,6 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                 near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
               />
             )}
-          </div>
-          <div className="lists-wrap">
-            <button
-              className="lists-btn"
-              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setStrOpen(false); setWrOpen(false); setSaOpen(!saOpen) }}
-              aria-expanded={saOpen}
-            >
-              Sacrifice
-            </button>
             {saOpen && (
               <Timeline
                 go={go}
@@ -339,15 +349,17 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                 near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
               />
             )}
-          </div>
-          <div className="lists-wrap">
-            <button
-              className="lists-btn"
-              onClick={() => { setListsOpen(false); setTlOpen(false); setPrOpen(false); setStrOpen(false); setSaOpen(false); setWrOpen(!wrOpen) }}
-              aria-expanded={wrOpen}
-            >
-              Writing
-            </button>
+            {feOpen && (
+              <Timeline
+                go={go}
+                onClose={() => setFeOpen(false)}
+                focus={null}
+                defaultChart={FEAST_CHARTS[0].id}
+                charts={FEAST_CHARTS}
+                fullHref="#feasts"
+                near={{ abbr: books[a.book].abbr, name: books[a.book].name, lo, hi, chapter: pos.chapter, verse: pos.verse }}
+              />
+            )}
             {wrOpen && (
               <Timeline
                 go={go}

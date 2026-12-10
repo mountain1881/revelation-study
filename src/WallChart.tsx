@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
-import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, SACRIFICE_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
+import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
 
@@ -36,6 +36,17 @@ const PAGES = {
   sacrifice: {
     title: 'Sacrifice chart',
     charts: SACRIFICE_CHARTS,
+    min: -1500,
+    max: 200,
+    oldEnd: 200,
+    start: -700,
+    zoom: 1,
+    allCentred: true,
+    single: true,
+  },
+  feasts: {
+    title: 'Feasts chart',
+    charts: FEAST_CHARTS,
     min: -1500,
     max: 200,
     oldEnd: 200,
