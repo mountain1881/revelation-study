@@ -6326,12 +6326,129 @@ const micp: Chart = {
   ],
 }
 
+const nahp: Chart = {
+  id: 'nahp',
+  marks: 'lines',
+  tab: 'Nahum',
+  title: 'The prophecies of Nahum',
+  intro:
+    'What the book of Nahum says, in the order of the text. It is against Nineveh, the capital of Assyria. It names no king and gives no date, but it looks back on the fall of Thebes in Egypt (3:8\u201310) and looks ahead to the fall of Nineveh. That puts it between 663 and 612 BC. A solid line means the text or well-known history fixes the date. A dashed line means the date is estimated. Rows with no date are listed in the order of the text.',
+  axis: {
+    start: -675,
+    end: -595,
+    ticks: [
+      { year: -670, label: '670 BC' },
+      { year: -660, label: '660' },
+      { year: -650, label: '650' },
+      { year: -640, label: '640' },
+      { year: -630, label: '630' },
+      { year: -620, label: '620' },
+      { year: -610, label: '610' },
+      { year: -600, label: '600' },
+    ],
+  },
+  lanes: [
+    { id: 'NA1', title: 'Chapter 1: the God who avenges, and the good news', inOrder: true },
+    { id: 'NA2', title: 'Chapter 2: the attack on Nineveh', inOrder: true },
+    { id: 'NA3', title: 'Chapter 3: the bloody city and Thebes', inOrder: true },
+  ],
+  entries: [
+    {
+      id: 'na-date',
+      lane: 'NA1',
+      name: "Nahum the Elkoshite: between Thebes and Nineveh",
+      start: -663,
+      end: -612,
+      dates: "between 663 and 612 BC",
+      uncertain: true,
+      where: "Nahum 1:1; 3:8–10",
+      note: "\u201cA revelation about Nineveh. The book of the vision of Nahum the Elkoshite.\u201d The text does not say where Elkosh was. It speaks of the fall of Thebes as a past event (3:8\u201310), which was in 663 BC, and of Nineveh's fall as still ahead. Nineveh fell in 612 BC. Many readers place the book late in that span, as Babylon and the Medes grew stronger. About a century or more before, Jonah had been sent to Nineveh and the city had repented (Jonah 3).",
+      refs: [r("Nahum 1:1", 'Nah', 1, 1), r("Nahum 3:8", 'Nah', 3, 8), r("Jonah 3:5", 'Jonah', 3, 5)],
+    },
+    {
+      id: 'na-god',
+      lane: 'NA1',
+      name: "Yahweh is a jealous God, slow to anger, a stronghold",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Nahum 1:2–8",
+      note: "\u201cYahweh is a jealous God and avenges.\u201d \u201cYahweh is slow to anger, and great in power, and will by no means leave the guilty unpunished.\u201d The mountains quake and the rivers dry up before him. Then: \u201cYahweh is good, a stronghold in the day of trouble; and he knows those who take refuge in him.\u201d The first part of 1:3 repeats the description of God in Exodus 34:6\u20137, Joel 2:13 and Jonah 4:2, but here the focus is on judgment.",
+      refs: [r("Nahum 1:2", 'Nah', 1, 2), r("Nahum 1:3", 'Nah', 1, 3), r("Nahum 1:7", 'Nah', 1, 7), r("Jonah 4:2", 'Jonah', 4, 2)],
+    },
+    {
+      id: 'na-end',
+      lane: 'NA1',
+      name: "He will make a full end; the feet of him who brings good news",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Nahum 1:9–15",
+      note: "\u201cWhat do you plot against Yahweh? He will make a full end. Affliction won\u2019t rise up the second time.\u201d Judah is told that the yoke will be broken, and the chapter ends: \u201cBehold, on the mountains the feet of him who brings good news, who publishes peace! Keep your feasts, Judah!\u201d The words are close to Isaiah 52:7, which Paul quotes in Romans 10:15 for those who preach the gospel.",
+      refs: [r("Nahum 1:9", 'Nah', 1, 9), r("Nahum 1:13", 'Nah', 1, 13), r("Nahum 1:15", 'Nah', 1, 15), r("Romans 10:15", 'Rom', 10, 15)],
+    },
+    {
+      id: 'na-attack',
+      lane: 'NA2',
+      name: "He who dashes in pieces has come up against you",
+      start: -612,
+      dates: "612 BC (the fall of Nineveh)",
+      where: "Nahum 2:1–10",
+      note: "\u201cHe who dashes in pieces has come up against you. Keep the fortress!\u201d Red shields, scarlet clothes and flashing chariots fill the streets. \u201cThe gates of the rivers are opened, and the palace is dissolved.\u201d Nineveh is \u201cempty, void, and waste.\u201d The text does not name the attackers. Babylon and the Medes took Nineveh in 612 BC, as the Babylonian Chronicle records. Readers differ on whether the \u201cgates of the rivers\u201d means that floodwater breached the city, as later Greek writers said, or that the river gates were opened to the enemy.",
+      refs: [r("Nahum 2:1", 'Nah', 2, 1), r("Nahum 2:6", 'Nah', 2, 6), r("Nahum 2:10", 'Nah', 2, 10)],
+    },
+    {
+      id: 'na-lions',
+      lane: 'NA2',
+      name: "Where is the den of the lions?",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Nahum 2:11–13",
+      note: "\u201cWhere is the den of the lions, and the feeding place of the young lions?\u201d Assyria is pictured as a lion that tore its prey for its cubs. Assyrian kings often used the lion as their emblem. \u201cBehold, I am against you,\u201d says Yahweh of Armies, \u201cand the voice of your messengers will no longer be heard.\u201d",
+      refs: [r("Nahum 2:11", 'Nah', 2, 11), r("Nahum 2:13", 'Nah', 2, 13)],
+    },
+    {
+      id: 'na-woe',
+      lane: 'NA3',
+      name: "Woe to the bloody city",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Nahum 3:1–7",
+      note: "\u201cWoe to the bloody city! It is all full of lies and robbery.\u201d The sound of whips and chariots, and heaps of corpses. The city is also charged with luring nations like a prostitute and a \u201cmistress of witchcraft.\u201d God says, \u201cI will show the nations your nakedness,\u201d and all will say, \u201cNineveh is laid waste! Who will mourn for her?\u201d",
+      refs: [r("Nahum 3:1", 'Nah', 3, 1), r("Nahum 3:4", 'Nah', 3, 4), r("Nahum 3:7", 'Nah', 3, 7)],
+    },
+    {
+      id: 'na-thebes',
+      lane: 'NA3',
+      name: "Are you better than No-Amon?",
+      start: -663,
+      dates: "663 BC (Assyria takes Thebes)",
+      where: "Nahum 3:8–10",
+      note: "\u201cAre you better than No-Amon, who was situated among the rivers?\u201d No-Amon is Thebes in Upper Egypt. \u201cCush and Egypt were her boundless strength,\u201d yet \u201cwas she carried away. She went into captivity.\u201d Assyria under Ashurbanipal took and plundered Thebes in 663 BC. The comparison is that Nineveh, which did this to Thebes, is no safer.",
+      refs: [r("Nahum 3:8", 'Nah', 3, 8), r("Nahum 3:9", 'Nah', 3, 9), r("Nahum 3:10", 'Nah', 3, 10)],
+    },
+    {
+      id: 'na-figs',
+      lane: 'NA3',
+      name: "Your fortresses are like first-ripe figs; no healing for your wound",
+      start: 0,
+      dates: "order of the text",
+      undated: true,
+      where: "Nahum 3:11–19",
+      note: "\u201cAll your fortresses will be like fig trees with the first-ripe figs. If they are shaken, they fall into the mouth of the eater.\u201d The troops are \u201cwomen,\u201d the gates are open, and the people multiply like locusts but flee like them in the sun. \u201cYour shepherds slumber, king of Assyria.\u201d The book ends: \u201cThere is no healing your wound, for your injury is fatal\u2026 for who hasn\u2019t felt your endless cruelty?\u201d",
+      refs: [r("Nahum 3:12", 'Nah', 3, 12), r("Nahum 3:18", 'Nah', 3, 18), r("Nahum 3:19", 'Nah', 3, 19)],
+    },
+  ],
+}
+
 kings.entries.sort((a, b) => a.start - b.start)
 
 export const CHARTS: Chart[] = [origins, kings, exile, dan11, otBooks, nt, revelation, church]
 
 /** Charts about the prophecies. They have their own button and page, apart from the history charts. */
-export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp]
+export const PROPHECY_CHARTS: Chart[] = [danp, revp, isap, jerp, ezkp, zechp, hagp, joelp, amosp, obadp, micp, nahp]
 
 for (const chart of [...CHARTS, ...PROPHECY_CHARTS]) {
   for (const e of chart.entries) if (!e.where && WHERE[e.id]) e.where = WHERE[e.id]
