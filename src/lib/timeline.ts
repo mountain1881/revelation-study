@@ -7563,9 +7563,9 @@ const writ: Chart = {
   id: 'writ',
   marks: 'lines',
   tab: 'Writing',
-  title: 'The first writing, and Moses',
+  title: 'The first writing, Abraham and Moses',
   intro:
-    'When writing began, and where Moses fits. The earliest writing is older than any Bible date: cuneiform in Sumer and hieroglyphs in Egypt both appear about 3400\u20133200 BC, and both stayed in use for thousands of years, past the end of this chart. Moses is drawn twice, because the Exodus has two main dates. Other early scripts and the counting Sumer passed on are included, and so is Babylon, which took over Sumer\u2019s learning. Dashed lines are estimates, and the dates of the early scripts are approximate.',
+    'When writing began, and where Abraham and Moses fit. The earliest writing is older than any Bible date: cuneiform in Sumer and hieroglyphs in Egypt both appear about 3400\u20133200 BC, and both stayed in use for thousands of years, past the end of this chart. Abraham\u2019s family came from Ur, in the land where writing began. Moses is drawn twice, because the Exodus has two main dates. Other early scripts and the counting Sumer passed on are included, and so is Babylon, which took over Sumer\u2019s learning. Dashed lines are estimates, and the dates of the early scripts are approximate.',
   axis: {
     start: -3600,
     end: -300,
@@ -7612,6 +7612,7 @@ const writ: Chart = {
     {
       id: 'wr-ur',
       lane: 'WR2',
+      key: true,
       name: 'Abraham\u2019s family in Ur of the Chaldeans',
       start: -2000,
       uncertain: true,
