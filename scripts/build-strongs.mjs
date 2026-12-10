@@ -117,7 +117,9 @@ for (let m; (m = bookRe.exec(xml)); ) {
   const out = {};
   const verseRe = /<v id="([^"]+)" bcv="[A-Z0-9]+\.(\d+)\.(\d+)"\s*\/>([\s\S]*?)(?=<ve\s*\/>|<v id=)/g;
   for (let v; (v = verseRe.exec(m[2])); ) {
-    const body = v[4].replace(/<f\b[\s\S]*?<\/f>/g, '').replace(/<x\b[\s\S]*?<\/x>/g, '');
+    // Luke 14:26: this Bible prints "disregard" with a footnote "or, hate" and leaves the word untagged; the Greek is miseo.
+    const fix = m[1] === 'LUK' && v[2] === '14' && v[3] === '26' ? v[4].replace('disregard<', '<w s="G3404">disregard</w><') : v[4];
+    const body = fix.replace(/<f\b[\s\S]*?<\/f>/g, '').replace(/<x\b[\s\S]*?<\/x>/g, '');
     const list = [];
     const isOT = OT.some((b) => b[0] === m[1]);
     const aramaic = ARAMAIC[m[1]]?.(Number(v[2]), Number(v[3])) ?? false;
@@ -138,7 +140,7 @@ for (let m; (m = bookRe.exec(xml)); ) {
         num = word === 'God' && /^Almighty$/.test(items[i + 1]?.word ?? '') ? 'H410' : 'H430';
       }
       total++;
-      if (!keep(word, num)) continue;
+      if (!(num === 'G3404' && word === 'disregard') && !keep(word, num)) continue;
       kept++;
       used.add(num);
       list.push(word, num.slice(1));
