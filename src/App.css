@@ -414,7 +414,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-fill.dot { border-radius: 50%; }
 .wc-name { display: inline-block; font-size: .72rem; line-height: 1.2; white-space: nowrap; border-radius: 3px; padding: 0 2px; margin-top: 2px; }
 .wc-item.uncertain .wc-name { font-style: italic; }
-.wc-undated { margin: .1rem 0 0; padding: 0 1rem; position: sticky; left: 0; width: max-content; max-width: 100vw; font-size: .72rem; color: var(--muted); }
+.wc-undated { margin: .1rem 0 0; padding: 0 1rem; position: sticky; left: 0; width: max-content; max-width: calc(100vw - 1.2rem); font-size: .72rem; color: var(--muted); }
 .wc-undated button { background: none; border: 1px dashed var(--line); border-radius: 4px; margin-right: .3rem; cursor: pointer; font: inherit; color: var(--ink); }
 .wc-detail {
   position: fixed; left: 50%; bottom: 1rem; transform: translateX(-50%); width: min(34rem, calc(100vw - 2rem));

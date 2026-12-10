@@ -177,7 +177,20 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     el.scrollTo({ top: 0, left: Math.max(0, ((ch.axis.start + ch.axis.end) / 2 - (ch.axis.start - 25)) * ppyNow - el.clientWidth / 2) })
   }
   useEffect(() => {
-    if (single) centreChart(active)
+    if (!single) return
+    // Each chart opens sized to fit the width of the screen, so there is nothing to scroll sideways.
+    // The zoom buttons still work from there.
+    const fit = () => {
+      const el = scroller.current
+      if (!el) return
+      const years = MAX_YEAR - MIN_YEAR
+      const z = Math.min(8, Math.max(0.3, Math.floor(((el.clientWidth - 24) / years) * 100) / 100))
+      setPpy(z)
+      centreChart(active, z)
+    }
+    fit()
+    window.addEventListener('resize', fit)
+    return () => window.removeEventListener('resize', fit)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [active])
 
@@ -365,7 +378,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       </header>
 
       <div className="wc-scroll" ref={scroller} onScroll={onScroll}>
-        <div className="wc-canvas" style={{ width: width + pad }}>
+        <div className="wc-canvas" style={{ width: width + (single ? 0 : pad) }}>
           <div className="wc-axis">
             {ticks.map((y) => (
               <span key={y} style={{ left: (y - MIN_YEAR) * ppy }}>{yearLabel(y)}</span>
