@@ -727,3 +727,21 @@ button.tl-row:hover { background: var(--accent-soft); }
     white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
 }
+
+/* Phones: a shorter header. The four tools share one row, and the trail and "Studying" lines each stay on one line. */
+@media (max-width: 860px) {
+  .topbar { padding: .45rem 1rem; gap: .4rem .6rem; }
+  .topbar .nav { flex: 1 1 100%; }
+  .topbar .nav select:first-of-type { flex: 1 1 auto; min-width: 0; }
+  .tools { display: flex; flex: 1 1 100%; gap: .4rem; order: 1; }
+  .tools .lists-wrap { flex: 1 1 0; min-width: 0; }
+  .tools .lists-btn { width: 100%; padding: .3rem .2rem; font-size: .82rem; }
+  .topbar .search { flex-basis: 100%; }
+  .topbar .search input { padding: .3rem .7rem; }
+  .sticky-head::after { height: .5rem; }
+  .trail { padding: .3rem 1rem; }
+  .studying { flex-wrap: nowrap; padding: .3rem 1rem; white-space: nowrap; }
+  .studying a { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  .studying-list { display: none; }
+  .studying .trail-clear { margin-left: auto; }
+}
