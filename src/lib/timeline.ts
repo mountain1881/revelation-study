@@ -4228,7 +4228,7 @@ const isap: Chart = {
     'What the book of Isaiah says, in the order of the text. A solid line means the text or well-known history fixes the date. A dashed line means the date is estimated, or readers match the words to events. A short line is a single year. Rows with no date are listed in the order of the text. The book is traditionally ascribed to Isaiah in the 700s BC. Some scholars hold that chapters 40–66 were written during or after the exile. The chart follows the order of the text either way.',
   axis: {
     start: -760,
-    end: -500,
+    end: -480,
     ticks: [
       { year: -750, label: '750 BC' },
       { year: -700, label: '700' },
