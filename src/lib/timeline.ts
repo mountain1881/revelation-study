@@ -912,7 +912,7 @@ const origins: Chart = {
   tab: 'Creation to the conquest',
   title: 'Creation to the conquest',
   intro:
-    'Dates are BC and very approximate. Nothing before Abraham can be dated, so those rows show the order of events only. The Exodus has two main dates, and both are drawn; scholars are divided on which is right. Dashed means disputed.',
+    'Dates are BC and very approximate. Nothing before Abraham can be dated, so those rows show the order of events only. The Exodus has two main dates, and both are drawn; scholars are divided on which is right. Dashed means disputed. The chart follows the Bible\u2019s own account and does not take up questions of science.',
   axis: {
     start: -2200,
     end: -1100,
@@ -942,8 +942,8 @@ const origins: Chart = {
       undated: true,
       dates: 'no agreed date',
       note:
-        'The Bible gives no calendar date for creation. Genesis 5 and 11 list ages that some readers add up to reach a date, while others hold that the lists skip generations. The answers differ by thousands of years, so no date is shown.',
-      refs: [r('Genesis 1:1', 'Gen', 1, 1), r('Genesis 2:4', 'Gen', 2, 4)],
+        'The Bible gives no calendar date for creation. Genesis 5 and 11 list ages that some readers add up to reach a date, while others hold that the lists skip generations. Adding the ages in the Hebrew text gives about 2,000 years from creation to Abraham, which puts creation near 4000 BC (Ussher\u2019s count gives 4004 BC, and the Jewish calendar counts from 3761 BC). The Greek Old Testament gives over a thousand years more. An old tradition, found in early Christian writers and in rabbinic teaching, reads the six days of creation and the seventh of rest as a pattern of six thousand years of history and a seventh thousand of rest, drawing on Psalm 90:4 and 2 Peter 3:8. The text does not say this. Because the counts differ by thousands of years, no date is shown.',
+      refs: [r('Genesis 1:1', 'Gen', 1, 1), r('Genesis 2:4', 'Gen', 2, 4), r('Psalm 90:4', 'Ps', 90, 4), r('2 Peter 3:8', '2Pet', 3, 8)],
       books: ['Gen'],
     },
     {
