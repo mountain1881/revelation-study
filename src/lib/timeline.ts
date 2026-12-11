@@ -8225,6 +8225,7 @@ const feast: Chart = {
     {
       id: 'fe-passover',
       lane: 'FE2',
+      key: true,
       name: 'Passover and Unleavened Bread (first month)',
       start: 0,
       undated: true,
@@ -8236,6 +8237,7 @@ const feast: Chart = {
     {
       id: 'fe-firstfruits',
       lane: 'FE2',
+      key: true,
       name: 'Firstfruits: the sheaf of the harvest',
       start: 0,
       undated: true,
