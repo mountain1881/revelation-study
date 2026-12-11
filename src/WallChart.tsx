@@ -396,7 +396,6 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
           {notesOpen ? 'Hide notes' : 'My notes'}
         </button>
-        <button className="wc-print" onClick={() => window.print()}>Print</button>
         <select className="wc-pagesel" value={page} aria-label="Switch to another chart" onChange={(e) => go('#' + e.target.value)}>
           {PAGE_LIST.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
         </select>
