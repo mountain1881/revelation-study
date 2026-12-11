@@ -1020,6 +1020,18 @@ const origins: Chart = {
       refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 12:3', 'Gen', 12, 3), r('Genesis 25:7', 'Gen', 25, 7), r('Romans 4:16\u201317', 'Rom', 4, 16), r('Galatians 3:29', 'Gal', 3, 29)],
     },
     {
+      id: 'o-melchizedek',
+      lane: 'Patriarchs',
+      key: true,
+      name: 'Melchizedek, king and priest',
+      start: -1975,
+      dates: 'in Abraham\u2019s time (very approximate)',
+      uncertain: true,
+      where: 'Genesis 14:18\u201320',
+      note: '\u201cMelchizedek king of Salem brought out bread and wine. He was priest of God Most High.\u201d He blessed Abram, and Abram gave him a tenth of all. Psalm 110:4 says of the coming king, \u201cYou are a priest forever in the order of Melchizedek.\u201d Hebrews 7 reads this as Jesus: he came from Judah, a tribe Moses said nothing about for priests (7:14), so his priesthood is of a different order from Aaron\u2019s, and he is king and priest in one. Jewish readers take Psalm 110 as David\u2019s king or as a later priest-king, and Melchizedek himself as a historical priest-king of Salem.',
+      refs: [r('Genesis 14:18\u201320', 'Gen', 14, 18), r('Psalm 110:4', 'Ps', 110, 4), r('Hebrews 7:14', 'Heb', 7, 14), r('Hebrews 7:2', 'Heb', 7, 2)],
+    },
+    {
       id: 'o-isaac',
       lane: 'Patriarchs',
       name: 'Isaac',
