@@ -7967,6 +7967,7 @@ const sacr: Chart = {
     {
       id: 'sa-blood',
       lane: 'SA2',
+      key: true,
       name: '“The life of the flesh is in the blood”',
       start: 0,
       undated: true,
@@ -7978,6 +7979,7 @@ const sacr: Chart = {
     {
       id: 'sa-day',
       lane: 'SA2',
+      key: true,
       name: 'The Day of Atonement: two goats',
       start: 0,
       undated: true,
