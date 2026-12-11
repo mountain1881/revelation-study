@@ -1009,6 +1009,7 @@ const origins: Chart = {
     {
       id: 'o-abraham',
       lane: 'Patriarchs',
+      key: true,
       name: 'Abraham',
       start: -2000,
       end: -1825,
