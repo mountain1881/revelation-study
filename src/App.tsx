@@ -556,6 +556,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
       </main>
 
       <footer className="footer">
+        A study of the Protestant Bible, 66 books. The charts and notes give the Christian reading and note Jewish and other readings for context.<br />
         Text: World English Bible (public domain). Cross-references:{' '}
         <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a>{' '}
         (CC-BY), ranked by community votes. Hebrew and Greek words: Strong's dictionaries, from{' '}
