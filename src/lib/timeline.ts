@@ -8239,8 +8239,8 @@ const feast: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Leviticus 23:9–14',
-      note: '“You shall bring the sheaf of the first fruits of your harvest to the priest. He shall wave the sheaf before Yahweh, to be accepted for you. On the next day after the Sabbath the priest shall wave it.” Readers differ on which Sabbath this means. Some take the weekly Sabbath inside the week of Unleavened Bread, and others take the first day of the feast, which makes the count to Pentecost fall on a different day. Paul calls Christ “the first fruit of those who are asleep” (1 Corinthians 15:20).',
-      refs: [r('Leviticus 23:10–11', 'Lev', 23, 10), r('1 Corinthians 15:20', '1Cor', 15, 20)],
+      note: '“You shall bring the sheaf of the first fruits of your harvest to the priest. He shall wave the sheaf before Yahweh, to be accepted for you. On the next day after the Sabbath the priest shall wave it.” Readers differ on which Sabbath this means. Some take the weekly Sabbath inside the week of Unleavened Bread, and others take the first day of the feast, which makes the count to Pentecost fall on a different day. Paul calls Christ “the first fruit of those who are asleep” (1 Corinthians 15:20). Many Christians read the barley sheaf as pointing to him. On the reading that the Sabbath is the weekly one in Passover week, Jesus rose on the day of Firstfruits. Barley was the first grain to ripen, and Jesus calls himself “the bread of life” (John 6:35) in the chapter where he feeds the five thousand with five barley loaves (John 6:9).',
+      refs: [r('Leviticus 23:10–11', 'Lev', 23, 10), r('1 Corinthians 15:20', '1Cor', 15, 20), r('John 6:9', 'John', 6, 9), r('John 6:35', 'John', 6, 35)],
     },
     {
       id: 'fe-weeks',
@@ -8250,8 +8250,8 @@ const feast: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Leviticus 23:15–21',
-      note: '“You shall count from the next day after the Sabbath, from the day that you brought the sheaf of the wave offering: seven Sabbaths shall be completed.” “The next day after the seventh Sabbath you shall count fifty days; and you shall offer a new meal offering to Yahweh.” Two loaves “baked with yeast” are brought as firstfruits. “Pentecost” is the Greek word for fiftieth. Acts 2:1 sets the coming of the Spirit on that day.',
-      refs: [r('Leviticus 23:15–17', 'Lev', 23, 15), r('Acts 2:1', 'Acts', 2, 1)],
+      note: '“You shall count from the next day after the Sabbath, from the day that you brought the sheaf of the wave offering: seven Sabbaths shall be completed.” “The next day after the seventh Sabbath you shall count fifty days; and you shall offer a new meal offering to Yahweh.” Two loaves “baked with yeast” are brought as firstfruits. “Pentecost” is the Greek word for fiftieth. Acts 2:1 sets the coming of the Spirit on that day, and about three thousand were added (Acts 2:41). Many Christians read the two loaves as the church, since they were the one offering made with yeast: forgiven people who still have sin in them, while Christ, the unleavened one, had none.',
+      refs: [r('Leviticus 23:15–17', 'Lev', 23, 15), r('Acts 2:1', 'Acts', 2, 1), r('Acts 2:41', 'Acts', 2, 41)],
     },
     {
       id: 'fe-trumpets',
