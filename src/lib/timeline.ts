@@ -1015,8 +1015,8 @@ const origins: Chart = {
       dates: 'about 2000–1825 BC (very approximate)',
       uncertain: true,
       note:
-        'The dates for all four patriarchs are very approximate. They follow the lifespans in Genesis (Abraham 175, Isaac 180, Jacob 147, Joseph 110) and the ages at which each son was born, placed in the early second millennium BC, where most scholars set them. Counting the biblical numbers strictly back from an early Exodus date would put Abraham about two centuries earlier. God promises that all the families of the earth will be blessed through him (Genesis 12:3), which Paul reads as the gospel announced beforehand (Galatians 3:8).',
-      refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 12:3', 'Gen', 12, 3), r('Genesis 25:7', 'Gen', 25, 7)],
+        'The dates for all four patriarchs are very approximate. They follow the lifespans in Genesis (Abraham 175, Isaac 180, Jacob 147, Joseph 110) and the ages at which each son was born, placed in the early second millennium BC, where most scholars set them. Counting the biblical numbers strictly back from an early Exodus date would put Abraham about two centuries earlier. God promises that all the families of the earth will be blessed through him (Genesis 12:3), which Paul reads as the gospel announced beforehand (Galatians 3:8). The promise of a father of many nations (Genesis 17:5) is read the same way: Paul calls Abraham \u201cthe father of us all\u201d, meaning everyone who shares his faith (Romans 4:16\u201317), and says those who are Christ\u2019s are Abraham\u2019s offspring (Galatians 3:29). Revelation 7:9 shows the crowd from every nation.',
+      refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 12:3', 'Gen', 12, 3), r('Genesis 25:7', 'Gen', 25, 7), r('Romans 4:16\u201317', 'Rom', 4, 16), r('Galatians 3:29', 'Gal', 3, 29)],
     },
     {
       id: 'o-isaac',
