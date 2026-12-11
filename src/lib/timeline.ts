@@ -7145,7 +7145,7 @@ const hosp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Hosea 3:1–5',
-      note: '“Go again, love a woman loved by another, and an adulteress, even as Yahweh loves the children of Israel.” Hosea buys her “for fifteen pieces of silver and a homer and a half of barley.” Israel will live “many days without king, without prince, without sacrifice,” and afterward will “seek Yahweh their God, and David their king … in the last days.” Readers differ on whether this woman is Gomer.',
+      note: '“Go again, love a woman loved by another, and an adulteress, even as Yahweh loves the children of Israel.” Hosea buys her “for fifteen pieces of silver and a homer and a half of barley.” Israel will live “many days without king, without prince, without sacrifice,” and afterward will “seek Yahweh their God, and David their king … in the last days.” Readers differ on whether this woman is Gomer. Christians read \u201cDavid their king\u201d as Jesus, the son of David. Jewish readers take it as a king from David\u2019s line.',
       refs: [r('Hosea 3:1', 'Hos', 3, 1), r('Hosea 3:2–3', 'Hos', 3, 2), r('Hosea 3:4–5', 'Hos', 3, 4)],
     },
     {
@@ -7211,7 +7211,7 @@ const hosp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Hosea 6:1–3',
-      note: '“After two days he will revive us. On the third day he will raise us up, and we will live before him.” Readers differ on whether this is a sincere return, a shallow one (the next verse says their love is “like a morning cloud”), or a picture of restoration. The New Testament says Christ rose “on the third day according to the Scriptures” (1 Corinthians 15:4) and does not name a passage.',
+      note: '“After two days he will revive us. On the third day he will raise us up, and we will live before him.” Readers differ on whether this is a sincere return, a shallow one (the next verse says their love is “like a morning cloud”), or a picture of restoration. The New Testament says Christ rose “on the third day according to the Scriptures” (1 Corinthians 15:4) and does not name a passage. Many Christians, from the early church, have heard it echoed in the resurrection on the third day.',
       refs: [r('Hosea 6:1–3', 'Hos', 6, 1), r('Hosea 6:4', 'Hos', 6, 4), r('1 Corinthians 15:4', '1Cor', 15, 4)],
     },
     {
@@ -7288,7 +7288,7 @@ const hosp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Hosea 11:1–11',
-      note: '“When Israel was a child, then I loved him, and called my son out of Egypt.” Matthew 2:15 applies the line to Jesus. Readers differ on how the two fit together. Then: “How can I give you up, Ephraim? … My heart is turned within me, my compassion is aroused.” “I am God, and not man—the Holy One among you.”',
+      note: '“When Israel was a child, then I loved him, and called my son out of Egypt.” Matthew 2:15 applies the line to Jesus, and Christians read it as fulfilled when the child Jesus came out of Egypt. Readers differ on how Hosea\u2019s words about Israel and Matthew\u2019s use of them fit together. Then: “How can I give you up, Ephraim? … My heart is turned within me, my compassion is aroused.” “I am God, and not man—the Holy One among you.”',
       refs: [r('Hosea 11:1', 'Hos', 11, 1), r('Matthew 2:15', 'Matt', 2, 15), r('Hosea 11:8–9', 'Hos', 11, 8), r('Hosea 11:10–11', 'Hos', 11, 10)],
     },
     {
@@ -7310,7 +7310,7 @@ const hosp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Hosea 13:1–16',
-      note: '“I will ransom them from the power of Sheol. I will redeem them from death! Death, where are your plagues? Sheol, where is your destruction?” The next line, “Compassion will be hidden from my eyes,” and the verses around it are judgment. Paul uses the question in 1 Corinthians 15:55. Readers differ on whether Hosea says it as a promise or as a challenge to death. The chapter ends with Samaria bearing her guilt.',
+      note: '“I will ransom them from the power of Sheol. I will redeem them from death! Death, where are your plagues? Sheol, where is your destruction?” The next line, “Compassion will be hidden from my eyes,” and the verses around it are judgment. Paul uses the question of the resurrection in 1 Corinthians 15:55. Readers differ on whether Hosea says it as a promise or as a challenge to death. The chapter ends with Samaria bearing her guilt.',
       refs: [r('Hosea 13:14', 'Hos', 13, 14), r('1 Corinthians 15:55', '1Cor', 15, 55), r('Hosea 13:16', 'Hos', 13, 16)],
     },
     {
