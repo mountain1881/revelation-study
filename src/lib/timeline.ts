@@ -7943,6 +7943,17 @@ const sacr: Chart = {
       refs: [r('Exodus 24:8', 'Exod', 24, 8), r('Hebrews 9:18–20', 'Heb', 9, 18), r('Matthew 26:28', 'Matt', 26, 28)],
     },
     {
+      id: 'sa-daily',
+      lane: 'SA2',
+      name: 'The daily lamb: morning and evening',
+      start: 0,
+      undated: true,
+      dates: 'Undated',
+      where: 'Exodus 29:38–42; Numbers 28:3–10',
+      note: '“Now this is that which you shall offer on the altar: two lambs a year old day by day continually. The one lamb you shall offer in the morning; and the other lamb you shall offer at evening… It shall be a continual burnt offering throughout your generations” (Exodus 29:38–42). On the Sabbath two more lambs are added, “in addition to the continual burnt offering” (Numbers 28:9–10). Daniel speaks of this offering being “taken away” (8:11; 11:31; 12:11), which many readers tie to the years 167–164 BC under Antiochus IV. Hebrews 10:11 says that every priest “stands day by day serving and offering often the same sacrifices, which can never take away sins.” Many Christians read the daily lamb as a picture of the Lamb of God.',
+      refs: [r('Exodus 29:38', 'Exod', 29, 38), r('Numbers 28:3', 'Num', 28, 3), r('Numbers 28:9', 'Num', 28, 9), r('Daniel 8:11', 'Dan', 8, 11), r('Daniel 11:31', 'Dan', 11, 31), r('Daniel 12:11', 'Dan', 12, 11), r('Hebrews 10:11', 'Heb', 10, 11), r('John 1:29', 'John', 1, 29)],
+    },
+    {
       id: 'sa-five',
       lane: 'SA2',
       name: 'Five kinds of offering',
