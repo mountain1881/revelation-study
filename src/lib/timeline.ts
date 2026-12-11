@@ -2962,8 +2962,8 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 7",
-      note: "A set number sealed from the tribes of Israel (7:4), then a countless crowd from every nation. Readers differ on whether the 144,000 are literal Israel, the church, or the same people as the crowd.",
-      refs: [r("Revelation 7:4", 'Rev', 7, 4), r("Revelation 7:9", 'Rev', 7, 9)],
+      note: "A set number sealed from the tribes of Israel (7:4), then a countless crowd from every nation. Readers differ on whether the 144,000 are literal Israel, the church, or the same people as the crowd. John hears the number but sees a crowd too many to count, as in 5:5\u20136, where he hears \u201cthe Lion\u201d and sees a Lamb. Many read them as one people described two ways. This chapter is also the pause before the seventh seal: each series of seven stops for an interlude before its last item (here ch. 7; for the trumpets, ch. 10\u201311), and chapters 12\u201314 come before the bowls.",
+      refs: [r("Revelation 7:4", 'Rev', 7, 4), r("Revelation 7:9", 'Rev', 7, 9), r("Revelation 5:5", 'Rev', 5, 5)],
     },
     {
       id: 'rp-trumpets',
@@ -3050,8 +3050,8 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 14",
-      note: "The 144,000 with the Lamb, three angels, and a harvest of the earth. Readers differ on whether the grain harvest gathers the righteous and the winepress is judgment, or both are judgment.",
-      refs: [r("Revelation 14:1", 'Rev', 14, 1), r("Revelation 14:14", 'Rev', 14, 14)],
+      note: "The 144,000 with the Lamb, three angels, and a harvest of the earth. Readers differ on whether the grain harvest gathers the righteous and the winepress is judgment, or both are judgment. The 144,000 are sealed with God\u2019s name in 7:3, and in 14:1 they have \u201chis name and the name of his Father written on their foreheads\u201d, right after the beast\u2019s mark on right hands or foreheads (13:16\u201317). Chapter 7 shows God\u2019s people protected; chapters 12\u201314 show what from (the dragon\u2019s war on \u201cthe rest of her offspring\u201d, 12:17). Readers differ on whether the seals, trumpets and bowls cover the same period (recapitulation) or follow one another.",
+      refs: [r("Revelation 14:1", 'Rev', 14, 1), r("Revelation 14:14", 'Rev', 14, 14), r("Revelation 7:3", 'Rev', 7, 3), r("Revelation 13:16", 'Rev', 13, 16)],
     },
     {
       id: 'rp-bowls',
