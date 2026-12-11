@@ -8231,8 +8231,8 @@ const feast: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Leviticus 23:5–8; Exodus 12; 13:3–10',
-      note: '“In the first month, on the fourteenth day of the month in the evening, is Yahweh’s Passover. On the fifteenth day of the same month is the feast of unleavened bread to Yahweh. Seven days you shall eat unleavened bread. In the first day you shall have a holy convocation. You shall do no regular work.” Yeast is put out of the houses for seven days, and the seventh day is also a day of assembly. The Sacrifice chart has the Passover lamb.',
-      refs: [r('Leviticus 23:5–8', 'Lev', 23, 5), r('Exodus 12:15', 'Exod', 12, 15), r('Exodus 13:6–7', 'Exod', 13, 6), r('Deuteronomy 16:1–8', 'Deut', 16, 1)],
+      note: '“In the first month, on the fourteenth day of the month in the evening, is Yahweh’s Passover. On the fifteenth day of the same month is the feast of unleavened bread to Yahweh. Seven days you shall eat unleavened bread. In the first day you shall have a holy convocation. You shall do no regular work.” Yeast is put out of the houses for seven days, and the seventh day is also a day of assembly. The Sacrifice chart has the Passover lamb. The Bible ties the unleavened bread to haste: the dough was not yet leavened when they were driven out (Exodus 12:34, 39), and Deuteronomy 16:3 says they came out \u201cin haste.\u201d Yet the command to put yeast out was given before they left (12:15\u201320). Christians read that as God setting the pattern ahead of the event. Paul later uses yeast for malice and wickedness (1 Corinthians 5:6\u20138).',
+      refs: [r('Leviticus 23:5–8', 'Lev', 23, 5), r('Exodus 12:15', 'Exod', 12, 15), r('Exodus 13:6–7', 'Exod', 13, 6), r('Deuteronomy 16:1–8', 'Deut', 16, 1), r('Exodus 12:34', 'Exod', 12, 34), r('1 Corinthians 5:6–8', '1Cor', 5, 6)],
     },
     {
       id: 'fe-firstfruits',
