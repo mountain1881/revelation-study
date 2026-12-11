@@ -40,6 +40,12 @@
   .subbar .studying-list { flex: none; }
   .subbar .studying:only-child { flex: 1 1 auto; max-width: none; border-left: 0; padding-left: 1.5rem; }
 }
+/* Wide enough for it: Strong's and Charts go up beside Lists, so the header is one row. */
+@media (min-width: 1200px) {
+  .topbar { grid-template-columns: auto minmax(12rem, 22rem) auto auto 1fr auto; grid-template-areas: "title search lists tools . nav"; }
+  .topbar > .tools { justify-self: start; }
+  .topbar .tools .lists-btn { font-size: inherit; padding: .22rem .65rem; }
+}
 .nav select, .nav button {
   padding: .35rem .6rem; border: 1px solid var(--line); border-radius: 6px;
   background: var(--paper); color: var(--ink); cursor: pointer;
