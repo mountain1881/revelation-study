@@ -44,6 +44,12 @@ function useHash(): [string, (h: string) => void] {
   return [hash, (h) => { window.location.hash = h }]
 }
 
+// The address is put together only when someone clicks, so page scrapers do not find it.
+const openContact = () => {
+  const parts = ['jeff', 'socrates1776', 'org']
+  window.location.href = 'mailto:' + parts[0] + '@' + parts[1] + '.' + parts[2]
+}
+
 export default function App() {
   const [data, setData] = useState<BibleData | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -561,7 +567,9 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         <a href="https://www.openbible.info/labs/cross-references/" target="_blank" rel="noreferrer">OpenBible.info</a>{' '}
         (CC-BY), ranked by community votes. Hebrew and Greek words: Strong's dictionaries, from{' '}
         <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noreferrer">Open Scriptures</a>{' '}
-        (CC-BY-SA), matched to the text by the World English Bible's own tags.
+        (CC-BY-SA), matched to the text by the World English Bible's own tags.<br />
+        Questions or corrections?{' '}
+        <button type="button" className="contact-link" onClick={openContact}>Contact</button>
       </footer>
     </div>
   )
