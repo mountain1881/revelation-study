@@ -1276,6 +1276,7 @@ const kings: Chart = {
     },
     {
       id: 'david',
+      key: true,
       lane: 'United',
       name: 'David',
       start: -1010,
