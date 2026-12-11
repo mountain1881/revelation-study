@@ -5639,7 +5639,7 @@ const hagp: Chart = {
       start: -520,
       dates: "520 BC (seventh month, twenty-first day)",
       where: "Haggai 2:1–9",
-      note: "Some of the older people had seen the first temple, and Haggai asks, \u201cWho is left among you who saw this house in its former glory? How do you see it now?\u201d Then, \u201cYet once more, it is a little while, and I will shake the heavens, the earth, the sea, and the dry land; and I will shake all nations. The treasure of all nations will come, and I will fill this house with glory.\u201d \u201cThe latter glory of this house will be greater than the former.\u201d The older King James Version reads \u201cthe desire of all nations,\u201d which some have taken as the Messiah. Most modern versions read \u201ctreasure\u201d or \u201ctreasures.\u201d Readers differ on how the promise was met: in the rebuilt temple as it was enlarged by Herod, in the coming of Jesus to it, or in a future temple. Hebrews 12:26–27 quotes the shaking of the heavens and the earth.",
+      note: "Some of the older people had seen the first temple, and Haggai asks, \u201cWho is left among you who saw this house in its former glory? How do you see it now?\u201d Then, \u201cYet once more, it is a little while, and I will shake the heavens, the earth, the sea, and the dry land; and I will shake all nations. The treasure of all nations will come, and I will fill this house with glory.\u201d \u201cThe latter glory of this house will be greater than the former.\u201d The older King James Version reads \u201cthe desire of all nations,\u201d which some have taken as the Messiah. Most modern versions read \u201ctreasure\u201d or \u201ctreasures.\u201d Many Christians read the greater glory as Jesus coming to this temple. Readers differ on how the promise was met: in the rebuilt temple as it was enlarged by Herod, in the coming of Jesus to it, or in a future temple. Hebrews 12:26–27 quotes the shaking of the heavens and the earth.",
       refs: [r("Haggai 2:3", 'Hag', 2, 3), r("Haggai 2:7", 'Hag', 2, 7), r("Haggai 2:9", 'Hag', 2, 9), r("Hebrews 12:26", 'Heb', 12, 26)],
     },
     {
@@ -5669,7 +5669,7 @@ const hagp: Chart = {
       start: -520,
       dates: "520 BC (ninth month, twenty-fourth day, the second word)",
       where: "Haggai 2:20–23",
-      note: "On the same day God says to Zerubbabel, \u201cI will shake the heavens and the earth. I will overthrow the throne of kingdoms,\u201d and then, \u201cI will take you, Zerubbabel my servant\u2026 and will make you like a signet ring, for I have chosen you.\u201d Zerubbabel was a grandson of Jehoiachin, and some readers see here a reversal of Jeremiah 22:24, where God says that Jehoiachin, even as a signet ring, would be pulled off. Zerubbabel is named in the lines of Jesus in Matthew 1:12–13 and Luke 3:27. Readers differ on whether the promise was met in Zerubbabel's own time or looks ahead to a king from his line.",
+      note: "On the same day God says to Zerubbabel, \u201cI will shake the heavens and the earth. I will overthrow the throne of kingdoms,\u201d and then, \u201cI will take you, Zerubbabel my servant\u2026 and will make you like a signet ring, for I have chosen you.\u201d Zerubbabel was a grandson of Jehoiachin, and some readers see here a reversal of Jeremiah 22:24, where God says that Jehoiachin, even as a signet ring, would be pulled off. Zerubbabel is named in the lines of Jesus in Matthew 1:12–13 and Luke 3:27. Readers differ on whether the promise was met in Zerubbabel's own time or looks ahead to a king from his line. Christians read it as pointing to Jesus, who is in Zerubbabel's line in Matthew 1:13.",
       refs: [r("Haggai 2:21", 'Hag', 2, 21), r("Haggai 2:23", 'Hag', 2, 23), r("Jeremiah 22:24", 'Jer', 22, 24), r("Matthew 1:13", 'Matt', 1, 13)],
     },
     {
@@ -6854,7 +6854,7 @@ const malp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Malachi 1:11–14',
-      note: '“For from the rising of the sun even to its going down, my name is great among the nations, and in every place incense will be offered to my name, and a pure offering.” Readers differ on whether this describes the time of Malachi, a future time, or the worship of the nations in general. The passage ends with a curse on the deceiver who vows a good animal and gives a defective one.',
+      note: '“For from the rising of the sun even to its going down, my name is great among the nations, and in every place incense will be offered to my name, and a pure offering.” Readers differ on whether this describes the time of Malachi, a future time, or the worship of the nations in general. Many Christians, from the early church, read it as the worship of the nations through Christ. The passage ends with a curse on the deceiver who vows a good animal and gives a defective one.',
       refs: [r('Malachi 1:11', 'Mal', 1, 11), r('Malachi 1:14', 'Mal', 1, 14), r('Psalm 113:3', 'Ps', 113, 3)],
     },
     {
@@ -6898,7 +6898,7 @@ const malp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Malachi 3:1–4',
-      note: '“Behold, I send my messenger, and he will prepare the way before me! The Lord, whom you seek, will suddenly come to his temple. Behold, the messenger of the covenant, whom you desire, is coming!” The Gospels quote the first line of this verse of John the Baptist. Readers differ on who “the Lord” and “the messenger of the covenant” are. Yahweh then says he will be “like a refiner’s fire” and will purify the sons of Levi.',
+      note: '“Behold, I send my messenger, and he will prepare the way before me! The Lord, whom you seek, will suddenly come to his temple. Behold, the messenger of the covenant, whom you desire, is coming!” The Gospels quote the first line of this verse of John the Baptist. Christians read “the Lord” who comes to his temple as Jesus, whose way John prepared. Jewish readers take it as God’s own coming, and readers differ on who “the messenger of the covenant” is. Yahweh then says he will be “like a refiner’s fire” and will purify the sons of Levi.',
       refs: [r('Malachi 3:1', 'Mal', 3, 1), r('Matthew 11:10', 'Matt', 11, 10), r('Mark 1:2', 'Mark', 1, 2), r('Luke 7:27', 'Luke', 7, 27), r('Malachi 3:2–3', 'Mal', 3, 2)],
     },
     {
@@ -6942,7 +6942,7 @@ const malp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Malachi 4:1–3',
-      note: '“The day comes, burning like a furnace, when all the proud and all who work wickedness will be stubble.” “But to you who fear my name shall the sun of righteousness arise with healing in its wings.” The wicked will be “ashes under the soles of your feet.” In the Hebrew Bible these verses are chapter 3, verses 19–21.',
+      note: '“The day comes, burning like a furnace, when all the proud and all who work wickedness will be stubble.” “But to you who fear my name shall the sun of righteousness arise with healing in its wings.” Christians read the sun of righteousness as Christ. The wicked will be “ashes under the soles of your feet.” In the Hebrew Bible these verses are chapter 3, verses 19–21.',
       refs: [r('Malachi 4:1', 'Mal', 4, 1), r('Malachi 4:2', 'Mal', 4, 2), r('Malachi 4:3', 'Mal', 4, 3)],
     },
     {
