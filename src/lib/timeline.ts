@@ -6432,7 +6432,7 @@ const nahp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Nahum 1:9–15",
-      note: "\u201cWhat do you plot against Yahweh? He will make a full end. Affliction won\u2019t rise up the second time.\u201d Judah is told that the yoke will be broken, and the chapter ends: \u201cBehold, on the mountains the feet of him who brings good news, who publishes peace! Keep your feasts, Judah!\u201d The words are close to Isaiah 52:7, which Paul quotes in Romans 10:15 for those who preach the gospel.",
+      note: "\u201cWhat do you plot against Yahweh? He will make a full end. Affliction won\u2019t rise up the second time.\u201d Judah is told that the yoke will be broken, and the chapter ends: \u201cBehold, on the mountains the feet of him who brings good news, who publishes peace! Keep your feasts, Judah!\u201d The words are close to Isaiah 52:7, which Paul quotes in Romans 10:15 for those who preach the gospel. Christians hear in it the good news of Jesus.",
       refs: [r("Nahum 1:9", 'Nah', 1, 9), r("Nahum 1:13", 'Nah', 1, 13), r("Nahum 1:15", 'Nah', 1, 15), r("Romans 10:15", 'Rom', 10, 15)],
     },
     {
