@@ -7909,6 +7909,17 @@ const sacr: Chart = {
       refs: [r('Genesis 22:2', 'Gen', 22, 2), r('Genesis 22:8', 'Gen', 22, 8), r('Genesis 22:13', 'Gen', 22, 13), r('Hebrews 11:17–19', 'Heb', 11, 17), r('2 Chronicles 3:1', '2Chr', 3, 1)],
     },
     {
+      id: 'sa-egypt',
+      lane: 'SA1',
+      name: 'Sacrifice in Egypt: \u201clet us go\u2026 that we may sacrifice\u201d',
+      start: 0,
+      undated: true,
+      dates: 'Undated',
+      where: 'Exodus 3:18; 5:3; 8:25\u201327',
+      note: 'Moses asks Pharaoh to let the people go \u201cthree days\u2019 journey into the wilderness, that we may sacrifice to Yahweh, our God\u201d (3:18). Pharaoh offers to let them sacrifice in the land, but Moses answers, \u201cwe shall sacrifice the abomination of the Egyptians to Yahweh our God. Behold, if we sacrifice the abomination of the Egyptians before their eyes, won\u2019t they stone us?\u201d (8:26). The text does not say what Israel offered during the slavery. It suggests that they could not offer their animals openly in Egypt. The first Passover is the first sacrifice God commands for the whole people, and the first they keep in freedom.',
+      refs: [r('Exodus 3:18', 'Exod', 3, 18), r('Exodus 5:3', 'Exod', 5, 3), r('Exodus 8:26', 'Exod', 8, 26), r('Exodus 12:2', 'Exod', 12, 2)],
+    },
+    {
       id: 'sa-passover',
       lane: 'SA1',
       name: 'The Passover lamb: “When I see the blood”',
