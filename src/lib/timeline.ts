@@ -7471,7 +7471,7 @@ const jonp: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Matthew 12:39–41',
-      note: '“For as Jonah was three days and three nights in the belly of the huge fish, so will the Son of Man be three days and three nights in the heart of the earth.” Jesus adds, “The men of Nineveh will stand up in the judgment with this generation and will condemn it, for they repented at the preaching of Jonah.” Luke 11:30 says Jonah “became a sign to the Ninevites.” Readers differ on how to count the three days and three nights, since parts of days were often counted as whole days.',
+      note: '“For as Jonah was three days and three nights in the belly of the huge fish, so will the Son of Man be three days and three nights in the heart of the earth.” Christians read Jonah’s three days in the fish as a sign of Jesus’s burial and resurrection. Jesus adds, “The men of Nineveh will stand up in the judgment with this generation and will condemn it, for they repented at the preaching of Jonah.” Luke 11:30 says Jonah “became a sign to the Ninevites.” Readers differ on how to count the three days and three nights, since parts of days were often counted as whole days.',
       refs: [r('Matthew 12:39–40', 'Matt', 12, 39), r('Matthew 12:41', 'Matt', 12, 41), r('Luke 11:30', 'Luke', 11, 30)],
     },
     {
