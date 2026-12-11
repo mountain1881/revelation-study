@@ -7983,8 +7983,8 @@ const sacr: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Leviticus 16',
-      note: 'Aaron “shall cast lots for the two goats: one lot for Yahweh, and the other lot for the scapegoat.” The scapegoat “shall be presented alive before Yahweh … to send him away … into the wilderness.” “On this day shall atonement be made for you, to cleanse you.” It was kept once a year. Hebrews 9:7 and 10:1–4 read it as pointing beyond itself: \u201cit is impossible that the blood of bulls and goats should take away sins\u201d (10:4). Christians read it as pointing to Christ, the high priest who entered once for all (Hebrews 9:11–12).',
-      refs: [r('Leviticus 16:8', 'Lev', 16, 8), r('Leviticus 16:10', 'Lev', 16, 10), r('Leviticus 16:30', 'Lev', 16, 30), r('Hebrews 9:7', 'Heb', 9, 7), r('Hebrews 10:4', 'Heb', 10, 4)],
+      note: 'Aaron “shall cast lots for the two goats: one lot for Yahweh, and the other lot for the scapegoat.” The scapegoat “shall be presented alive before Yahweh … to send him away … into the wilderness.” “On this day shall atonement be made for you, to cleanse you.” It was kept once a year. The two goats are two halves of one picture. The goat for Yahweh is killed and its blood is taken into the Most Holy Place: sin paid for. Aaron lays both hands on the live goat and confesses over it “all the iniquities of the children of Israel” (16:21), and it is sent away into the wilderness: sin carried away. Hebrews 9:7 and 10:1–4 read it as pointing beyond itself: \u201cit is impossible that the blood of bulls and goats should take away sins\u201d (10:4). Christians read it as pointing to Christ, the high priest who entered once for all (Hebrews 9:11–12), and as doing both halves in him: his blood pays for sin, and he “takes away the sin of the world” (John 1:29).',
+      refs: [r('Leviticus 16:8', 'Lev', 16, 8), r('Leviticus 16:10', 'Lev', 16, 10), r('Leviticus 16:21', 'Lev', 16, 21), r('Leviticus 16:30', 'Lev', 16, 30), r('Hebrews 9:7', 'Heb', 9, 7), r('Hebrews 10:4', 'Heb', 10, 4), r('John 1:29', 'John', 1, 29)],
     },
     {
       id: 'sa-firstborn',
