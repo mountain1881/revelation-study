@@ -6045,7 +6045,7 @@ const amosp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Amos 9:11–15",
-      note: "\u201cIn that day I will raise up the tent of David who is fallen\u2026 that they may possess the remnant of Edom and all the nations who are called by my name.\u201d Then God says, \u201cI will bring my people Israel back from captivity\u201d and \u201cthey will no more be plucked up out of their land.\u201d At the Jerusalem council, about AD 49, James quotes the passage in a form close to the Greek Old Testament: \u201cthat the rest of men may seek after the Lord\u201d (Acts 15:16\u201317). Readers differ on whether he is applying it to the church, showing that Gentiles are welcome, or whether the promise to Israel is still future, or both.",
+      note: "\u201cIn that day I will raise up the tent of David who is fallen\u2026 that they may possess the remnant of Edom and all the nations who are called by my name.\u201d Then God says, \u201cI will bring my people Israel back from captivity\u201d and \u201cthey will no more be plucked up out of their land.\u201d At the Jerusalem council, about AD 49, James quotes the passage in a form close to the Greek Old Testament: \u201cthat the rest of men may seek after the Lord\u201d (Acts 15:16\u201317). Many Christians read the rebuilt tent of David as the kingdom of David restored in Jesus, with the Gentiles joining. Readers differ on whether he is applying it to the church, showing that Gentiles are welcome, or whether the promise to Israel is still future, or both.",
       refs: [r("Amos 9:11", 'Amos', 9, 11), r("Amos 9:14", 'Amos', 9, 14), r("Acts 15:16", 'Acts', 15, 16)],
     },
   ],
