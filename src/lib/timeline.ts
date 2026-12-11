@@ -2093,7 +2093,7 @@ const otBooks: Chart = {
       end: -450,
       dates: "about 1000–450 BC",
       uncertain: true,
-      note: "A collection, gathered over centuries. Seventy-three psalms carry David's name, so some go back to about 1000 BC, and others plainly come from the exile (Psalm 137) or the return (Psalm 126). The final book was put together after the exile.",
+      note: "A collection, gathered over centuries. Seventy-three psalms carry David's name, so some go back to about 1000 BC, and others plainly come from the exile (Psalm 137) or the return (Psalm 126). The final book was put together after the exile. The New Testament quotes the Psalms more than any other Old Testament book, and Christians read several of them, such as Psalms 2, 22 and 110, as pointing to Jesus.",
       refs: [r("Psalm 1:1", "Ps", 1, 1), r("Psalm 137:1", "Ps", 137, 1)],
       books: ["Ps"],
     },
