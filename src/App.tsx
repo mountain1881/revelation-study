@@ -568,6 +568,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
         (CC-BY), ranked by community votes. Hebrew and Greek words: Strong's dictionaries, from{' '}
         <a href="https://github.com/openscriptures/strongs" target="_blank" rel="noreferrer">Open Scriptures</a>{' '}
         (CC-BY-SA), matched to the text by the World English Bible's own tags.<br />
+        No accounts or tracking. Your notes and lists stay in your browser.<br />
         Questions or corrections?{' '}
         <button type="button" className="contact-link" onClick={openContact}>Contact</button>
       </footer>
