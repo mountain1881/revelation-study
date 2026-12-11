@@ -27,7 +27,7 @@ export type Chart = {
   title: string
   intro: string
   axis: { start: number; end: number; ticks: { year: number; label: string }[] }
-  lanes: { id: string; title: string; inOrder?: boolean }[]
+  lanes: { id: string; title: string; inOrder?: boolean; undatedLabel?: string }[]
   /** Draw a single year as a short line, like the longer ones, and not as a dot. */
   marks?: 'lines'
   entries: TimelineEntry[]
@@ -7795,7 +7795,7 @@ const sacr: Chart = {
   lanes: [
     { id: 'SA0', title: 'Dated events (many are debated)' },
     { id: 'SA1', title: 'Genesis and Exodus: before the law', inOrder: true },
-    { id: 'SA2', title: 'Exodus and Leviticus: the law of the offerings', inOrder: true },
+    { id: 'SA2', title: 'Exodus and Leviticus: the law of the offerings', inOrder: true, undatedLabel: 'Given in the law:' },
     { id: 'SA3', title: 'Prophets and psalms: what Yahweh asks beyond the offering', inOrder: true },
     { id: 'SA4', title: 'The New Testament', inOrder: true },
   ],
@@ -8091,10 +8091,10 @@ const feast: Chart = {
   },
   lanes: [
     { id: 'FE0', title: 'Dated events (many are debated)' },
-    { id: 'FE1', title: 'Every week and month', inOrder: true },
-    { id: 'FE2', title: 'The yearly feasts (Leviticus 23)', inOrder: true },
-    { id: 'FE3', title: 'Rest for the land and for people', inOrder: true },
-    { id: 'FE4', title: 'Later feasts, and the New Testament', inOrder: true },
+    { id: 'FE1', title: 'Every week and month', inOrder: true, undatedLabel: 'Given in the law:' },
+    { id: 'FE2', title: 'The yearly feasts (Leviticus 23)', inOrder: true, undatedLabel: 'Given in the law:' },
+    { id: 'FE3', title: 'Rest for the land and for people', inOrder: true, undatedLabel: 'In the law and the prophets:' },
+    { id: 'FE4', title: 'Later feasts, and the New Testament', inOrder: true, undatedLabel: 'Later:' },
   ],
   entries: [
     {
