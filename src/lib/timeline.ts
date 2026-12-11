@@ -6569,7 +6569,7 @@ const habp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Habakkuk 2:2–5",
-      note: "\u201cWrite the vision, and make it plain on tablets, that he who runs may read it. For the vision is yet for the appointed time\u2026 Though it takes time, wait for it, because it will surely come.\u201d Then: \u201cthe righteous will live by his faith.\u201d The Hebrew word can mean faith or faithfulness, and readers differ on which fits better here. The New Testament quotes it three times: Romans 1:17, Galatians 3:11 and Hebrews 10:37\u201338, each for a different purpose.",
+      note: "\u201cWrite the vision, and make it plain on tablets, that he who runs may read it. For the vision is yet for the appointed time\u2026 Though it takes time, wait for it, because it will surely come.\u201d Then: \u201cthe righteous will live by his faith.\u201d The Hebrew word can mean faith or faithfulness, and readers differ on which fits better here. The New Testament quotes it three times: Romans 1:17, Galatians 3:11 and Hebrews 10:37\u201338, each for a different purpose. Paul builds his teaching that people are made right with God by faith on this line, and it became a main text of the Reformation.",
       refs: [r("Habakkuk 2:2", 'Hab', 2, 2), r("Habakkuk 2:4", 'Hab', 2, 4), r("Romans 1:17", 'Rom', 1, 17), r("Galatians 3:11", 'Gal', 3, 11), r("Hebrews 10:38", 'Heb', 10, 38)],
     },
     {
@@ -6591,7 +6591,7 @@ const habp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Habakkuk 3:1–15",
-      note: "\u201cA prayer of Habakkuk, the prophet, set to victorious music.\u201d \u201cRenew your work in the middle of the years\u2026 In wrath, you remember mercy.\u201d \u201cGod came from Teman, the Holy One from Mount Paran.\u201d The language of storm, shaking mountains, plague and the sea recalls the exodus and Sinai. God goes out \u201cfor the salvation of your people, for the salvation of your anointed.\u201d Readers differ on whether the \u201canointed\u201d is the king of Judah, the whole people, or a coming deliverer.",
+      note: "\u201cA prayer of Habakkuk, the prophet, set to victorious music.\u201d \u201cRenew your work in the middle of the years\u2026 In wrath, you remember mercy.\u201d \u201cGod came from Teman, the Holy One from Mount Paran.\u201d The language of storm, shaking mountains, plague and the sea recalls the exodus and Sinai. God goes out \u201cfor the salvation of your people, for the salvation of your anointed.\u201d Readers differ on whether the \u201canointed\u201d is the king of Judah, the whole people, or a coming deliverer, whom many Christians take to be Jesus.",
       refs: [r("Habakkuk 3:1", 'Hab', 3, 1), r("Habakkuk 3:2", 'Hab', 3, 2), r("Habakkuk 3:3", 'Hab', 3, 3), r("Habakkuk 3:13", 'Hab', 3, 13)],
     },
     {
