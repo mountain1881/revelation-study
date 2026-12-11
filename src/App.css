@@ -422,6 +422,8 @@ button.tl-row:hover { background: var(--accent-soft); }
   background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .6rem; cursor: pointer; color: var(--ink); font: inherit;
 }
 .wc-chips { display: flex; flex-wrap: wrap; gap: .3rem; margin-left: auto; }
+.wc-pagesel { margin-left: auto; background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .4rem; color: var(--ink); font: inherit; cursor: pointer; }
+.wc-pagesel + .wc-chips { margin-left: 0; }
 .wc-chips button { opacity: .55; }
 .wc-chips button.on { opacity: 1; background: var(--accent-soft); border-color: var(--accent); }
 .wc-scroll { flex: 1; overflow: auto; position: relative; }

@@ -68,6 +68,14 @@ const PAGES = {
   },
 } satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>
 type Page = keyof typeof PAGES
+// The pages in the order of the Charts menu, for the switcher in the header.
+const PAGE_LIST: { key: Page; label: string }[] = [
+  { key: 'chart', label: 'Timeline' },
+  { key: 'prophecy', label: 'Prophecy' },
+  { key: 'sacrifice', label: 'Sacrifice' },
+  { key: 'feasts', label: 'Feasts' },
+  { key: 'writing', label: 'Writing' },
+]
 const ROW_H = 30
 const GAP = 6
 
@@ -389,7 +397,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
           {notesOpen ? 'Hide notes' : 'My notes'}
         </button>
         <button className="wc-print" onClick={() => window.print()}>Print</button>
-        <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
+        <select className="wc-pagesel" value={page} aria-label="Switch to another chart" onChange={(e) => go('#' + e.target.value)}>
+          {PAGE_LIST.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
+        </select>
+        {CHARTS.length > 1 && <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
           {CHARTS.filter((c) => single || !hidden.includes(c.id)).map((c) => (
             <button
               key={c.id}
@@ -407,7 +418,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               + {c.tab}
             </button>
           ))}
-        </div>
+        </div>}
       </header>
 
       <div className="wc-scroll" ref={scroller} onScroll={onScroll}>
