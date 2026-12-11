@@ -6247,7 +6247,7 @@ const micp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Micah 2:12–13",
-      note: "\u201cI will surely gather the remnant of Israel. I will put them together as the sheep of Bozrah.\u201d \u201cHe who breaks open the way goes up before them\u2026 Their king passes on before them, with Yahweh at their head.\u201d Readers differ on whether this speaks of the return from exile, of the coming king, or both.",
+      note: "\u201cI will surely gather the remnant of Israel. I will put them together as the sheep of Bozrah.\u201d \u201cHe who breaks open the way goes up before them\u2026 Their king passes on before them, with Yahweh at their head.\u201d Many Christians read the king who goes before them as Jesus. Readers differ on whether this speaks of the return from exile, of the coming king, or both.",
       refs: [r("Micah 2:12", 'Mic', 2, 12), r("Micah 2:13", 'Mic', 2, 13)],
     },
     {
@@ -6302,7 +6302,7 @@ const micp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Micah 5:1–5",
-      note: "\u201cBut you, Bethlehem Ephrathah, being small among the clans of Judah, out of you one will come out to me who is to be ruler in Israel; whose goings out are from of old, from ancient times.\u201d When the wise men ask where the king is to be born, the chief priests and scribes answer from this prophecy (Matthew 2:3\u20136). John 7:42 says the Christ is to come from Bethlehem. Jewish readers have also taken the ruler as the Messiah. Readers differ on what \u201cfrom ancient times\u201d means: the age of David's line, or an existence before time.",
+      note: "\u201cBut you, Bethlehem Ephrathah, being small among the clans of Judah, out of you one will come out to me who is to be ruler in Israel; whose goings out are from of old, from ancient times.\u201d When the wise men ask where the king is to be born, the chief priests and scribes answer from this prophecy (Matthew 2:3\u20136). John 7:42 says the Christ is to come from Bethlehem. Christians read the ruler as Jesus, born in Bethlehem, and Jewish readers have also taken him as the Messiah. Readers differ on what \u201cfrom ancient times\u201d means: the age of David's line, or an existence before time.",
       refs: [r("Micah 5:2", 'Mic', 5, 2), r("Matthew 2:5", 'Matt', 2, 5), r("John 7:42", 'John', 7, 42)],
     },
     {
@@ -6313,7 +6313,7 @@ const micp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Micah 5:5–15",
-      note: "\u201cHe will be our peace when Assyria invades our land.\u201d Seven shepherds and eight leaders rise against Assyria. The remnant of Jacob will be \u201clike dew from Yahweh\u201d among the peoples and \u201clike a lion among the animals of the forest.\u201d Then God cuts off the horses, the witchcraft and the idols. The text does not say whether the Assyria is the nation of Micah's day or a figure for later enemies.",
+      note: "\u201cHe will be our peace when Assyria invades our land.\u201d Christians read this ruler as Jesus, and Ephesians 2:14 says, \u201cHe is our peace.\u201d Seven shepherds and eight leaders rise against Assyria. The remnant of Jacob will be \u201clike dew from Yahweh\u201d among the peoples and \u201clike a lion among the animals of the forest.\u201d Then God cuts off the horses, the witchcraft and the idols. The text does not say whether the Assyria is the nation of Micah's day or a figure for later enemies.",
       refs: [r("Micah 5:5", 'Mic', 5, 5), r("Micah 5:7", 'Mic', 5, 7), r("Micah 5:8", 'Mic', 5, 8)],
     },
     {
