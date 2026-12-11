@@ -7900,13 +7900,14 @@ const sacr: Chart = {
     {
       id: 'sa-isaac',
       lane: 'SA1',
+      key: true,
       name: 'Abraham and Isaac: “God will provide himself the lamb”',
       start: 0,
       undated: true,
       dates: 'Undated',
       where: 'Genesis 22:1–14',
-      note: 'Abraham is told to offer Isaac “as a burnt offering” in the land of Moriah. He says, “God will provide himself the lamb for a burnt offering, my son.” Then he sees “a ram caught in the thicket by his horns” and offers it “instead of his son.” Second Chronicles 3:1 places the temple on Mount Moriah. Hebrews 11:17–19 reads the story as faith, and many Christians read it as a picture of the Father giving his Son (Romans 8:32). Readers differ on how it relates to the later offerings.',
-      refs: [r('Genesis 22:2', 'Gen', 22, 2), r('Genesis 22:8', 'Gen', 22, 8), r('Genesis 22:13', 'Gen', 22, 13), r('Hebrews 11:17–19', 'Heb', 11, 17), r('2 Chronicles 3:1', '2Chr', 3, 1)],
+      note: 'Abraham is told to offer Isaac “as a burnt offering” in the land of Moriah. He says, “God will provide himself the lamb for a burnt offering, my son.” Then he sees “a ram caught in the thicket by his horns” and offers it “instead of his son.” This is the first time in the Bible that an animal is offered in place of a person. Abraham calls the place “Yahweh Will Provide,” and it is said to this day, “On Yahweh’s mountain, it will be provided” (22:14). Abraham said God would provide the lamb, but what is provided is a ram. Many Christians read the true lamb as still to come, the one John the Baptist points to in “Behold, the Lamb of God” (John 1:29), and read the whole story as a picture of the Father giving his Son (Romans 8:32). Second Chronicles 3:1 places the temple on Mount Moriah. Hebrews 11:17–19 reads the story as faith. Readers differ on how it relates to the later offerings.',
+      refs: [r('Genesis 22:2', 'Gen', 22, 2), r('Genesis 22:8', 'Gen', 22, 8), r('Genesis 22:13', 'Gen', 22, 13), r('Genesis 22:14', 'Gen', 22, 14), r('John 1:29', 'John', 1, 29), r('Romans 8:32', 'Rom', 8, 32), r('Hebrews 11:17–19', 'Heb', 11, 17), r('2 Chronicles 3:1', '2Chr', 3, 1)],
     },
     {
       id: 'sa-egypt',
