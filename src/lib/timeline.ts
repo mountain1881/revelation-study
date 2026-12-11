@@ -953,7 +953,7 @@ const origins: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: "Adam and Eve and the garden. Yahweh God warned the man, \u201cin the day that you eat of it, you will surely die\u201d (Genesis 2:17). The serpent said, \u201cYou won\u2019t really die\u201d (3:4). Readers differ on what \u201cin the day\u201d and \u201cdie\u201d mean: death on that day, separation from God that day, or death that began then and came later. Adam lived 930 years (5:5). After they ate, \u201cYahweh God made garments of animal skins for Adam and for his wife, and clothed them\u201d (3:21). The text does not say the animals were sacrificed. Some readers see a first sacrifice or a picture of covering sin, and others a simple act of care.",
+      note: "Adam and Eve and the garden. Yahweh God warned the man, \u201cin the day that you eat of it, you will surely die\u201d (Genesis 2:17). The serpent said, \u201cYou won\u2019t really die\u201d (3:4). Readers differ on what \u201cin the day\u201d and \u201cdie\u201d mean: death on that day, separation from God that day, or death that began then and came later. Adam lived 930 years (5:5). After they ate, \u201cYahweh God made garments of animal skins for Adam and for his wife, and clothed them\u201d (3:21). The text does not say the animals were sacrificed. Some readers see a first sacrifice or a picture of covering sin, and others a simple act of care. Genesis 3:15 says the woman\u2019s offspring \u201cwill bruise your head, and you will bruise his heel,\u201d which Christians read as the first promise of a savior, fulfilled in Jesus.",
       refs: [r('Genesis 3:1', 'Gen', 3, 1), r('Genesis 2:17', 'Gen', 2, 17), r('Genesis 3:4', 'Gen', 3, 4), r('Genesis 3:21', 'Gen', 3, 21), r('Genesis 5:5', 'Gen', 5, 5)],
     },
     {
@@ -1015,8 +1015,8 @@ const origins: Chart = {
       dates: 'about 2000–1825 BC (very approximate)',
       uncertain: true,
       note:
-        'The dates for all four patriarchs are very approximate. They follow the lifespans in Genesis (Abraham 175, Isaac 180, Jacob 147, Joseph 110) and the ages at which each son was born, placed in the early second millennium BC, where most scholars set them. Counting the biblical numbers strictly back from an early Exodus date would put Abraham about two centuries earlier.',
-      refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 25:7', 'Gen', 25, 7)],
+        'The dates for all four patriarchs are very approximate. They follow the lifespans in Genesis (Abraham 175, Isaac 180, Jacob 147, Joseph 110) and the ages at which each son was born, placed in the early second millennium BC, where most scholars set them. Counting the biblical numbers strictly back from an early Exodus date would put Abraham about two centuries earlier. God promises that all the families of the earth will be blessed through him (Genesis 12:3), which Paul reads as the gospel announced beforehand (Galatians 3:8).',
+      refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 12:3', 'Gen', 12, 3), r('Genesis 25:7', 'Gen', 25, 7)],
     },
     {
       id: 'o-isaac',
@@ -1281,8 +1281,8 @@ const kings: Chart = {
       end: -970,
       dates: 'about 1010–970 BC (40 years)',
       uncertain: true,
-      note: 'He reigned seven years at Hebron and thirty-three at Jerusalem (2 Samuel 5:4–5).',
-      refs: [r('2 Samuel 5:4', '2Sam', 5, 4), r('1 Kings 2:11', '1Kgs', 2, 11)],
+      note: 'He reigned seven years at Hebron and thirty-three at Jerusalem (2 Samuel 5:4–5). God promises that his throne \u201cwill be established forever\u201d (2 Samuel 7:16), which Christians read as pointing to Jesus, the son of David (Luke 1:32–33).',
+      refs: [r('2 Samuel 5:4', '2Sam', 5, 4), r('2 Samuel 7:16', '2Sam', 7, 16), r('1 Kings 2:11', '1Kgs', 2, 11)],
       books: ['2Sam', '1Chr'],
     },
     {
@@ -7903,7 +7903,7 @@ const sacr: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Genesis 22:1–14',
-      note: 'Abraham is told to offer Isaac “as a burnt offering” in the land of Moriah. He says, “God will provide himself the lamb for a burnt offering, my son.” Then he sees “a ram caught in the thicket by his horns” and offers it “instead of his son.” Second Chronicles 3:1 places the temple on Mount Moriah. Hebrews 11:17–19 reads the story as faith. Readers differ on how it relates to the later offerings.',
+      note: 'Abraham is told to offer Isaac “as a burnt offering” in the land of Moriah. He says, “God will provide himself the lamb for a burnt offering, my son.” Then he sees “a ram caught in the thicket by his horns” and offers it “instead of his son.” Second Chronicles 3:1 places the temple on Mount Moriah. Hebrews 11:17–19 reads the story as faith, and many Christians read it as a picture of the Father giving his Son (Romans 8:32). Readers differ on how it relates to the later offerings.',
       refs: [r('Genesis 22:2', 'Gen', 22, 2), r('Genesis 22:8', 'Gen', 22, 8), r('Genesis 22:13', 'Gen', 22, 13), r('Hebrews 11:17–19', 'Heb', 11, 17), r('2 Chronicles 3:1', '2Chr', 3, 1)],
     },
     {
@@ -7958,7 +7958,7 @@ const sacr: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Leviticus 16',
-      note: 'Aaron “shall cast lots for the two goats: one lot for Yahweh, and the other lot for the scapegoat.” The scapegoat “shall be presented alive before Yahweh … to send him away … into the wilderness.” “On this day shall atonement be made for you, to cleanse you.” It was kept once a year. Hebrews 9:7 and 10:1–4 read it as pointing beyond itself.',
+      note: 'Aaron “shall cast lots for the two goats: one lot for Yahweh, and the other lot for the scapegoat.” The scapegoat “shall be presented alive before Yahweh … to send him away … into the wilderness.” “On this day shall atonement be made for you, to cleanse you.” It was kept once a year. Hebrews 9:7 and 10:1–4 read it as pointing beyond itself, and Christians read it as pointing to Christ, the high priest who entered once for all (Hebrews 9:11–12).',
       refs: [r('Leviticus 16:8', 'Lev', 16, 8), r('Leviticus 16:10', 'Lev', 16, 10), r('Leviticus 16:30', 'Lev', 16, 30), r('Hebrews 9:7', 'Heb', 9, 7)],
     },
     {
@@ -7991,7 +7991,7 @@ const sacr: Chart = {
       undated: true,
       dates: 'Undated',
       where: 'Isaiah 53:4–12',
-      note: '“He was pierced for our transgressions. He was crushed for our iniquities.” “When you make his soul an offering for sin, he will see his offspring.” Readers differ on who the servant is: Israel, a faithful part of Israel, or one person. The New Testament applies the passage to Jesus (Acts 8:32–35).',
+      note: '“He was pierced for our transgressions. He was crushed for our iniquities.” “When you make his soul an offering for sin, he will see his offspring.” Readers differ on who the servant is: Israel, a faithful part of Israel, or one person. The New Testament applies the passage to Jesus (Acts 8:32–35), and Christians have read it of him since the earliest church.',
       refs: [r('Isaiah 53:5', 'Isa', 53, 5), r('Isaiah 53:10', 'Isa', 53, 10), r('Acts 8:32–35', 'Acts', 8, 32)],
     },
     {
