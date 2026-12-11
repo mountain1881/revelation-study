@@ -8143,6 +8143,7 @@ const feast: Chart = {
     {
       id: 'fe-exile',
       lane: 'FE0',
+      key: true,
       name: 'Seventy years: the land keeps its Sabbaths',
       start: -586,
       end: -516,
