@@ -3053,8 +3053,8 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 13:11–18",
-      note: "A second beast with two horns like a lamb makes an image and a mark. Its number is 666 (616 in some manuscripts). Many readers have worked it out as Nero; others do not tie it to one person.",
-      refs: [r("Revelation 13:11", 'Rev', 13, 11), r("Revelation 13:16", 'Rev', 13, 16), r("Revelation 13:18", 'Rev', 13, 18)],
+      note: "A second beast with two horns like a lamb makes an image and a mark. Its number is 666 (616 in some manuscripts). Many readers have worked it out as Nero; others do not tie it to one person. Later this beast is called \u201cthe false prophet who worked the signs\u201d (19:20; also 16:13). He makes the earth worship the first beast (13:12). Many readers see the dragon, the first beast and the false prophet as a parody of the Father, the Son and the Spirit.",
+      refs: [r("Revelation 13:11", 'Rev', 13, 11), r("Revelation 13:16", 'Rev', 13, 16), r("Revelation 13:18", 'Rev', 13, 18), r("Revelation 16:13", 'Rev', 16, 13), r("Revelation 19:20", 'Rev', 19, 20)],
     },
     {
       id: 'rp-zion',
