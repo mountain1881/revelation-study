@@ -3053,7 +3053,7 @@ const revp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Revelation 13:11–18",
-      note: "A second beast with two horns like a lamb makes an image and a mark. Its number is 666 (616 in some manuscripts). Many readers have worked it out as Nero; others do not tie it to one person. Later this beast is called \u201cthe false prophet who worked the signs\u201d (19:20; also 16:13). He makes the earth worship the first beast (13:12). Many readers see the dragon, the first beast and the false prophet as a parody of the Father, the Son and the Spirit.",
+      note: "A second beast with two horns like a lamb makes an image of the first beast and enforces a mark (13:14\u201317). The number 666 (616 in some manuscripts) is the first beast\u2019s: \u201cthe number of his name\u201d (13:17\u201318). Preterists and some other scholars read it as Nero: the Hebrew letters of \u201cNero Caesar\u201d add to 666, and the Latin spelling to 616. On that reading the first beast is Rome and its emperor, and the second beast is the imperial cult that put up the statues, not Nero himself. Futurists expect one person at the end, historicists look to the papacy, and idealists read it as a kind of power. Later this beast is called \u201cthe false prophet who worked the signs\u201d (19:20; also 16:13). He makes the earth worship the first beast (13:12). Many readers see the dragon, the first beast and the false prophet as a parody of the Father, the Son and the Spirit.",
       refs: [r("Revelation 13:11", 'Rev', 13, 11), r("Revelation 13:16", 'Rev', 13, 16), r("Revelation 13:18", 'Rev', 13, 18), r("Revelation 16:13", 'Rev', 16, 13), r("Revelation 19:20", 'Rev', 19, 20)],
     },
     {
@@ -3935,7 +3935,7 @@ const revelation: Chart = {
       start: 54,
       end: 68,
       dates: "AD 54–68",
-      note: "The emperor when Rome burned in 64. Many readers see Nero behind the beast, and the number 666 (or 616 in some manuscripts) has been tied to his name. He killed himself in June 68.",
+      note: "The emperor when Rome burned in 64. Some readers see Nero behind the beast, and the number 666 (or 616 in some manuscripts) has been tied to his name. He killed himself in June 68.",
       refs: [r("Revelation 13:18", 'Rev', 13, 18)],
     },
     {
