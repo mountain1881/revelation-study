@@ -27,7 +27,7 @@ export type Chart = {
   title: string
   intro: string
   axis: { start: number; end: number; ticks: { year: number; label: string }[] }
-  lanes: { id: string; title: string; inOrder?: boolean; undatedLabel?: string }[]
+  lanes: { id: string; title: string; inOrder?: boolean; undatedLabel?: string; spaceAfter?: boolean }[]
   /** Draw a single year as a short line, like the longer ones, and not as a dot. */
   marks?: 'lines'
   entries: TimelineEntry[]
@@ -926,7 +926,7 @@ const origins: Chart = {
     ],
   },
   lanes: [
-    { id: 'Before', title: 'Genesis 1–11: before Abraham (order only, no dates)', undatedLabel: 'Before Abraham, in order (no dates):' },
+    { id: 'Before', title: 'Genesis 1–11: before Abraham (order only, no dates)', undatedLabel: '', spaceAfter: true },
     { id: 'Patriarchs', title: 'Genesis 12–50: the patriarchs' },
     { id: 'Egypt', title: 'Genesis 46 – Exodus 12: Israel in Egypt (two views)' },
     { id: 'Exodus', title: 'Exodus – Joshua: the Exodus and conquest (two views)' },

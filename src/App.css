@@ -444,6 +444,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-group h2 span { background: var(--paper); padding: 0 .4rem; border-radius: 4px; }
 .wc-lane h3 { font-size: .72rem; padding: .3rem 1rem 0; color: var(--muted); font-weight: 600; }
 .wc-lane h3 span { background: var(--paper); padding: 0 .3rem; border-radius: 4px; }
+.wc-lane.space-after { margin-bottom: 1.6rem; }
 .wc-rows { position: relative; margin-top: .1rem; }
 .wc-item { position: absolute; height: 28px; display: block; text-align: left; background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--ink); }
 .wc-item:hover .wc-name, .wc-item.open .wc-name { background: var(--focus); }

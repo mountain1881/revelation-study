@@ -106,7 +106,7 @@ function pack(entries: TimelineEntry[], ppy: number, minYear: number, short = fa
     ends[row] = x + w
     placed.push({ e, x, w: bar, row })
   }
-  return { placed, rows: Math.max(ends.length, 1) }
+  return { placed, rows: ends.length }
 }
 
 // Each list remembers its own view: which charts are shown and how far it is zoomed.
@@ -443,7 +443,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               </h2>
               {lanes.map(({ lane, entries, parts }) => (
                 entries.length === 0 ? null : (
-                  <div key={lane.id} className="wc-lane">
+                  <div key={lane.id} className={`wc-lane${lane.spaceAfter ? ' space-after' : ''}`}>
                     <h3><span>{lane.title}</span></h3>
                     {parts.map((part, i) =>
                       part.kind === 'rows' ? (
