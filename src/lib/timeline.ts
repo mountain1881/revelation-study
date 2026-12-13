@@ -953,8 +953,8 @@ const origins: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: "Adam and Eve and the garden. Yahweh God warned the man, \u201cin the day that you eat of it, you will surely die\u201d (Genesis 2:17). The serpent said, \u201cYou won\u2019t really die\u201d (3:4). Readers differ on what \u201cin the day\u201d and \u201cdie\u201d mean: death on that day, separation from God that day, or death that began then and came later. Adam lived 930 years (5:5). After they ate, \u201cYahweh God made garments of animal skins for Adam and for his wife, and clothed them\u201d (3:21). The text does not say the animals were sacrificed. Some readers see a first sacrifice or a picture of covering sin, and others a simple act of care. Genesis 3:15 says the woman\u2019s offspring \u201cwill bruise your head, and you will bruise his heel,\u201d which Christians read as the first promise of a savior, fulfilled in Jesus.",
-      refs: [r('Genesis 3:1', 'Gen', 3, 1), r('Genesis 2:17', 'Gen', 2, 17), r('Genesis 3:4', 'Gen', 3, 4), r('Genesis 3:21', 'Gen', 3, 21), r('Genesis 5:5', 'Gen', 5, 5)],
+      note: "Adam and Eve and the garden. Yahweh God warned the man, \u201cin the day that you eat of it, you will surely die\u201d (Genesis 2:17). The serpent said, \u201cYou won\u2019t really die\u201d (3:4). Readers differ on what \u201cin the day\u201d and \u201cdie\u201d mean: death on that day, separation from God that day, or death that began then and came later. Adam lived 930 years (5:5). After they ate, \u201cYahweh God made garments of animal skins for Adam and for his wife, and clothed them\u201d (3:21). The text does not say the animals were sacrificed. Some readers see a first sacrifice or a picture of covering sin, and others a simple act of care. Genesis 3:15 says the woman\u2019s offspring \u201cwill bruise your head, and you will bruise his heel,\u201d which Christians read as the first promise of a savior, fulfilled in Jesus. The ground is cursed for Adam\u2019s sake: \u201cYou will eat from it with much labor all the days of your life\u201d and \u201cYou will eat bread by the sweat of your face until you return to the ground\u201d (3:17\u201319).",
+      refs: [r('Genesis 3:1', 'Gen', 3, 1), r('Genesis 2:17', 'Gen', 2, 17), r('Genesis 3:4', 'Gen', 3, 4), r('Genesis 3:17\u201319', 'Gen', 3, 17), r('Genesis 3:21', 'Gen', 3, 21), r('Genesis 5:5', 'Gen', 5, 5)],
     },
     {
       id: 'o-cain',
@@ -973,8 +973,8 @@ const origins: Chart = {
       start: 0,
       undated: true,
       dates: 'no agreed date',
-      note: 'Readers differ on whether the flood was worldwide or regional, and on when it was, so no date is shown.',
-      refs: [r('Genesis 6:5', 'Gen', 6, 5), r('Genesis 7:11', 'Gen', 7, 11)],
+      note: 'Readers differ on whether the flood was worldwide or regional, and on when it was, so no date is shown. When Noah was born, his father Lamech named him, saying, \u201cThis one will comfort us in our work and in the toil of our hands, caused by the ground which Yahweh has cursed\u201d (Genesis 5:29). It looks back to the curse on the ground (3:17\u201319). After the flood Yahweh says, \u201cI will not again curse the ground any more for man\u2019s sake\u201d (8:21). Christians see relief from the curse fully given in Christ: \u201cCome to me, all you who labor and are heavily burdened, and I will give you rest\u201d (Matthew 11:28), and creation itself set free (Romans 8:21).',
+      refs: [r('Genesis 5:29', 'Gen', 5, 29), r('Genesis 6:5', 'Gen', 6, 5), r('Genesis 7:11', 'Gen', 7, 11), r('Genesis 8:21', 'Gen', 8, 21), r('Matthew 11:28', 'Matt', 11, 28)],
     },
     {
       id: 'o-nations',
