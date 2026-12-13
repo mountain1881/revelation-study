@@ -1258,7 +1258,7 @@ const kings: Chart = {
     { id: 'United', title: 'Judges and the united kingdom' },
     { id: 'Judah', title: 'Kings of Judah' },
     { id: 'Israel', title: 'Kings of Israel (the north)' },
-    { id: 'Prophets', title: 'Prophets (approximate)' },
+    { id: 'Prophets', title: 'Prophets (approximate). Haggai, Zechariah and Malachi came after the exile: see the Daniel and the exile tab' },
     { id: 'Fixed', title: 'Fixed points from outside records' },
   ],
   entries: [
