@@ -926,7 +926,7 @@ const origins: Chart = {
     ],
   },
   lanes: [
-    { id: 'Before', title: 'Genesis 1–11: before Abraham (order only, no dates)' },
+    { id: 'Before', title: 'Genesis 1–11: before Abraham (order only, no dates)', undatedLabel: 'Before Abraham, in order (no dates):' },
     { id: 'Patriarchs', title: 'Genesis 12–50: the patriarchs' },
     { id: 'Egypt', title: 'Genesis 46 – Exodus 12: Israel in Egypt (two views)' },
     { id: 'Exodus', title: 'Exodus – Joshua: the Exodus and conquest (two views)' },
