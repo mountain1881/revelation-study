@@ -241,9 +241,17 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     store.set("rs-wc-start", "")
     if (single) return
     if (start) jump(start, false)
-    else centreOn(START_YEAR)
+    else showFirstChart()
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
+
+  // A fresh chart opens at its first section, so the years across are that section's own years.
+  const showFirstChart = (ppyNow = ppy) => {
+    const el = scroller.current
+    const first = CHARTS[0]
+    if (el && first) el.scrollLeft = Math.max(0, (first.axis.start - MIN_YEAR) * ppyNow - 20)
+    else centreOn(START_YEAR, ppyNow)
+  }
 
   // Scroll sideways so the given year is in the middle of the screen.
   const centreOn = (year: number, ppyNow = ppy) => {
@@ -305,7 +313,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     scroller.current?.scrollTo({ top: 0 })
     if (single) centreChart(active, v.zoom)
     else {
-      centreOn(START_YEAR, v.zoom)
+      showFirstChart(v.zoom)
       lockUntil.current = Date.now() + 500
       activeRef.current = CHARTS[0].id
       setActive(CHARTS[0].id)
