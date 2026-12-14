@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
-import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
+import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
 
@@ -66,6 +66,17 @@ const PAGES = {
     allCentred: true,
     single: true,
   },
+  laws: {
+    title: 'Laws chart',
+    charts: LAWS_CHARTS,
+    min: -2300,
+    max: -300,
+    oldEnd: -300,
+    start: -1500,
+    zoom: 1,
+    allCentred: true,
+    single: true,
+  },
 } satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>
 type Page = keyof typeof PAGES
 // The pages in the order of the Charts menu, for the switcher in the header.
@@ -75,6 +86,7 @@ const PAGE_LIST: { key: Page; label: string }[] = [
   { key: 'sacrifice', label: 'Sacrifice' },
   { key: 'feasts', label: 'Feasts' },
   { key: 'writing', label: 'Writing' },
+  { key: 'laws', label: 'Laws' },
 ]
 const ROW_H = 30
 const GAP = 6
