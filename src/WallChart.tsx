@@ -266,8 +266,12 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   }, [active])
 
   // Opened from the timeline box: start at the chart you were looking at.
+  // The chart to open at is read once, so a second run of this effect (React runs effects twice in development)
+  // opens at the same place and does not put the view back at the start.
+  const startFrom = useRef<string | null>(null)
+  if (startFrom.current === null) startFrom.current = store.get<string>("rs-wc-start", "")
   useEffect(() => {
-    const start = store.get<string>("rs-wc-start", "")
+    const start = startFrom.current
     store.set("rs-wc-start", "")
     if (single) return
     if (start) jump(start, false)
