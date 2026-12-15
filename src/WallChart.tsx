@@ -79,6 +79,21 @@ const PAGES = {
   },
 } satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>
 type Page = keyof typeof PAGES
+// The Israel line on the Timeline page: Israel's own story in dark, and the promised line (Noah, Melchizedek, David, Jesus) in gold.
+// The labels sit above or below the line so close dates do not run into each other.
+const ISRAEL_LINE: { y: number; label: string; gold?: boolean; below?: boolean; start?: boolean; tip: string }[] = [
+  { y: -2190, label: 'Noah (no date)', gold: true, start: true, tip: 'Noah: the Bible gives no date. \u201cThis one will comfort us in our work\u201d (Genesis 5:29).' },
+  { y: -2000, label: 'Abraham', below: true, tip: 'Abraham, about 2000 BC (very approximate).' },
+  { y: -1975, label: 'Melchizedek', gold: true, tip: 'Melchizedek, king of Salem and priest of God Most High, in Abraham\u2019s time (Genesis 14:18).' },
+  { y: -1446, label: 'Exodus and Sinai', below: true, tip: 'The Exodus and the law at Sinai: about 1446 BC on the early view, about 1260 BC on the late view.' },
+  { y: -1010, label: 'David', gold: true, tip: 'David becomes king, about 1010 BC. The promise of an everlasting throne (2 Samuel 7:16).' },
+  { y: -966, label: 'First temple', below: true, tip: 'Solomon begins the temple, about 966 BC.' },
+  { y: -586, label: 'Temple falls', gold: false, tip: 'Babylon destroys the first temple, 586 BC.' },
+  { y: -516, label: 'Rebuilt', below: true, tip: 'The second temple is finished, about 516 BC.' },
+  { y: -4, label: 'Jesus', gold: true, tip: 'Jesus, born about 5\u20134 BC. Christians read him as the promised son of David and the priest-king.' },
+  { y: 70, label: 'Temple falls (AD 70)', below: true, tip: 'Rome destroys the second temple, AD 70.' },
+]
+const BAND = 40 // height of the Israel line, in pixels
 // The pages in the order of the Charts menu, for the switcher in the header.
 const PAGE_LIST: { key: Page; label: string }[] = [
   { key: 'chart', label: 'Timeline' },
@@ -183,6 +198,9 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     setMarks(next)
     saveMarks(listId, next)
   }
+  const [israelOn, setIsraelOn] = useState<boolean>(() => store.get('rs-wc-israel', true))
+  const showIsrael = page === 'chart' && israelOn
+  const bandPx = showIsrael ? BAND : 0
   const [notesOpen, setNotesOpen] = useState<boolean>(() => store.get('rs-wc-notes', false))
   const showNotes = (on: boolean) => {
     setNotesOpen(on)
@@ -209,7 +227,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     let cur = ''
     for (const c of CHARTS) {
       const sec = document.getElementById('wc-sec-' + c.id)
-      if (sec && sec.offsetTop <= el.scrollTop + 60) cur = c.id
+      if (sec && sec.offsetTop <= el.scrollTop + 60 + bandPx) cur = c.id
     }
     if (cur && cur !== activeRef.current) {
       activeRef.current = cur
@@ -305,7 +323,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     lockUntil.current = Date.now() + (smooth ? 1500 : 500)
     activeRef.current = id
     el.scrollTo({
-      top: sec.offsetTop - 28,
+      top: sec.offsetTop - 28 - bandPx,
       left,
       behavior: smooth ? 'smooth' : 'auto',
     })
@@ -413,6 +431,11 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
           <button onClick={() => setZoom(ppy * 1.4)} aria-label="Zoom in">+</button>
         </div>
         {page === 'chart' && <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>}
+        {page === 'chart' && (
+          <button className="wc-print" aria-pressed={israelOn} title="A line of Israel and the promised line that stays in view as you scroll" onClick={() => { setIsraelOn(!israelOn); store.set('rs-wc-israel', !israelOn) }}>
+            {israelOn ? 'Hide Israel line' : 'Israel line'}
+          </button>
+        )}
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
           {notesOpen ? 'Hide notes' : 'My notes'}
         </button>
@@ -447,6 +470,22 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               <span key={y} style={{ left: (y - MIN_YEAR) * ppy }}>{yearLabel(y)}</span>
             ))}
           </div>
+          {showIsrael && (
+            <div className="wc-israel" role="group" aria-label="Israel and the promised line" style={{ height: BAND }}>
+              <i className="wc-israel-line" style={{ width }} />
+              {ISRAEL_LINE.map((m) => (
+                <span
+                  key={m.label}
+                  className={`wc-im${m.gold ? ' gold' : ''}${m.below ? ' below' : ''}${m.start ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}`}
+                  style={{ left: (m.y - MIN_YEAR) * ppy }}
+                  title={m.tip}
+                >
+                  <b />
+                  <em>{m.label}</em>
+                </span>
+              ))}
+            </div>
+          )}
           <div className="wc-grid">
             {ticks.map((y) => (
               <i key={y} style={{ left: (y - MIN_YEAR) * ppy }} />
