@@ -3695,8 +3695,8 @@ const dan11: Chart = {
       dates: "readings differ",
       undated: true,
       where: "Daniel 11:36–45",
-      note: "Some read these verses as still about Antiochus IV. Many Christians see a turn to a later ruler, whether Rome or a future antichrist at the end. This chart does not date them.",
-      refs: [r("Daniel 11:36", 'Dan', 11, 36), r("Daniel 11:40", 'Dan', 11, 40)],
+      note: "Some read these verses as still about Antiochus IV. But verse 45 puts the king's end \"between the sea and the glorious holy mountain,\" and Antiochus died in Persia in 164 BC. Critical scholars take that as the writer's mistake and date the book to the time of Antiochus. Many Christians instead see a turn to a later ruler, whether Rome or a future antichrist at the end, and then nothing is wrong. Where the turn comes is debated: at verse 36 (\"The king will do according to his will. He will exalt himself and magnify himself above every god\") or at verse 40 (\"At the time of the end\"). The text does not mark it, and that is the main reply of those who read all of it as Antiochus. This chart does not date these verses.",
+      refs: [r("Daniel 11:36", 'Dan', 11, 36), r("Daniel 11:40", 'Dan', 11, 40), r("Daniel 11:45", 'Dan', 11, 45)],
     },
   ],
 }
