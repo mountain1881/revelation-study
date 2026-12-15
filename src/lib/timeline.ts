@@ -8114,8 +8114,8 @@ const sacr: Chart = {
       start: 70,
       dates: 'AD 70',
       where: 'Matthew 24:1–2',
-      note: 'Rome destroyed the second temple, and the offerings in Jerusalem stopped.',
-      refs: [r('Matthew 24:1–2', 'Matt', 24, 1)],
+      note: 'Rome destroyed the second temple, and the offerings in Jerusalem stopped. They have not been offered since. Jesus had said, \u201cThere will not be left here one stone on another, that will not be thrown down\u201d (Matthew 24:2), and Daniel 9:26 says \u201cthe people of the prince who come will destroy the city and the sanctuary.\u201d Hebrews, written to Christians who knew the temple, says the first covenant \u201cis becoming obsolete and grows aged\u201d and \u201cis near to vanishing away\u201d (8:13), and that Christ offered himself \u201conce for all\u201d (10:10). Christians read the end of the offerings as the end of what Christ\u2019s one offering had completed. The Prophecy chart has the other readings of Daniel 9.',
+      refs: [r('Matthew 24:1–2', 'Matt', 24, 1), r('Daniel 9:26', 'Dan', 9, 26), r('Hebrews 8:13', 'Heb', 8, 13), r('Hebrews 10:10', 'Heb', 10, 10)],
     },
     {
       id: 'sa-abel',
