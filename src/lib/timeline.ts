@@ -3649,12 +3649,12 @@ const dan11: Chart = {
     {
       id: 'd-plunder',
       lane: 'DJudea',
-      name: "Antiochus plunders the temple: the pattern begins",
+      name: "Antiochus plunders the temple: the pattern repeats",
       start: -169,
       dates: "about 169 BC",
       where: "Daniel 11:28",
-      note: "On his way back from Egypt, his heart \"set against the holy covenant\" (11:28). Christians read this stage as Antiochus acting out what a later ruler will do. The history is that he plundered the temple on his way home.",
-      refs: [r("Daniel 11:28", 'Dan', 11, 28)],
+      note: "On his way back from Egypt, his heart \"set against the holy covenant\" (11:28). Christians read this stage as Antiochus acting out what a later ruler will do. The pattern was not new. Shishak of Egypt took the temple\u2019s treasures (1 Kings 14:26), and Babylon carried off its vessels (Daniel 1:2), Belshazzar drank from them (Daniel 5:2), and Babylon later burned the temple (2 Kings 25:9). The history here is that Antiochus plundered the temple on his way home.",
+      refs: [r("Daniel 11:28", 'Dan', 11, 28), r("1 Kings 14:26", '1Kgs', 14, 26), r("Daniel 1:2", 'Dan', 1, 2), r("Daniel 5:2", 'Dan', 5, 2), r("2 Kings 25:9", '2Kgs', 25, 9)],
     },
     {
       id: 'd-abom',
