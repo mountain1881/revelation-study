@@ -2761,6 +2761,18 @@ const danp: Chart = {
       refs: [r("Daniel 8:13", 'Dan', 8, 13), r("Daniel 8:14", 'Dan', 8, 14)],
     },
     {
+      id: 'p9-seventy',
+      lane: 'PD9',
+      name: "The seventy years of desolation",
+      start: -605,
+      end: -536,
+      uncertain: true,
+      dates: "about 605\u2013536 BC (one count; another runs 586\u2013516)",
+      where: "Daniel 9:2; Jeremiah 25:11; 29:10",
+      note: "Daniel \u201cunderstood by the books the number of the years\u2026 for the accomplishing of the desolations of Jerusalem, even seventy years\u201d (9:2). Jeremiah had said \u201cthese nations will serve the king of Babylon seventy years\u201d (25:11), and \u201cafter seventy years are accomplished for Babylon, I will visit you\u201d (29:10). Chronicles adds that the land \u201ckept Sabbath, to fulfill seventy years\u201d (2 Chronicles 36:21). There are two counts. One runs from Babylon\u2019s first hold on Judah, about 605 BC, to Cyrus\u2019s decree, about 538\u2013536 BC. The other runs from the temple\u2019s destruction in 586 BC to its completion in 516 BC, and Zechariah speaks of \u201cthese seventy years\u201d (1:12). Gabriel then answers Daniel\u2019s prayer with seventy sevens, and some readers see the seventy years of rest for the land as a first count that leads to it.",
+      refs: [r("Daniel 9:2", 'Dan', 9, 2), r("Jeremiah 25:11", 'Jer', 25, 11), r("Jeremiah 29:10", 'Jer', 29, 10), r("2 Chronicles 36:21", '2Chr', 36, 21), r("Zechariah 1:12", 'Zech', 1, 12)],
+    },
+    {
       id: 'p9-prayer',
       lane: 'PD9',
       key: true,
