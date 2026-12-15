@@ -2746,7 +2746,7 @@ const danp: Chart = {
       dates: "often matched to Antiochus IV, 175–164 BC",
       uncertain: true,
       where: "Daniel 8:9–12, 23–25",
-      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Jewish readers and most Christians match it to Antiochus IV Epiphanes. Some Christians also read it as a picture of a later figure, such as the antichrist. The Daniel 11 kings tab follows the same period.",
+      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Jewish readers, Catholics and many Protestants match it to Antiochus IV Epiphanes, who stopped the daily sacrifice for about three years and defiled the temple. The fit is partial. The temple was not destroyed, and the offerings restarted at the rededication in 164 BC. Historicists, including the Reformers, the Puritans and Seventh-day Adventists, read the horn as Rome and later the papacy. Dispensationalists read a future antichrist, often with Antiochus as a foreshadowing. Jesus points back to this pattern in Matthew 24:15. The Daniel 11 kings tab follows the same period.",
       refs: [r("Daniel 8:9", 'Dan', 8, 9), r("Daniel 8:23", 'Dan', 8, 23), r("Daniel 8:25", 'Dan', 8, 25)],
     },
     {
