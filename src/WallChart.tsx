@@ -241,11 +241,34 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
 
   const activeRef = useRef(active)
   const lockUntil = useRef(0)
+  const lastPos = useRef({ l: 0, t: 0 })
+  const followTimer = useRef<number | undefined>(undefined)
+
+  // When you slide the years sideways and nothing from this chart is left on screen, bring the nearest entry into view.
+  // This waits until the scrolling has stopped, so it also works while a finger or a coasting scroll is moving the page.
+  const follow = () => {
+    const el = scroller.current
+    if (!el || Date.now() < lockUntil.current) return
+    const box = el.getBoundingClientRect()
+    const topEdge = box.top + 70 + bandPx
+    const sec = document.getElementById('wc-sec-' + activeRef.current) ?? el
+    const items = [...sec.querySelectorAll<HTMLElement>('.wc-item')].map((n) => n.getBoundingClientRect()).filter((q) => q.right > box.left + 10 && q.left < box.right - 10)
+    if (!items.length) return
+    if (items.some((q) => q.bottom > topEdge && q.top < box.bottom - 10)) return
+    const near = items.reduce((a, b) => (Math.abs(b.top - topEdge) < Math.abs(a.top - topEdge) ? b : a))
+    lockUntil.current = Date.now() + 700
+    el.scrollTo({ top: Math.max(0, el.scrollTop + near.top - topEdge + 10), behavior: 'smooth' })
+  }
 
   // The tab for the chart you are looking at lights up as you scroll, and the years follow it.
   const onScroll = () => {
     const el = scroller.current
-    if (!el || single) return
+    if (!el) return
+    const moved = { l: el.scrollLeft - lastPos.current.l, t: el.scrollTop - lastPos.current.t }
+    lastPos.current = { l: el.scrollLeft, t: el.scrollTop }
+    window.clearTimeout(followTimer.current)
+    if (moved.l !== 0 && moved.t === 0) followTimer.current = window.setTimeout(follow, 250)
+    if (single) return
     let cur = ''
     for (const c of CHARTS) {
       const sec = document.getElementById('wc-sec-' + c.id)
@@ -257,7 +280,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       // Scrolling down into the next chart brings its own years into view, as its tab does.
       if (Date.now() >= lockUntil.current) {
         const left = leftFor(cur)
-        if (left !== null) el.scrollTo({ left, behavior: 'smooth' })
+        if (left !== null) { lockUntil.current = Date.now() + 1200; el.scrollTo({ left, behavior: 'smooth' }) }
       }
     }
   }
