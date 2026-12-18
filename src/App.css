@@ -439,7 +439,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-axis span { position: absolute; top: .3rem; transform: translateX(-50%); font-size: .7rem; color: var(--muted); white-space: nowrap; }
 .wc-israel { position: sticky; top: 1.6rem; z-index: 3; background: var(--paper); border-bottom: 1px solid var(--line); overflow: visible; }
 .wc-israel-line { position: absolute; left: 0; top: 19px; height: 2px; background: #cdbb85; }
-.wc-im { position: absolute; top: 0; height: 100%; width: 0; }
+.wc-im { position: absolute; top: 0; height: 100%; width: 0; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; overflow: visible; }
+.wc-im:hover b, .wc-im.on b { transform: scale(1.4); }
+.wc-im:hover em, .wc-im.on em { text-decoration: underline; }
 .wc-im b { position: absolute; left: -5px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--ink); border: 2px solid var(--paper); box-sizing: content-box; margin: -2px; }
 .wc-im.gold b { background: #c9a227; }
 .wc-im em { position: absolute; left: 0; top: 1px; transform: translateX(-50%); font-style: normal; font-size: .66rem; color: var(--muted); white-space: nowrap; }

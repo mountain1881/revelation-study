@@ -33,7 +33,7 @@ export type Chart = {
   entries: TimelineEntry[]
 }
 
-const r = (label: string, abbr: string, chapter: number, verse: number): Ref => ({
+export const r = (label: string, abbr: string, chapter: number, verse: number): Ref => ({
   label,
   hash: `#${abbr}.${chapter}.${verse}`,
 })

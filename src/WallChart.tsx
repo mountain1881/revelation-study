@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
-import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Chart, type TimelineEntry } from './lib/timeline'
+import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, r, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
 
@@ -81,17 +81,39 @@ const PAGES = {
 type Page = keyof typeof PAGES
 // The Israel line on the Timeline page: Israel's own story in dark, and the promised line (Noah, Melchizedek, David, Jesus) in gold.
 // The labels sit above or below the line so close dates do not run into each other.
-const ISRAEL_LINE: { y: number; label: string; gold?: boolean; below?: boolean; start?: boolean; tip: string }[] = [
-  { y: -2190, label: 'Noah (no date)', gold: true, start: true, tip: 'Noah: the Bible gives no date. \u201cThis one will comfort us in our work\u201d (Genesis 5:29).' },
-  { y: -2000, label: 'Abraham', below: true, tip: 'Abraham, about 2000 BC (very approximate).' },
-  { y: -1975, label: 'Melchizedek', gold: true, tip: 'Melchizedek, king of Salem and priest of God Most High, in Abraham\u2019s time (Genesis 14:18).' },
-  { y: -1446, label: 'Exodus and Sinai', below: true, tip: 'The Exodus and the law at Sinai: about 1446 BC on the early view, about 1260 BC on the late view.' },
-  { y: -1010, label: 'David', gold: true, tip: 'David becomes king, about 1010 BC. The promise of an everlasting throne (2 Samuel 7:16).' },
-  { y: -966, label: 'First temple', below: true, tip: 'Solomon begins the temple, about 966 BC.' },
-  { y: -586, label: 'Temple falls', gold: false, tip: 'Babylon destroys the first temple, 586 BC.' },
-  { y: -516, label: 'Rebuilt', below: true, tip: 'The second temple is finished, about 516 BC.' },
-  { y: -4, label: 'Jesus', gold: true, tip: 'Jesus, born about 5\u20134 BC. Christians read him as the promised son of David and the priest-king.' },
-  { y: 70, label: 'Temple falls (AD 70)', below: true, tip: 'Rome destroys the second temple, AD 70.' },
+type IsraelMark = TimelineEntry & { label: string; below?: boolean; atStart?: boolean }
+const il = (m: Omit<IsraelMark, 'lane' | 'start'> & { y: number }): IsraelMark => ({ lane: '', ...m, start: m.y })
+const ISRAEL_LINE: IsraelMark[] = [
+  il({ id: 'il-noah', y: -2190, label: 'Noah (no date)', key: true, atStart: true, name: 'Noah', dates: 'no date given', where: 'Genesis 5:29; 6\u20139',
+    note: 'The Bible gives no date for Noah or the flood. His father named him Noah and said, \u201cThis one will comfort us in our work\u201d (Genesis 5:29). Christians read the ark and the rest it brought as a picture of Christ.',
+    refs: [r('Genesis 5:29', 'Gen', 5, 29), r('Genesis 6:18', 'Gen', 6, 18), r('1 Peter 3:20', '1Pet', 3, 20)] }),
+  il({ id: 'il-abraham', y: -2000, label: 'Abraham', below: true, name: 'Abraham', dates: 'about 2000 BC (very approximate)', where: 'Genesis 12:1\u20133; 17:5',
+    note: 'God calls Abraham out of Ur and Haran and promises that all the families of the earth will be blessed through him. Christians read that blessing as fulfilled in Christ and in the many nations of believers (Galatians 3:29).',
+    refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 17:5', 'Gen', 17, 5), r('Galatians 3:29', 'Gal', 3, 29)] }),
+  il({ id: 'il-melchizedek', y: -1975, label: 'Melchizedek', key: true, name: 'Melchizedek', dates: 'in Abraham\u2019s time', where: 'Genesis 14:18\u201320',
+    note: 'The king of Salem and priest of God Most High, who blesses Abraham. Psalm 110:4 promises a priest \u201cforever in the order of Melchizedek,\u201d and Hebrews 7 reads that priest as Jesus.',
+    refs: [r('Genesis 14:18', 'Gen', 14, 18), r('Psalm 110:4', 'Ps', 110, 4), r('Hebrews 7:1', 'Heb', 7, 1)] }),
+  il({ id: 'il-exodus', y: -1446, label: 'Exodus and Sinai', below: true, name: 'The Exodus and the law at Sinai', dates: 'about 1446 BC (early view) or about 1260 BC (late view)', where: 'Exodus 12\u201320; 1 Kings 6:1',
+    note: 'The Exodus from Egypt and the law given at Sinai. 1 Kings 6:1 counts 480 years from the Exodus to the fourth year of Solomon, which gives about 1446 BC. The late view puts it about 1260 BC. The Laws tab sets the law of Moses beside the other law codes.',
+    refs: [r('Exodus 12:31', 'Exod', 12, 31), r('Exodus 20:1', 'Exod', 20, 1), r('1 Kings 6:1', '1Kgs', 6, 1)] }),
+  il({ id: 'il-david', y: -1010, label: 'David', key: true, name: 'David becomes king', dates: 'about 1010 BC', where: '2 Samuel 5:4; 7:16',
+    note: 'David reigned forty years. God promised him that his house and throne would last forever (2 Samuel 7:16), and Christians read that promise as Jesus, the son of David.',
+    refs: [r('2 Samuel 7:16', '2Sam', 7, 16), r('Luke 1:32', 'Luke', 1, 32), r('Matthew 1:1', 'Matt', 1, 1)] }),
+  il({ id: 'il-temple1', y: -959, label: 'First temple', below: true, name: 'The first temple: begun and dedicated by Solomon', dates: 'begun about 966 BC, dedicated about 959 BC', where: '1 Kings 6:1, 37\u201338; 8:2, 62\u201363',
+    note: 'Solomon began the house in his fourth year, in the month Ziv, the 480th year after the Exodus (1 Kings 6:1). It was finished in his eleventh year, in the month Bul, after seven years (6:38). The dedication came at the feast in the month Ethanim, the seventh month (8:2), which on the usual count is about eleven months after it was finished: about 959 BC (some give 958). The Bible gives these years in Solomon\u2019s reign, not in BC, so the BC dates are worked out from them. Solomon offered 22,000 cattle and 120,000 sheep (8:63). The first temple stood about 370 years.',
+    refs: [r('1 Kings 6:1', '1Kgs', 6, 1), r('1 Kings 6:38', '1Kgs', 6, 38), r('1 Kings 8:2', '1Kgs', 8, 2), r('1 Kings 8:63', '1Kgs', 8, 63), r('2 Chronicles 7:5', '2Chr', 7, 5)] }),
+  il({ id: 'il-fall1', y: -586, label: 'Temple falls', name: 'Babylon destroys the first temple', dates: '586 BC (some say 587)', where: '2 Kings 25:8\u20139; Jeremiah 52:12\u201313',
+    note: 'In the fifth month of the nineteenth year of Nebuchadnezzar, his captain Nebuzaradan came to Jerusalem and \u201cburned Yahweh\u2019s house\u201d (2 Kings 25:8\u20139). The two accounts give the seventh and the tenth day of the month. The daily offerings stopped there. Zechariah later speaks of \u201cthese seventy years\u201d of Jerusalem\u2019s desolation (Zechariah 1:12).',
+    refs: [r('2 Kings 25:8', '2Kgs', 25, 8), r('Jeremiah 52:12', 'Jer', 52, 12), r('Zechariah 1:12', 'Zech', 1, 12)] }),
+  il({ id: 'il-temple2', y: -515, label: 'Rebuilt', below: true, name: 'The second temple is rebuilt', dates: 'altar and offerings about 537 BC, temple finished 515 BC', where: 'Ezra 3:1\u20136; 6:15\u201316',
+    note: 'After Cyrus\u2019s decree (Ezra 1:2), the altar was set up in the seventh month and the burnt offerings began again, \u201cmorning and evening\u201d (3:3), about 537 BC, although the foundation of the temple was not yet laid (3:6). The work stopped, then went on under Haggai and Zechariah. The house was finished on the third day of Adar in the sixth year of Darius (6:15), which is March 515 BC, and was dedicated \u201cwith joy\u201d (6:16). That is about seventy years after 586 BC. The second temple stood about 585 years, and Herod enlarged it from about 20 BC.',
+    refs: [r('Ezra 1:2', 'Ezra', 1, 2), r('Ezra 3:3', 'Ezra', 3, 3), r('Ezra 6:15', 'Ezra', 6, 15), r('Haggai 1:14', 'Hag', 1, 14)] }),
+  il({ id: 'il-jesus', y: -4, label: 'Jesus', key: true, name: 'Jesus is born', dates: 'about 5\u20134 BC', where: 'Matthew 1:1; Luke 1:32\u201333',
+    note: 'Christians read Jesus as the promised son of David and the priest-king like Melchizedek, and the Gospels place his birth in the days of Herod the Great, who died in 4 BC.',
+    refs: [r('Matthew 1:1', 'Matt', 1, 1), r('Luke 1:32', 'Luke', 1, 32), r('Hebrews 7:1', 'Heb', 7, 1)] }),
+  il({ id: 'il-fall70', y: 70, label: 'Temple falls (AD 70)', below: true, name: 'Rome destroys the second temple', dates: 'AD 70, in the month of Av (August)', where: 'Matthew 24:1\u20132; Luke 19:41\u201344',
+    note: 'Rome burned the temple and the city, and the offerings in Jerusalem stopped. This is a sad day. Jesus wept over the city (Luke 19:41) and said, \u201cThey will not leave in you one stone on another\u201d (19:44). He had told his disciples the same thing about the temple (Matthew 24:2). Josephus dates the fire to the tenth of Av, and Jewish tradition mourns the ninth. The offerings have not been offered since.',
+    refs: [r('Luke 19:41', 'Luke', 19, 41), r('Luke 19:44', 'Luke', 19, 44), r('Matthew 24:2', 'Matt', 24, 2), r('Daniel 9:26', 'Dan', 9, 26)] }),
 ]
 const BAND = 40 // height of the Israel line, in pixels
 // The pages in the order of the Charts menu, for the switcher in the header.
@@ -412,7 +434,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   )
 
   const all = CHARTS.flatMap((c) => c.entries)
-  const open = all.find((e) => e.id === openId) ?? null
+  const open = all.find((e) => e.id === openId) ?? ISRAEL_LINE.find((e) => e.id === openId) ?? null
 
   return (
     <div className="wc">
@@ -478,15 +500,17 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
             <div className="wc-israel" role="group" aria-label="Israel and the promised line" style={{ height: BAND }}>
               <i className="wc-israel-line" style={{ width }} />
               {ISRAEL_LINE.map((m) => (
-                <span
-                  key={m.label}
-                  className={`wc-im${m.gold ? ' gold' : ''}${m.below ? ' below' : ''}${m.start ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}`}
-                  style={{ left: (m.y - MIN_YEAR) * ppy }}
-                  title={m.tip}
+                <button
+                  key={m.id}
+                  className={`wc-im${m.key ? ' gold' : ''}${m.below ? ' below' : ''}${m.atStart ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}${openId === m.id ? ' on' : ''}`}
+                  style={{ left: (m.start - MIN_YEAR) * ppy }}
+                  title={`${m.name}, ${m.dates}. Click for more.`}
+                  aria-label={`${m.name}, ${m.dates}`}
+                  onClick={() => setOpenId(openId === m.id ? null : m.id)}
                 >
                   <b />
                   <em>{m.label}</em>
-                </span>
+                </button>
               ))}
             </div>
           )}
