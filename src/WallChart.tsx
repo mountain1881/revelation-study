@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { store } from './lib/store'
 import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, r, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
@@ -241,6 +241,37 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
 
   const activeRef = useRef(active)
   const lockUntil = useRef(0)
+
+  // The box that opens when you tap an entry can be dragged by its title. Where you leave it is remembered (not on a phone).
+  type Pos = { x: number; y: number }
+  const isPhone = () => window.matchMedia('(max-width: 860px)').matches
+  const clampPos = (p: Pos): Pos => ({
+    x: Math.min(Math.max(0, p.x), Math.max(0, window.innerWidth - 140)),
+    y: Math.min(Math.max(0, p.y), Math.max(0, window.innerHeight - 60)),
+  })
+  const [detailPos, setDetailPos] = useState<Pos | null>(() => {
+    const p = store.get<Pos | null>('rs-wc-detail-pos', null)
+    return p ? clampPos(p) : null
+  })
+  const detailEl = useRef<HTMLElement>(null)
+  const detailGrab = useRef<Pos | null>(null)
+  const startDetailDrag = (e: PointerEvent<HTMLHeadingElement>) => {
+    if (isPhone()) return
+    const rect = detailEl.current?.getBoundingClientRect()
+    if (!rect) return
+    detailGrab.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    e.currentTarget.setPointerCapture(e.pointerId)
+  }
+  const moveDetailDrag = (e: PointerEvent<HTMLHeadingElement>) => {
+    if (!detailGrab.current) return
+    const next = clampPos({ x: e.clientX - detailGrab.current.x, y: e.clientY - detailGrab.current.y })
+    setDetailPos(next)
+    store.set('rs-wc-detail-pos', next)
+  }
+  const resetDetail = () => {
+    setDetailPos(null)
+    store.set('rs-wc-detail-pos', null)
+  }
   const lastPos = useRef({ l: 0, t: 0 })
   const followTimer = useRef<number | undefined>(undefined)
 
@@ -603,9 +634,18 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       {notesOpen && <WallNotes api={lists} listId={listId} onPick={switchList} go={go} onClose={() => showNotes(false)} />}
 
       {open && (
-        <aside className="wc-detail" role="dialog" aria-label={open.name}>
+        <aside
+          className="wc-detail"
+          role="dialog"
+          aria-label={open.name}
+          ref={detailEl}
+          style={detailPos && !isPhone() ? { left: detailPos.x, top: detailPos.y, bottom: 'auto', transform: 'none' } : undefined}
+        >
           <button className="wc-x" aria-label="Close" onClick={() => setOpenId(null)}>✕</button>
-          <h2>{open.name}</h2>
+          {detailPos && !isPhone() && (
+            <button className="wc-x wc-reset" title="Put this box back at the bottom" aria-label="Put this box back at the bottom" onClick={resetDetail}>⤓</button>
+          )}
+          <h2 className="wc-detail-head" onPointerDown={startDetailDrag} onPointerMove={moveDetailDrag} onPointerUp={() => { detailGrab.current = null }} onPointerCancel={() => { detailGrab.current = null }}>{open.name}</h2>
           <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
           <p>{open.note}</p>
           <button className="wc-addnote" aria-pressed={lit(open)} onClick={() => toggleMark(open)}>

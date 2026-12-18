@@ -475,6 +475,8 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-detail h2 { margin: 0 2rem .1rem 0; font-size: 1rem; }
 .wc-dates { margin: 0 0 .4rem; color: var(--muted); }
 .wc-x { position: absolute; top: .4rem; right: .5rem; background: none; border: none; cursor: pointer; color: var(--muted); font-size: 1rem; }
+.wc-x.wc-reset { right: 2rem; }
+@media (min-width: 861px) { .wc-detail-head { cursor: move; touch-action: none; user-select: none; } }
 @media print {
   @page { size: landscape; margin: 8mm; }
   .wc { height: auto; }
