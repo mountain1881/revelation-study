@@ -2657,7 +2657,7 @@ const danp: Chart = {
       dates: "order of the text",
       undated: true,
       where: "Daniel 7:7–8, 19–25",
-      note: "Terrifying, with iron teeth and ten horns. A little horn rises among them, speaks great things and wears down the holy ones for \"a time, times and half a time\" (7:25). Most Christians, Protestant and Catholic, and traditional Jewish commentators match the beast to Rome. Many Christians read the little horn as a later ruler, often called the antichrist, and differ on whether that is past or still ahead. Some critical scholars match the beast to Greece and the little horn to Antiochus IV. The text calls the beasts \"four kings\" (7:17) and does not name the fourth.",
+      note: "Terrifying, with iron teeth and ten horns. A little horn rises among them, speaks great things and wears down the holy ones for \"a time, times and half a time\" (7:25). Most Christians, Protestant and Catholic, and traditional Jewish commentators match the beast to Rome. Many Christians read the little horn as a later ruler, often called the antichrist, and differ on whether that is past or still ahead. Some critical scholars match the beast to Greece and the little horn to Antiochus IV. The text calls the beasts \"four kings\" (7:17) and does not name the fourth. This is a different horn from the one in Daniel 8: this one grows out of the fourth beast, the Greek horn of chapter 8 grows out of the goat. Critical scholars merge the two.",
       refs: [r("Daniel 7:7", 'Dan', 7, 7), r("Daniel 7:24", 'Dan', 7, 24), r("Daniel 7:25", 'Dan', 7, 25)],
     },
     {
@@ -2746,7 +2746,7 @@ const danp: Chart = {
       dates: "often matched to Antiochus IV, 175–164 BC",
       uncertain: true,
       where: "Daniel 8:9–12, 23–25",
-      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Jewish readers, Catholics and many Protestants match it to Antiochus IV Epiphanes, who stopped the daily sacrifice for about three years and defiled the temple. The fit is partial. The temple was not destroyed, and the offerings restarted at the rededication in 164 BC. Historicists, including the Reformers, the Puritans and Seventh-day Adventists, read the horn as Rome and later the papacy. Dispensationalists read a future antichrist, often with Antiochus as a foreshadowing. Jesus points back to this pattern in Matthew 24:15. The Daniel 11 kings tab follows the same period.",
+      note: "A horn grows great toward the south, the east and \"the glorious land,\" stops the daily sacrifice and throws down the sanctuary. Jewish readers, Catholics and many Protestants match it to Antiochus IV Epiphanes, who stopped the daily sacrifice for about three years and defiled the temple. The fit is partial. The temple was not destroyed, and the offerings restarted at the rededication in 164 BC. Historicists, including the Reformers, the Puritans and Seventh-day Adventists, read the horn as Rome and later the papacy. Dispensationalists read a future antichrist, often with Antiochus as a foreshadowing. Jesus points back to this pattern in Matthew 24:15. The Daniel 11 kings tab follows the same period. This is a different horn from the one in Daniel 7: this one grows out of the Greek goat, the chapter 7 horn out of the fourth beast. Critical scholars merge the two.",
       refs: [r("Daniel 8:9", 'Dan', 8, 9), r("Daniel 8:23", 'Dan', 8, 23), r("Daniel 8:25", 'Dan', 8, 25)],
     },
     {
