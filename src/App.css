@@ -827,6 +827,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .bm-lake { fill: #cfe0ea; stroke: #9fb8c6; stroke-width: 1; }
 .bm-river { fill: none; stroke: #8fb2c8; stroke-width: 2.2; stroke-linejoin: round; }
 .bm-seaname { font: italic 15px Georgia, serif; fill: #6d8fa3; pointer-events: none; }
+.bm-modern { font: italic 600 24px Georgia, serif; letter-spacing: .18em; text-transform: uppercase; fill: rgba(80, 66, 40, .26); pointer-events: none; }
 .bm-name { font: 600 15px system-ui, sans-serif; fill: #2a2418; paint-order: stroke; stroke: #f1ead6; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
 .bm-place { cursor: pointer; outline: none; }
 .bm-place:hover .bm-name, .bm-place.on .bm-name, .bm-place:focus-visible .bm-name { fill: #7b1d1d; }

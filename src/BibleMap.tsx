@@ -29,9 +29,26 @@ const SEAS: { text: string; lat: number; lon: number; rot?: number }[] = [
   { text: 'Caspian Sea', lat: 40.8, lon: 51.4 },
 ]
 
+// Today's countries, as faint names only. No borders are drawn.
+const MODERN: { text: string; lat: number; lon: number }[] = [
+  { text: 'Greece', lat: 39.4, lon: 21.9 },
+  { text: 'Turkey', lat: 38.9, lon: 33.5 },
+  { text: 'Cyprus', lat: 35.1, lon: 33.2 },
+  { text: 'Syria', lat: 35.3, lon: 39.2 },
+  { text: 'Israel', lat: 30.1, lon: 34.8 },
+  { text: 'Jordan', lat: 30.4, lon: 37.6 },
+  { text: 'Egypt', lat: 26.6, lon: 29.8 },
+  { text: 'Libya', lat: 28.5, lon: 22.2 },
+  { text: 'Saudi Arabia', lat: 25.3, lon: 43.5 },
+  { text: 'Iraq', lat: 33.9, lon: 41.2 },
+  { text: 'Iran', lat: 33.4, lon: 54.6 },
+  { text: 'Azerbaijan', lat: 40.3, lon: 45.6 },
+]
+
 export default function BibleMap({ go, focus }: { go: (h: string) => void; focus: string[] }) {
   const [snap, setSnap] = useState<SnapKey>(() => store.get<SnapKey>('rs-map-snap', 'b580'))
   const [zoom, setZoom] = useState<number>(() => store.get<number>('rs-map-zoom', 1))
+  const [modern, setModern] = useState<boolean>(() => store.get('rs-map-modern', true))
   const [sel, setSel] = useState<string | null>(focus[0] ?? null)
   const box = useRef<HTMLDivElement>(null)
   const snapDef = SNAPS.find((s) => s.key === snap)!
@@ -101,6 +118,9 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
           <button onClick={() => changeZoom(zoom / 1.4)} aria-label="Zoom out">−</button>
           <button onClick={() => changeZoom(zoom * 1.4)} aria-label="Zoom in">+</button>
         </div>
+        <button className="wc-print" aria-pressed={modern} title="Show today’s country names, faintly, behind the places" onClick={() => { setModern(!modern); store.set('rs-map-modern', !modern) }}>
+          {modern ? 'Hide modern names' : 'Modern names'}
+        </button>
         <label className="bm-snap">
           Who ruled it:
           <select value={snap} onChange={(e) => changeSnap(e.target.value as SnapKey)} aria-label="Pick a time">
@@ -120,6 +140,10 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
           {SEAS.map((s) => {
             const [x, y] = project(s.lat, s.lon)
             return <text key={s.text} x={x} y={y} className="bm-seaname" textAnchor="middle" transform={s.rot ? `rotate(${s.rot} ${x} ${y})` : undefined}>{s.text}</text>
+          })}
+          {modern && MODERN.map((m) => {
+            const [x, y] = project(m.lat, m.lon)
+            return <text key={m.text} x={x} y={y} className="bm-modern" textAnchor="middle">{m.text}</text>
           })}
           {PLACES.map(dot)}
         </svg>
@@ -148,7 +172,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
             </p>
           </>
         ) : (
-          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed.</p>
+          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. Today’s countries are named faintly behind the places, with no borders drawn, and can be switched off at the top. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed.</p>
         )}
       </div>
     </div>
