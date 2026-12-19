@@ -213,7 +213,17 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   const span = single ? CHARTS.find((c) => c.id === active)?.axis : undefined
   const MIN_YEAR = span ? span.start - 25 : cfg.min
   const MAX_YEAR = span ? span.end + 25 : cfg.max
-  const [openId, setOpenId] = useState<string | null>(null)
+  // Several entries can be open at once, to compare them. Each box keeps a numbered place (its slot) until it is closed.
+  const [boxes, setBoxes] = useState<{ id: string; slot: number }[]>([])
+  const isOpen = (id: string) => boxes.some((b) => b.id === id)
+  const toggleOpen = (id: string) =>
+    setBoxes((cur) => {
+      if (cur.some((b) => b.id === id)) return cur.filter((b) => b.id !== id)
+      const max = window.matchMedia('(max-width: 860px)').matches ? 2 : 3
+      const keep = cur.length >= max ? cur.slice(cur.length - max + 1) : cur
+      const slot = [0, 1, 2].find((n) => !keep.some((b) => b.slot === n)) ?? 0
+      return [...keep, { id, slot }]
+    })
   const [marks, setMarks] = useState<Record<string, boolean>>(() => loadMarks(listId))
   const lit = (e: { id: string; key?: boolean }) => marks[e.id] ?? !!e.key
   const toggleMark = (e: { id: string; key?: boolean }) => {
@@ -250,28 +260,30 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     x: Math.min(Math.max(0, p.x), Math.max(0, window.innerWidth - 140)),
     y: Math.min(Math.max(0, p.y), Math.max(0, window.innerHeight - 60)),
   })
-  const [detailPos, setDetailPos] = useState<Pos | null>(() => {
-    const p = store.get<Pos | null>('rs-wc-detail-pos', null)
-    return p ? clampPos(p) : null
+  const [slotPos, setSlotPos] = useState<(Pos | null)[]>(() => {
+    const saved = store.get<(Pos | null)[] | null>('rs-wc-detail-slots', null)
+    const old = store.get<Pos | null>('rs-wc-detail-pos', null)
+    const list = saved ?? [old, null, null]
+    return [0, 1, 2].map((n) => (list[n] ? clampPos(list[n] as Pos) : null))
   })
-  const detailEl = useRef<HTMLElement>(null)
-  const detailGrab = useRef<Pos | null>(null)
-  const startDetailDrag = (e: PointerEvent<HTMLHeadingElement>) => {
+  const putSlot = (slot: number, p: Pos | null) =>
+    setSlotPos((cur) => {
+      const next = cur.map((q, n) => (n === slot ? p : q))
+      store.set('rs-wc-detail-slots', next)
+      return next
+    })
+  const detailGrab = useRef<{ x: number; y: number; slot: number } | null>(null)
+  const startDetailDrag = (e: PointerEvent<HTMLHeadingElement>, slot: number) => {
     if (isPhone()) return
-    const rect = detailEl.current?.getBoundingClientRect()
+    const rect = e.currentTarget.closest('aside')?.getBoundingClientRect()
     if (!rect) return
-    detailGrab.current = { x: e.clientX - rect.left, y: e.clientY - rect.top }
+    detailGrab.current = { x: e.clientX - rect.left, y: e.clientY - rect.top, slot }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
   const moveDetailDrag = (e: PointerEvent<HTMLHeadingElement>) => {
-    if (!detailGrab.current) return
-    const next = clampPos({ x: e.clientX - detailGrab.current.x, y: e.clientY - detailGrab.current.y })
-    setDetailPos(next)
-    store.set('rs-wc-detail-pos', next)
-  }
-  const resetDetail = () => {
-    setDetailPos(null)
-    store.set('rs-wc-detail-pos', null)
+    const g = detailGrab.current
+    if (!g) return
+    putSlot(g.slot, clampPos({ x: e.clientX - g.x, y: e.clientY - g.y }))
   }
   const lastPos = useRef({ l: 0, t: 0 })
   const followTimer = useRef<number | undefined>(undefined)
@@ -420,7 +432,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
     setHidden(v.hidden)
     setMarks(loadMarks(id))
     setPpy(v.zoom)
-    setOpenId(null)
+    setBoxes([])
     scroller.current?.scrollTo({ top: 0 })
     if (single) centreChart(active, v.zoom)
     else {
@@ -489,7 +501,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   )
 
   const all = CHARTS.flatMap((c) => c.entries)
-  const open = all.find((e) => e.id === openId) ?? ISRAEL_LINE.find((e) => e.id === openId) ?? null
+  const opens = boxes.flatMap((b) => {
+    const e = all.find((x) => x.id === b.id) ?? ISRAEL_LINE.find((x) => x.id === b.id)
+    return e ? [{ e, slot: b.slot }] : []
+  })
 
   return (
     <div className="wc">
@@ -531,7 +546,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               role="tab"
               className={c.id === active ? 'on' : ''}
               aria-selected={c.id === active}
-              onClick={() => (single ? (setActive(c.id), setOpenId(null)) : jump(c.id))}
+              onClick={() => (single ? (setActive(c.id), setBoxes([])) : jump(c.id))}
             >
               {c.tab}
             </button>
@@ -558,11 +573,11 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
               {ISRAEL_LINE.map((m) => (
                 <button
                   key={m.id}
-                  className={`wc-im${m.key ? ' gold' : ''}${m.below ? ' below' : ''}${m.atStart ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}${openId === m.id ? ' on' : ''}`}
+                  className={`wc-im${m.key ? ' gold' : ''}${m.below ? ' below' : ''}${m.atStart ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}${isOpen(m.id) ? ' on' : ''}`}
                   style={{ left: (m.start - MIN_YEAR) * ppy }}
                   title={`${m.name}, ${m.dates}. Click for more.`}
                   aria-label={`${m.name}, ${m.dates}`}
-                  onClick={() => setOpenId(openId === m.id ? null : m.id)}
+                  onClick={() => toggleOpen(m.id)}
                 >
                   <b />
                   <em>{m.label}</em>
@@ -595,10 +610,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                             {part.placed.map(({ e, x, w, row }) => (
                             <button
                               key={e.id}
-                              className={`wc-item${e.uncertain ? ' uncertain' : ''}${lit(e) ? ' lit' : ''}${openId === e.id ? ' open' : ''}`}
+                              className={`wc-item${e.uncertain ? ' uncertain' : ''}${lit(e) ? ' lit' : ''}${isOpen(e.id) ? ' open' : ''}`}
                               style={{ left: x, top: row * ROW_H, minWidth: w }}
                               title={`${e.name} · ${e.dates}`}
-                              onClick={() => setOpenId(openId === e.id ? null : e.id)}
+                              onClick={() => toggleOpen(e.id)}
                             >
                               <span
                                 className={`wc-fill tl-bar lane-${e.lane}${e.end || chart.marks === 'lines' ? '' : ' dot'}${e.uncertain ? (chart.marks === 'lines' ? ' dashed' : ' uncertain') : ''}`}
@@ -617,7 +632,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                         <p key={i} className="wc-undated">
                           {lane.undatedLabel ?? 'No agreed date:'}{' '}
                           {part.items.map((e) => (
-                            <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => setOpenId(openId === e.id ? null : e.id)}>
+                            <button key={e.id} className={lit(e) ? 'lit' : ''} onClick={() => toggleOpen(e.id)}>
                               <i className={`tl-bar lane-${e.lane} wc-chipdot`} />
                               {lit(e) ? '★ ' : ''}{e.name}
                             </button>
@@ -635,51 +650,58 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
 
       {notesOpen && <WallNotes api={lists} listId={listId} onPick={switchList} go={go} onClose={() => showNotes(false)} />}
 
-      {open && (
-        <aside
-          className="wc-detail"
-          role="dialog"
-          aria-label={open.name}
-          ref={detailEl}
-          style={detailPos && !isPhone() ? { left: detailPos.x, top: detailPos.y, bottom: 'auto', transform: 'none' } : undefined}
-        >
-          <button className="wc-x" aria-label="Close" onClick={() => setOpenId(null)}>✕</button>
-          {detailPos && !isPhone() && (
-            <button className="wc-x wc-reset" title="Put this box back at the bottom" aria-label="Put this box back at the bottom" onClick={resetDetail}>⤓</button>
-          )}
-          <h2 className="wc-detail-head" onPointerDown={startDetailDrag} onPointerMove={moveDetailDrag} onPointerUp={() => { detailGrab.current = null }} onPointerCancel={() => { detailGrab.current = null }}>{open.name}</h2>
-          <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
-          <p>{open.note}</p>
-          {(() => {
-            const ids = placesIn(open.name, open.where, open.note)
-            return ids.length > 0 && <button className="wc-addnote" onClick={() => go('#map/' + ids.join(','))}>Show on map</button>
-          })()}
-          <button className="wc-addnote" aria-pressed={lit(open)} onClick={() => toggleMark(open)}>
-            {lit(open) ? '★ Highlighted (tap to remove)' : '☆ Highlight'}
-          </button>
-          <button
-            className="wc-addnote"
-            onClick={() => {
-              const id = lists.lists.find((l) => l.id === listId)?.id ?? lists.lists[0]?.id ?? lists.addList('My notes')
-              const line = `• ${open.name}: ${open.dates}${open.where ? ' · ' + open.where : ''}`
-              const current = lists.lists.find((l) => l.id === id)?.note ?? ''
-              lists.setListNote(id, current ? current.replace(/\s+$/, '') + '\n' + line : line)
-              if (id !== listId) switchList(id)
-              showNotes(true)
-            }}
-          >
-            + Add to my notes
-          </button>
-          {open.refs.length > 0 && (
-            <p className="tl-refs">
-              {open.refs.map((ref) => (
-                <a key={ref.hash + ref.label} href={ref.hash} onClick={(ev) => { ev.preventDefault(); go(ref.hash) }}>
-                  {ref.label}
-                </a>
-              ))}
-            </p>
-          )}
-        </aside>
+      {opens.length > 0 && (
+        <div className="wc-details">
+          {opens.map(({ e: open, slot }) => {
+            const free = !isPhone() ? slotPos[slot] : null
+            return (
+              <aside
+                key={open.id}
+                className={`wc-detail${free ? ' free' : ''}`}
+                role="dialog"
+                aria-label={open.name}
+                style={free ? { left: free.x, top: free.y } : undefined}
+              >
+                <button className="wc-x" aria-label="Close" onClick={() => toggleOpen(open.id)}>✕</button>
+                {free && (
+                  <button className="wc-x wc-reset" title="Put this box back at the bottom" aria-label="Put this box back at the bottom" onClick={() => putSlot(slot, null)}>⤓</button>
+                )}
+                <h2 className="wc-detail-head" onPointerDown={(e) => startDetailDrag(e, slot)} onPointerMove={moveDetailDrag} onPointerUp={() => { detailGrab.current = null }} onPointerCancel={() => { detailGrab.current = null }}>{open.name}</h2>
+                <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
+                <p>{open.note}</p>
+                {(() => {
+                  const ids = placesIn(open.name, open.where, open.note)
+                  return ids.length > 0 && <button className="wc-addnote" onClick={() => go('#map/' + ids.join(','))}>Show on map</button>
+                })()}
+                <button className="wc-addnote" aria-pressed={lit(open)} onClick={() => toggleMark(open)}>
+                  {lit(open) ? '★ Highlighted (tap to remove)' : '☆ Highlight'}
+                </button>
+                <button
+                  className="wc-addnote"
+                  onClick={() => {
+                    const id = lists.lists.find((l) => l.id === listId)?.id ?? lists.lists[0]?.id ?? lists.addList('My notes')
+                    const line = `• ${open.name}: ${open.dates}${open.where ? ' · ' + open.where : ''}`
+                    const current = lists.lists.find((l) => l.id === id)?.note ?? ''
+                    lists.setListNote(id, current ? current.replace(/\s+$/, '') + '\n' + line : line)
+                    if (id !== listId) switchList(id)
+                    showNotes(true)
+                  }}
+                >
+                  + Add to my notes
+                </button>
+                {open.refs.length > 0 && (
+                  <p className="tl-refs">
+                    {open.refs.map((ref) => (
+                      <a key={ref.hash + ref.label} href={ref.hash} onClick={(ev) => { ev.preventDefault(); go(ref.hash) }}>
+                        {ref.label}
+                      </a>
+                    ))}
+                  </p>
+                )}
+              </aside>
+            )
+          })}
+        </div>
       )}
     </div>
   )
