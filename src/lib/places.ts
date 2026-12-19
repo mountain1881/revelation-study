@@ -9,8 +9,10 @@ const K = 40
 const C = Math.cos((32 * Math.PI) / 180)
 export const project = (lat: number, lon: number): [number, number] => [(lon - W) * C * K, (N - lat) * K]
 
-export type Emp = 'judah' | 'assyria' | 'babylon' | 'persia' | 'greek' | 'rome' | 'parthia' | 'egypt' | 'media' | 'elam' | 'other'
+export type Emp = 'sumer' | 'hittite' | 'judah' | 'assyria' | 'babylon' | 'persia' | 'greek' | 'rome' | 'parthia' | 'egypt' | 'media' | 'elam' | 'other'
 export const EMPIRES: Record<Emp, { label: string; color: string }> = {
+  sumer: { label: 'Sumer and Ur', color: '#8b6d2f' },
+  hittite: { label: 'Hittites', color: '#3f7f8c' },
   judah: { label: 'Judah', color: '#222222' },
   assyria: { label: 'Assyria', color: '#9a4a2a' },
   babylon: { label: 'Babylon', color: '#2f66a8' },

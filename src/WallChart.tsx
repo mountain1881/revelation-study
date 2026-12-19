@@ -3,7 +3,7 @@ import { store } from './lib/store'
 import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, r, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
-import { placesIn } from './lib/places'
+import { placesIn, EMPIRES, type Emp } from './lib/places'
 
 // A full-page wall chart: every chart on one canvas, scrolled sideways through time.
 // It reads the same data as the Timeline box, so the two never disagree.
@@ -116,7 +116,52 @@ const ISRAEL_LINE: IsraelMark[] = [
     note: 'Rome burned the temple and the city, and the offerings in Jerusalem stopped. This is a sad day. Jesus wept over the city (Luke 19:41) and said, \u201cThey will not leave in you one stone on another\u201d (19:44). He had told his disciples the same thing about the temple (Matthew 24:2). Josephus dates the fire to the tenth of Av, and Jewish tradition mourns the ninth. The offerings have not been offered since.',
     refs: [r('Luke 19:41', 'Luke', 19, 41), r('Luke 19:44', 'Luke', 19, 44), r('Matthew 24:2', 'Matt', 24, 2), r('Daniel 9:26', 'Dan', 9, 26)] }),
 ]
+// A second line under it: the empires that rose and fell around Israel. The dot takes the colour of the empire that took over.
+type EmpireMark = IsraelMark & { emp: Emp }
+const em = (m: Omit<EmpireMark, 'lane' | 'start'> & { y: number }): EmpireMark => ({ lane: '', ...m, start: m.y })
+const EMPIRE_LINE: EmpireMark[] = [
+  em({ id: 'em-babel', y: -2190, label: 'Babel (no date)', atStart: true, emp: 'babylon', name: 'Nimrod\u2019s kingdom and the tower of Babel', dates: 'no date given', where: 'Genesis 10:8\u201310; 11:1\u20139',
+    note: '\u201cThe beginning of his kingdom was Babel, Erech, Accad, and Calneh, in the land of Shinar\u201d (Genesis 10:10). Erech is Uruk, one of the oldest cities in Sumer. The people said, \u201cLet\u2019s build ourselves a city, and a tower whose top reaches to the sky\u201d (11:4), and the place was called Babel because the Lord confused their language there (11:9). The Bible gives no date. Babel is the same word as Babylon, which is why the later empire stands for human pride in Daniel and Revelation.',
+    refs: [r('Genesis 10:10', 'Gen', 10, 10), r('Genesis 11:4', 'Gen', 11, 4), r('Genesis 11:9', 'Gen', 11, 9)] }),
+  em({ id: 'em-ur', y: -2112, label: 'Ur rules Sumer', below: true, emp: 'sumer', name: 'The Third Dynasty of Ur', dates: 'about 2112\u20132004 BC (dates vary by chronology)', where: 'Genesis 11:28, 31; 15:7',
+    note: 'Ur ruled Sumer and the lands around it, and its king Ur-Nammu wrote the oldest law code we have (see the Laws tab). This is the city Abraham\u2019s family left: \u201cThey went from Ur of the Chaldees, to go into the land of Canaan\u201d (Genesis 11:31). The dynasty fell about the time Abraham is usually placed. Scholars date it by different chronologies, so these years can move by several decades.',
+    refs: [r('Genesis 11:28', 'Gen', 11, 28), r('Genesis 11:31', 'Gen', 11, 31), r('Genesis 15:7', 'Gen', 15, 7)] }),
+  em({ id: 'em-assyria-starts', y: -1800, label: 'Assyria begins', emp: 'assyria', name: 'Assyria\u2019s first kingdom', dates: 'about 1800 BC (very approximate)', where: 'Genesis 10:11, 22',
+    note: 'Asshur is a son of Shem (Genesis 10:22), and the land of Assyria took his name. Genesis 10:11 says \u201cout of that land he went into Assyria, and built Nineveh\u201d. Some translations read that Asshur went out and built the cities. The first large Assyrian kingdom, under Shamshi-Adad I, is dated about 1800 BC, and the empire the prophets knew came much later (see the 745 and 722 BC dots).',
+    refs: [r('Genesis 10:11', 'Gen', 10, 11), r('Genesis 10:22', 'Gen', 10, 22), r('Jonah 1:2', 'Jonah', 1, 2)] }),
+  em({ id: 'em-hammurabi', y: -1754, label: 'Hammurabi\u2019s Babylon', below: true, emp: 'babylon', name: 'Hammurabi makes Babylon a power', dates: 'about 1792\u20131750 BC', where: 'Genesis 10:10; 11:9',
+    note: 'Babylon, the Babel of Genesis, became the leading power in Mesopotamia under Hammurabi, who is known for his law code (see the Laws tab). The Bible does not mention him. It comes into the biblical story again a thousand years later, with Nebuchadnezzar.',
+    refs: [r('Genesis 10:10', 'Gen', 10, 10), r('Genesis 11:9', 'Gen', 11, 9)] }),
+  em({ id: 'em-hittites', y: -1650, label: 'Hittite kingdom', emp: 'hittite', name: 'The Hittite kingdom', dates: 'about 1650\u20131180 BC', where: 'Genesis 23:10; Joshua 1:4',
+    note: 'The Hittites ruled much of Anatolia and the north of Syria. The Bible\u2019s Hittites include a people living in Canaan: Ephron the Hittite sold Abraham the field at Machpelah (Genesis 23:10), and Joshua 1:4 calls the north \u201call the land of the Hittites.\u201d The Hittite laws are on the Laws tab.',
+    refs: [r('Genesis 23:10', 'Gen', 23, 10), r('Genesis 15:20', 'Gen', 15, 20), r('Joshua 1:4', 'Josh', 1, 4)] }),
+  em({ id: 'em-egypt', y: -1550, label: 'Egypt\u2019s empire', below: true, emp: 'egypt', name: 'Egypt\u2019s New Kingdom', dates: 'about 1550\u20131070 BC', where: 'Exodus 1\u201312',
+    note: 'Egypt was at its strongest and ruled Canaan for much of this time. The Exodus falls in this period on either view: about 1446 BC on the early view, about 1260 BC on the late view.',
+    refs: [r('Exodus 1:8', 'Exod', 1, 8), r('Exodus 12:31', 'Exod', 12, 31), r('1 Kings 6:1', '1Kgs', 6, 1)] }),
+  em({ id: 'em-assyria-rises', y: -745, label: 'Assyria rises', below: true, emp: 'assyria', name: 'Assyria\u2019s empire: Tiglath-Pileser III', dates: 'about 745 BC', where: '2 Kings 15:19, 29',
+    note: 'Pul, also called Tiglath-Pileser, made Assyria a power that took in country after country. \u201cPul the king of Assyria came against the land, and Menahem gave Pul one thousand talents of silver\u201d (2 Kings 15:19). He took the north of Israel and carried the people away (15:29). Samaria itself fell a generation later.',
+    refs: [r('2 Kings 15:19', '2Kgs', 15, 19), r('2 Kings 15:29', '2Kgs', 15, 29), r('Isaiah 7:17', 'Isa', 7, 17)] }),
+  em({ id: 'em-samaria', y: -722, label: 'Samaria falls', emp: 'assyria', name: 'Assyria takes Samaria', dates: 'about 722 BC', where: '2 Kings 17:5\u20136',
+    note: '\u201cThe king of Assyria came up throughout all the land, went up to Samaria, and besieged it three years\u201d (2 Kings 17:5). He \u201ccarried Israel away to Assyria\u201d (17:6), and the northern kingdom never returned as a nation. Judah, in the south, lasted another 136 years, until 586 BC.',
+    refs: [r('2 Kings 17:5', '2Kgs', 17, 5), r('2 Kings 17:6', '2Kgs', 17, 6)] }),
+  em({ id: 'em-nineveh', y: -612, label: 'Nineveh falls', below: true, emp: 'babylon', name: 'Nineveh falls to Babylon and the Medes', dates: '612 BC', where: 'Nahum 1:1; 3:7',
+    note: 'The capital of Assyria fell to Babylon and the Medes together. Nahum foretold it: \u201cNineveh is laid waste! Who will mourn for her?\u201d (3:7). With Assyria gone, Babylon became the power over Judah.',
+    refs: [r('Nahum 1:1', 'Nah', 1, 1), r('Nahum 3:7', 'Nah', 3, 7), r('Jonah 1:2', 'Jonah', 1, 2)] }),
+  em({ id: 'em-babylon-rises', y: -605, label: 'Babylon takes Judah', emp: 'babylon', name: 'Babylon\u2019s first hold on Judah: Daniel is taken', dates: 'about 605 BC', where: 'Daniel 1:1; Jeremiah 25:1',
+    note: '\u201cNebuchadnezzar king of Babylon came to Jerusalem and besieged it\u201d (Daniel 1:1). Daniel and his friends were among the first taken to Babylon. Jeremiah 25:1 counts the same year as the fourth year of Jehoiakim and the first of Nebuchadnezzar. Jeremiah\u2019s seventy years are usually counted from here to Cyrus\u2019s decree.',
+    refs: [r('Daniel 1:1', 'Dan', 1, 1), r('Jeremiah 25:1', 'Jer', 25, 1), r('Jeremiah 29:10', 'Jer', 29, 10), r('2 Kings 24:1', '2Kgs', 24, 1)] }),
+  em({ id: 'em-babylon-falls', y: -539, label: 'Medes and Persians take Babylon', below: true, atStart: true, emp: 'persia', name: 'The Medes and Persians defeat Babylon', dates: '539 BC, with Cyrus\u2019s decree in 538 BC', where: 'Daniel 5:28, 30\u201331; Daniel 8:20; Ezra 1:1',
+    note: 'The writing on the wall said, \u201cYour kingdom is divided, and given to the Medes and Persians\u201d (Daniel 5:28). \u201cIn that night Belshazzar the Chaldean King was slain. Darius the Mede received the kingdom\u201d (5:30\u201331). Daniel 8:20 later calls the ram \u201cthe kings of Media and Persia.\u201d Who Darius the Mede was is debated: some match him to Cyrus, others to a governor under him. In the first year of Cyrus, the next year, a decree let the exiles go home and rebuild the temple (Ezra 1:1\u20134).',
+    refs: [r('Daniel 5:28', 'Dan', 5, 28), r('Daniel 5:30', 'Dan', 5, 30), r('Daniel 8:20', 'Dan', 8, 20), r('Ezra 1:1', 'Ezra', 1, 1)] }),
+  em({ id: 'em-alexander', y: -331, label: 'Greece defeats Persia', emp: 'greek', name: 'Alexander defeats Persia', dates: '331 BC', where: 'Daniel 8:5\u20137, 21',
+    note: 'Alexander the Great beat Darius III at Gaugamela and took the Persian empire. Daniel saw it as a goat striking a ram and says \u201cthe rough male goat is the king of Greece\u201d (8:21).',
+    refs: [r('Daniel 8:7', 'Dan', 8, 7), r('Daniel 8:21', 'Dan', 8, 21), r('Daniel 11:3', 'Dan', 11, 3)] }),
+  em({ id: 'em-pompey', y: -63, label: 'Rome takes Jerusalem', below: true, emp: 'rome', name: 'Rome takes Jerusalem', dates: '63 BC', where: 'Daniel 2:40; Luke 2:1',
+    note: 'The Roman general Pompey took Jerusalem after a siege and entered the temple, according to Josephus, but did not plunder it. Judea was under Rome from then on, and Herod the Great became king in 40 BC. Many Christians and traditional Jewish commentators read the iron legs of Daniel 2:40 and the fourth beast of Daniel 7 as Rome.',
+    refs: [r('Daniel 2:40', 'Dan', 2, 40), r('Daniel 7:7', 'Dan', 7, 7), r('Luke 2:1', 'Luke', 2, 1)] }),
+]
 const BAND = 40 // height of the Israel line, in pixels
+const EBAND = 34 // height of the empires line under it
 // The pages in the order of the Charts menu, for the switcher in the header.
 const PAGE_LIST: { key: Page; label: string }[] = [
   { key: 'chart', label: 'Timeline' },
@@ -233,7 +278,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   }
   const [israelOn, setIsraelOn] = useState<boolean>(() => store.get('rs-wc-israel', true))
   const showIsrael = page === 'chart' && israelOn
-  const bandPx = showIsrael ? BAND : 0
+  const bandPx = showIsrael ? BAND + EBAND : 0
   const [notesOpen, setNotesOpen] = useState<boolean>(() => store.get('rs-wc-notes', false))
   const showNotes = (on: boolean) => {
     setNotesOpen(on)
@@ -502,7 +547,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
 
   const all = CHARTS.flatMap((c) => c.entries)
   const opens = boxes.flatMap((b) => {
-    const e = all.find((x) => x.id === b.id) ?? ISRAEL_LINE.find((x) => x.id === b.id)
+    const e = all.find((x) => x.id === b.id) ?? ISRAEL_LINE.find((x) => x.id === b.id) ?? EMPIRE_LINE.find((x) => x.id === b.id)
     return e ? [{ e, slot: b.slot }] : []
   })
 
@@ -528,8 +573,8 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </div>
         {page === 'chart' && <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>}
         {page === 'chart' && (
-          <button className="wc-print" aria-pressed={israelOn} title="A line of Israel and the promised line that stays in view as you scroll" onClick={() => { setIsraelOn(!israelOn); store.set('rs-wc-israel', !israelOn) }}>
-            {israelOn ? 'Hide Israel line' : 'Israel line'}
+          <button className="wc-print" aria-pressed={israelOn} title="Two lines that stay in view as you scroll: Israel and the promised line, and the empires around Israel" onClick={() => { setIsraelOn(!israelOn); store.set('rs-wc-israel', !israelOn) }}>
+            {israelOn ? 'Hide Israel lines' : 'Israel lines'}
           </button>
         )}
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
@@ -575,6 +620,24 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                   key={m.id}
                   className={`wc-im${m.key ? ' gold' : ''}${m.below ? ' below' : ''}${m.atStart ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}${isOpen(m.id) ? ' on' : ''}`}
                   style={{ left: (m.start - MIN_YEAR) * ppy }}
+                  title={`${m.name}, ${m.dates}. Click for more.`}
+                  aria-label={`${m.name}, ${m.dates}`}
+                  onClick={() => toggleOpen(m.id)}
+                >
+                  <b />
+                  <em>{m.label}</em>
+                </button>
+              ))}
+            </div>
+          )}
+          {showIsrael && (
+            <div className="wc-israel wc-empires" role="group" aria-label="The empires around Israel" style={{ height: EBAND }}>
+              <i className="wc-israel-line" style={{ width }} />
+              {EMPIRE_LINE.map((m) => (
+                <button
+                  key={m.id}
+                  className={`wc-im${m.below ? ' below' : ''}${m.atStart ? ' start' : ''}${ppy < 0.5 ? ' compact' : ''}${isOpen(m.id) ? ' on' : ''}`}
+                  style={{ left: (m.start - MIN_YEAR) * ppy, ['--c' as string]: EMPIRES[m.emp].color }}
                   title={`${m.name}, ${m.dates}. Click for more.`}
                   aria-label={`${m.name}, ${m.dates}`}
                   onClick={() => toggleOpen(m.id)}
