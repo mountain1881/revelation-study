@@ -1,0 +1,254 @@
+import { MAP_W, MAP_H } from './mapGeo'
+
+export { MAP_W, MAP_H }
+
+// Same projection as the outline in mapGeo.ts.
+const W = 19
+const N = 42
+const K = 40
+const C = Math.cos((32 * Math.PI) / 180)
+export const project = (lat: number, lon: number): [number, number] => [(lon - W) * C * K, (N - lat) * K]
+
+export type Emp = 'judah' | 'assyria' | 'babylon' | 'persia' | 'greek' | 'rome' | 'parthia' | 'egypt' | 'media' | 'elam' | 'other'
+export const EMPIRES: Record<Emp, { label: string; color: string }> = {
+  judah: { label: 'Judah', color: '#222222' },
+  assyria: { label: 'Assyria', color: '#9a4a2a' },
+  babylon: { label: 'Babylon', color: '#2f66a8' },
+  persia: { label: 'Persia', color: '#7a4fa3' },
+  greek: { label: 'Greek kingdoms', color: '#1f8a70' },
+  rome: { label: 'Rome', color: '#c0392b' },
+  parthia: { label: 'Parthia', color: '#b8860b' },
+  egypt: { label: 'Egypt', color: '#a07a00' },
+  media: { label: 'Media', color: '#5d8a3a' },
+  elam: { label: 'Elam', color: '#7d6b57' },
+  other: { label: 'Other or unclear', color: '#8a8a8a' },
+}
+
+// Five snapshots in time. The place stays where it is; who ruled it, and what it was called, changes.
+export const SNAPS = [
+  { key: 'b700', label: 'about 700 BC', year: -700 },
+  { key: 'b580', label: 'about 580 BC', year: -580 },
+  { key: 'b500', label: 'about 500 BC', year: -500 },
+  { key: 'b300', label: 'about 300 BC', year: -300 },
+  { key: 'a30', label: 'about AD 30', year: 30 },
+] as const
+export type SnapKey = (typeof SNAPS)[number]['key']
+
+export type Place = {
+  id: string
+  name: string
+  modern: string
+  lat: number
+  lon: number
+  /** Words in the chart notes that mean this place. */
+  aliases: string[]
+  note: string
+  refs: { label: string; hash: string }[]
+  disputed?: boolean
+  /** Not built yet before this year. */
+  from?: number
+  rule: Partial<Record<SnapKey, [Emp, string]>>
+}
+
+const ref = (label: string, abbr: string, c: number, v: number) => ({ label, hash: `#${abbr}.${c}.${v}` })
+
+export const PLACES: Place[] = [
+  {
+    id: 'jerusalem', name: 'Jerusalem', modern: 'Jerusalem, Israel', lat: 31.78, lon: 35.23,
+    aliases: ['Jerusalem', 'Zion', 'Moriah'],
+    note: 'The temple stood on Mount Moriah, just north of the old City of David. The first temple, the second temple and Herod\u2019s temple were all on the same site.',
+    refs: [ref('2 Samuel 24:18', '2Sam', 24, 18), ref('2 Chronicles 3:1', '2Chr', 3, 1), ref('Daniel 6:10', 'Dan', 6, 10)],
+    rule: {
+      b700: ['judah', 'Kingdom of Judah (it paid tribute to Assyria)'],
+      b580: ['babylon', 'Babylon (the temple was burned in 586 BC)'],
+      b500: ['persia', 'Persia (the second temple was finished in 515 BC)'],
+      b300: ['greek', 'Greek kingdoms (the Ptolemies of Egypt took it about 301 BC)'],
+      a30: ['rome', 'Rome (the province of Judea)'],
+    },
+  },
+  {
+    id: 'babylon', name: 'Babylon', modern: 'near Hillah, Iraq, about 55 miles south of Baghdad', lat: 32.54, lon: 44.42,
+    aliases: ['Babylon', 'Babel', 'Chaldea'],
+    note: 'On the Euphrates. Nebuchadnezzar\u2019s capital, where Daniel served. Genesis 11 calls the same land Shinar.',
+    refs: [ref('Daniel 1:1', 'Dan', 1, 1), ref('Daniel 2:1', 'Dan', 2, 1), ref('Daniel 4:30', 'Dan', 4, 30), ref('Genesis 11:9', 'Gen', 11, 9)],
+    rule: {
+      b700: ['assyria', 'Assyria (Sennacherib destroyed the city in 689 BC; it was rebuilt)'],
+      b580: ['babylon', 'Babylon (Nebuchadnezzar\u2019s capital)'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms (Alexander died here in 323 BC; then the Seleucids)'],
+      a30: ['parthia', 'Parthia (the city was mostly deserted)'],
+    },
+  },
+  {
+    id: 'susa', name: 'Susa (Shushan)', modern: 'Shush, southwestern Iran, about 220 miles east of Babylon', lat: 32.19, lon: 48.25,
+    aliases: ['Susa', 'Shushan', 'Elam'],
+    note: 'The chief city of Elam, and later a royal city of the Persian kings. Daniel saw the vision of the ram and the goat \u201cin Susa the citadel, which is in the province of Elam.\u201d Esther and Nehemiah are set here too.',
+    refs: [ref('Daniel 8:2', 'Dan', 8, 2), ref('Esther 1:2', 'Esth', 1, 2), ref('Nehemiah 1:1', 'Neh', 1, 1)],
+    rule: {
+      b700: ['elam', 'Elam (an independent kingdom; Assyria sacked Susa about 646 BC)'],
+      b580: ['other', 'Elam region (who ruled it is unclear)'],
+      b500: ['persia', 'Persia (a royal city of the Persian kings)'],
+      b300: ['greek', 'Greek kingdoms (the Seleucids)'],
+      a30: ['parthia', 'Parthia'],
+    },
+  },
+  {
+    id: 'nineveh', name: 'Nineveh', modern: 'Mosul, Iraq (ruins on the east bank of the Tigris)', lat: 36.36, lon: 43.15,
+    aliases: ['Nineveh'],
+    note: 'The capital of Assyria in its last century. Jonah was sent here, and Nahum foretold its fall, which came in 612 BC.',
+    refs: [ref('Jonah 1:2', 'Jonah', 1, 2), ref('Nahum 1:1', 'Nah', 1, 1)],
+    rule: {
+      b700: ['assyria', 'Assyria (the capital under Sennacherib)'],
+      b580: ['babylon', 'Babylon (Nineveh fell in 612 BC and lay in ruins)'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms'],
+      a30: ['parthia', 'Parthia'],
+    },
+  },
+  {
+    id: 'persia', name: 'Persia (Persepolis)', modern: 'near Shiraz, Iran', lat: 29.93, lon: 52.89,
+    aliases: ['Persia'],
+    note: 'The Persian heartland. Persepolis was a ceremonial capital built by Darius and is not named in the Bible. The Bible\u2019s Persia is the empire that took Babylon in 539 BC.',
+    refs: [ref('Daniel 8:20', 'Dan', 8, 20), ref('Daniel 10:1', 'Dan', 10, 1), ref('Ezra 1:1', 'Ezra', 1, 1)],
+    rule: {
+      b700: ['other', 'Persians (a small people, not yet an empire)'],
+      b580: ['media', 'Persians (under the Medes)'],
+      b500: ['persia', 'Persia (the empire\u2019s heartland)'],
+      b300: ['greek', 'Greek kingdoms (Alexander burned Persepolis in 330 BC)'],
+      a30: ['parthia', 'Parthia'],
+    },
+  },
+  {
+    id: 'ecbatana', name: 'Ecbatana (Media)', modern: 'Hamadan, Iran', lat: 34.8, lon: 48.51,
+    aliases: ['Ecbatana', 'Achmetha', 'Media', 'Mede', 'Medes'],
+    note: 'The capital of Media. Daniel 8:20 names \u201cMedia and Persia\u201d as the ram. Ezra 6:2 records Cyrus\u2019s decree here.',
+    refs: [ref('Ezra 6:2', 'Ezra', 6, 2), ref('Daniel 5:31', 'Dan', 5, 31), ref('Daniel 8:20', 'Dan', 8, 20)],
+    rule: {
+      b700: ['media', 'Medes (a new kingdom, rising)'],
+      b580: ['media', 'Medes (allied with Babylon after Assyria fell)'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms (the Seleucids)'],
+      a30: ['parthia', 'Parthia'],
+    },
+  },
+  {
+    id: 'egypt', name: 'Egypt (Memphis)', modern: 'near Cairo, Egypt', lat: 29.85, lon: 31.25,
+    aliases: ['Egypt', 'Egyptian', 'Egyptians', 'Memphis', 'Noph'],
+    note: 'Memphis was the old capital, where the Nile divides into the delta. Israel was in Egypt from Joseph to the Exodus.',
+    refs: [ref('Genesis 41:41', 'Gen', 41, 41), ref('Exodus 12:31', 'Exod', 12, 31), ref('Hosea 11:1', 'Hos', 11, 1)],
+    rule: {
+      b700: ['egypt', 'Egypt (ruled by Kushite pharaohs)'],
+      b580: ['egypt', 'Egypt'],
+      b500: ['persia', 'Persia (it conquered Egypt in 525 BC)'],
+      b300: ['greek', 'Greek kingdoms (Ptolemy I, from Alexandria)'],
+      a30: ['rome', 'Rome (a province)'],
+    },
+  },
+  {
+    id: 'sinai', name: 'Mount Sinai (disputed)', modern: 'Jebel Musa, southern Sinai (the traditional site)', lat: 28.54, lon: 33.97,
+    disputed: true, aliases: ['Sinai', 'Horeb'],
+    note: 'The Bible does not say where Sinai is, so the site is debated. Jebel Musa has been the traditional site since early Christian times, and other places have been proposed, including in Arabia.',
+    refs: [ref('Exodus 19:1', 'Exod', 19, 1), ref('Galatians 4:25', 'Gal', 4, 25)],
+    rule: {},
+  },
+  {
+    id: 'tyre', name: 'Tyre', modern: 'Sour, Lebanon', lat: 33.27, lon: 35.2,
+    aliases: ['Tyre'],
+    note: 'A Phoenician port, built partly on an island. Ezekiel 26 foretold its fall.',
+    refs: [ref('Ezekiel 26:1', 'Ezek', 26, 1), ref('1 Kings 5:1', '1Kgs', 5, 1)],
+    rule: {
+      b700: ['assyria', 'Phoenician city (it paid tribute to Assyria)'],
+      b580: ['babylon', 'Phoenician city (Nebuchadnezzar besieged it for years)'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms (Alexander took it in 332 BC after a seven-month siege)'],
+      a30: ['rome', 'Rome'],
+    },
+  },
+  {
+    id: 'damascus', name: 'Damascus', modern: 'Damascus, Syria', lat: 33.51, lon: 36.29,
+    aliases: ['Damascus', 'Aram'],
+    note: 'The chief city of Aram (Syria). Paul was struck down on the road to Damascus.',
+    refs: [ref('2 Kings 16:9', '2Kgs', 16, 9), ref('Acts 9:3', 'Acts', 9, 3)],
+    rule: {
+      b700: ['assyria', 'Assyria (it took the city in 732 BC)'],
+      b580: ['babylon', 'Babylon'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms'],
+      a30: ['rome', 'Rome (the province of Syria)'],
+    },
+  },
+  {
+    id: 'samaria', name: 'Samaria', modern: 'Sebastia, West Bank', lat: 32.28, lon: 35.19,
+    aliases: ['Samaria'],
+    note: 'The capital of the northern kingdom of Israel. Assyria took it in 722 BC and carried the people into exile.',
+    refs: [ref('1 Kings 16:24', '1Kgs', 16, 24), ref('2 Kings 17:5', '2Kgs', 17, 5)],
+    rule: {
+      b700: ['assyria', 'Assyria (it fell in 722 BC)'],
+      b580: ['babylon', 'Babylon'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms'],
+      a30: ['rome', 'Rome (Herod rebuilt it as Sebaste)'],
+    },
+  },
+  {
+    id: 'haran', name: 'Haran', modern: 'Harran, Turkey', lat: 36.86, lon: 39.03,
+    aliases: ['Haran'],
+    note: 'Where Terah\u2019s family stopped on the way from Ur. Abram left from here for Canaan.',
+    refs: [ref('Genesis 11:31', 'Gen', 11, 31), ref('Genesis 12:4', 'Gen', 12, 4)],
+    rule: {
+      b700: ['assyria', 'Assyria'],
+      b580: ['babylon', 'Babylon'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms (the Seleucids)'],
+      a30: ['parthia', 'Parthia (a border kingdom, Osroene)'],
+    },
+  },
+  {
+    id: 'ur', name: 'Ur of the Chaldeans', modern: 'Tell el-Muqayyar, southern Iraq', lat: 30.96, lon: 46.1,
+    aliases: ['Ur'],
+    note: 'Abraham\u2019s home city. It stood near the Euphrates, which has since moved.',
+    refs: [ref('Genesis 11:28', 'Gen', 11, 28), ref('Genesis 15:7', 'Gen', 15, 7)],
+    rule: {
+      b700: ['assyria', 'Assyria (Babylonia was ruled from Nineveh on and off)'],
+      b580: ['babylon', 'Babylon'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms'],
+      a30: ['parthia', 'Parthia'],
+    },
+  },
+  {
+    id: 'athens', name: 'Greece (Athens)', modern: 'Athens, Greece', lat: 37.98, lon: 23.73,
+    aliases: ['Greece', 'Javan', 'Athens'],
+    note: 'Daniel\u2019s goat is \u201cthe king of Greece\u201d (8:21). The Hebrew name for Greece is Javan.',
+    refs: [ref('Daniel 8:21', 'Dan', 8, 21), ref('Daniel 10:20', 'Dan', 10, 20), ref('Acts 17:22', 'Acts', 17, 22)],
+    rule: {
+      b700: ['other', 'Greek city-states'],
+      b580: ['other', 'Greek city-states'],
+      b500: ['other', 'Greek city-states (they fought Persia in 490 and 480 BC)'],
+      b300: ['greek', 'Macedon and the successors of Alexander'],
+      a30: ['rome', 'Rome (the province of Achaia)'],
+    },
+  },
+  {
+    id: 'antioch', name: 'Antioch in Syria', modern: 'Antakya, Turkey', lat: 36.2, lon: 36.16,
+    aliases: ['Antioch'],
+    from: -300,
+    note: 'Founded about 300 BC by Seleucus I, and the Seleucid capital that Antiochus IV ruled from. Believers were first called Christians here.',
+    refs: [ref('Acts 11:26', 'Acts', 11, 26), ref('Acts 13:1', 'Acts', 13, 1)],
+    rule: {
+      b300: ['greek', 'Greek kingdoms (founded by Seleucus I)'],
+      a30: ['rome', 'Rome (the capital of the province of Syria)'],
+    },
+  },
+]
+
+export const placeById = (id: string) => PLACES.find((p) => p.id === id)
+
+const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const MATCHERS = PLACES.map((p) => ({ id: p.id, re: new RegExp('\\b(' + p.aliases.map(esc).join('|') + ')\\b') }))
+
+/** The places on the map that a chart row names in its title, location or note. */
+export function placesIn(...texts: (string | undefined)[]): string[] {
+  const t = texts.filter(Boolean).join(' ')
+  return MATCHERS.filter((m) => m.re.test(t)).map((m) => m.id)
+}

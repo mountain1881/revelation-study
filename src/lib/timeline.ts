@@ -2700,9 +2700,9 @@ const danp: Chart = {
       start: -551,
       dates: "about 551 BC (third year of Belshazzar)",
       uncertain: true,
-      where: "Daniel 8:1",
-      note: "Daniel sees a ram with two horns and a goat with one great horn. The date depends on when Belshazzar's co-rule began.",
-      refs: [r("Daniel 8:1", 'Dan', 8, 1)],
+      where: "Daniel 8:1\u20132",
+      note: "Daniel sees a ram with two horns and a goat with one great horn. He was \u201cin Susa the citadel, which is in the province of Elam\u201d (8:2), a royal city about 220 miles east of Babylon, in what is now southwestern Iran. The date depends on when Belshazzar's co-rule began.",
+      refs: [r("Daniel 8:1", 'Dan', 8, 1), r("Daniel 8:2", 'Dan', 8, 2)],
     },
     {
       id: 'p8-ram',

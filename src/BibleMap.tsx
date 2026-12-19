@@ -1,0 +1,156 @@
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { store } from './lib/store'
+import { LAND, LAKES, RIVERS } from './lib/mapGeo'
+import { PLACES, SNAPS, EMPIRES, MAP_W, MAP_H, project, type SnapKey, type Place } from './lib/places'
+
+// Where each name sits next to its dot: [dx, dy, anchor]. Close places keep their names apart.
+const LABEL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
+  jerusalem: [9, 16, 'start'],
+  samaria: [-9, 2, 'end'],
+  tyre: [-9, 4, 'end'],
+  damascus: [9, 4, 'start'],
+  babylon: [9, 18, 'start'],
+  susa: [9, 4, 'start'],
+  ur: [9, 4, 'start'],
+  persia: [9, 4, 'start'],
+  ecbatana: [9, 4, 'start'],
+  nineveh: [-9, 4, 'end'],
+  haran: [-9, 4, 'end'],
+  antioch: [-9, 16, 'end'],
+  egypt: [9, 4, 'start'],
+  sinai: [9, 4, 'start'],
+  athens: [9, 4, 'start'],
+}
+const SEAS: { text: string; lat: number; lon: number; rot?: number }[] = [
+  { text: 'Great Sea (Mediterranean)', lat: 34.4, lon: 28.5 },
+  { text: 'Red Sea', lat: 25.2, lon: 36.3, rot: 52 },
+  { text: 'Persian Gulf', lat: 27.6, lon: 51.5, rot: 28 },
+  { text: 'Black Sea', lat: 42, lon: 34 },
+  { text: 'Caspian Sea', lat: 40.8, lon: 51.4 },
+]
+
+export default function BibleMap({ go, focus }: { go: (h: string) => void; focus: string[] }) {
+  const [snap, setSnap] = useState<SnapKey>(() => store.get<SnapKey>('rs-map-snap', 'b580'))
+  const [zoom, setZoom] = useState<number>(() => store.get<number>('rs-map-zoom', 1))
+  const [sel, setSel] = useState<string | null>(focus[0] ?? null)
+  const box = useRef<HTMLDivElement>(null)
+  const snapDef = SNAPS.find((s) => s.key === snap)!
+  const picked = PLACES.find((p) => p.id === sel) ?? null
+
+  const changeSnap = (k: SnapKey) => { setSnap(k); store.set('rs-map-snap', k) }
+  const changeZoom = (z: number) => {
+    const next = Math.min(3, Math.max(1, z))
+    setZoom(next)
+    store.set('rs-map-zoom', next)
+  }
+
+  // Bring the first place you came for into the middle of the view.
+  useEffect(() => {
+    const p = PLACES.find((q) => q.id === focus[0])
+    const el = box.current
+    if (!p || !el) return
+    const [x, y] = project(p.lat, p.lon)
+    const sx = el.scrollWidth / MAP_W
+    el.scrollTo({ left: Math.max(0, x * sx - el.clientWidth / 2), top: Math.max(0, y * sx - el.clientHeight / 2) })
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [focus.join(',')])
+
+  const used = useMemo(() => {
+    const seen = new Set<string>()
+    for (const p of PLACES) {
+      if (p.from !== undefined && p.from > snapDef.year) continue
+      seen.add(p.rule[snap]?.[0] ?? 'other')
+    }
+    return [...seen] as (keyof typeof EMPIRES)[]
+  }, [snap, snapDef.year])
+
+  const back = () => (window.history.length > 1 ? window.history.back() : go(store.get<string>('rs-last', '') || '#Rev.1.1'))
+
+  const dot = (p: Place) => {
+    const [x, y] = project(p.lat, p.lon)
+    const early = p.from !== undefined && p.from > snapDef.year
+    const rule = p.rule[snap]
+    const color = EMPIRES[rule?.[0] ?? 'other'].color
+    const hot = focus.includes(p.id)
+    const [dx, dy, anchor] = LABEL[p.id] ?? [9, 4, 'start']
+    return (
+      <g
+        key={p.id}
+        className={`bm-place${sel === p.id ? ' on' : ''}${hot ? ' hot' : ''}${early ? ' early' : ''}`}
+        transform={`translate(${x} ${y})`}
+        onClick={() => setSel(sel === p.id ? null : p.id)}
+        tabIndex={0}
+        role="button"
+        aria-label={`${p.name}: ${rule?.[1] ?? 'no ruler listed'}`}
+        onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === p.id ? null : p.id) } }}
+      >
+        <circle r="16" fill="transparent" />
+        {hot && <circle r="13" className="bm-ring" />}
+        <circle r="6.5" fill={p.disputed ? 'var(--paper)' : color} stroke={p.disputed ? color : 'var(--paper)'} strokeWidth="2.2" strokeDasharray={p.disputed ? '3 2' : undefined} />
+        <text x={dx} y={dy} textAnchor={anchor} className="bm-name">{p.name}</text>
+      </g>
+    )
+  }
+
+  return (
+    <div className="wc bm">
+      <div className="wc-bar">
+        <a className="wc-back" href="#chart" onClick={(e) => { e.preventDefault(); back() }}>← Back</a>
+        <h1>Bible lands</h1>
+        <div className="wc-zoom">
+          <button onClick={() => changeZoom(zoom / 1.4)} aria-label="Zoom out">−</button>
+          <button onClick={() => changeZoom(zoom * 1.4)} aria-label="Zoom in">+</button>
+        </div>
+        <label className="bm-snap">
+          Who ruled it:
+          <select value={snap} onChange={(e) => changeSnap(e.target.value as SnapKey)} aria-label="Pick a time">
+            {SNAPS.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
+          </select>
+        </label>
+        <div className="bm-legend" aria-label="Colours">
+          {used.map((k) => <span key={k}><i style={{ background: EMPIRES[k].color }} />{EMPIRES[k].label}</span>)}
+        </div>
+      </div>
+      <div className="bm-scroll" ref={box}>
+        <svg className="bm-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} style={{ width: `${zoom * 100}%`, minWidth: `${zoom * 720}px` }} role="img" aria-label="Map of the Bible lands from Greece to Persia and from Egypt to the Black Sea">
+          <rect width={MAP_W} height={MAP_H} className="bm-sea" />
+          <path d={LAND} className="bm-land" fillRule="evenodd" />
+          <path d={LAKES} className="bm-lake" fillRule="evenodd" />
+          {RIVERS.map((r) => <path key={r.name} d={r.d} className="bm-river" />)}
+          {SEAS.map((s) => {
+            const [x, y] = project(s.lat, s.lon)
+            return <text key={s.text} x={x} y={y} className="bm-seaname" textAnchor="middle" transform={s.rot ? `rotate(${s.rot} ${x} ${y})` : undefined}>{s.text}</text>
+          })}
+          {PLACES.map(dot)}
+        </svg>
+      </div>
+      <div className="bm-panel">
+        {picked ? (
+          <>
+            <button className="wc-x" aria-label="Close" onClick={() => setSel(null)}>✕</button>
+            <h2>{picked.name}</h2>
+            <p className="wc-dates">Today: {picked.modern}</p>
+            <p>{picked.note}</p>
+            {!picked.rule[snap] && (
+              <p className="bm-rule"><b>{snapDef.label}:</b> {picked.from !== undefined && picked.from > snapDef.year ? 'not yet built' : 'no ruler listed'}</p>
+            )}
+            {Object.keys(picked.rule).length > 0 && (
+              <ul className="bm-times">
+                {SNAPS.filter((s) => picked.rule[s.key]).map((s) => (
+                  <li key={s.key} className={s.key === snap ? 'on' : ''}><i style={{ background: EMPIRES[picked.rule[s.key]![0]].color }} />{s.label}: {picked.rule[s.key]![1]}</li>
+                ))}
+              </ul>
+            )}
+            <p className="tl-refs">
+              {picked.refs.map((ref) => (
+                <a key={ref.hash} href={ref.hash} onClick={(ev) => { ev.preventDefault(); go(ref.hash) }}>{ref.label}</a>
+              ))}
+            </p>
+          </>
+        ) : (
+          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed.</p>
+        )}
+      </div>
+    </div>
+  )
+}

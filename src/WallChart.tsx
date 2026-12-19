@@ -3,6 +3,7 @@ import { store } from './lib/store'
 import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, r, type Chart, type TimelineEntry } from './lib/timeline'
 import { useLists } from './listsStore'
 import WallNotes from './WallNotes'
+import { placesIn } from './lib/places'
 
 // A full-page wall chart: every chart on one canvas, scrolled sideways through time.
 // It reads the same data as the Timeline box, so the two never disagree.
@@ -521,6 +522,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </button>
         <select className="wc-pagesel" value={page} aria-label="Switch to another chart" onChange={(e) => go('#' + e.target.value)}>
           {PAGE_LIST.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
+          <option value="map">Map</option>
         </select>
         {CHARTS.length > 1 && <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
           {CHARTS.filter((c) => single || !hidden.includes(c.id)).map((c) => (
@@ -648,6 +650,10 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
           <h2 className="wc-detail-head" onPointerDown={startDetailDrag} onPointerMove={moveDetailDrag} onPointerUp={() => { detailGrab.current = null }} onPointerCancel={() => { detailGrab.current = null }}>{open.name}</h2>
           <p className="wc-dates">{open.where ? `${open.where} · ${open.dates}` : open.dates}</p>
           <p>{open.note}</p>
+          {(() => {
+            const ids = placesIn(open.name, open.where, open.note)
+            return ids.length > 0 && <button className="wc-addnote" onClick={() => go('#map/' + ids.join(','))}>Show on map</button>
+          })()}
           <button className="wc-addnote" aria-pressed={lit(open)} onClick={() => toggleMark(open)}>
             {lit(open) ? '★ Highlighted (tap to remove)' : '☆ Highlight'}
           </button>

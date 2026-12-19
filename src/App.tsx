@@ -3,6 +3,7 @@ import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
 import WallChart, { resetWallView } from './WallChart'
+import BibleMap from './BibleMap'
 import { chartForBook, nameTarget, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, type Target } from './lib/timeline'
 import { AddToList, ListsPanel } from './Lists'
 import { OriginalVerse } from './Original'
@@ -35,7 +36,7 @@ function useHash(): [string, (h: string) => void] {
     if (last) window.history.replaceState(null, '', last)
     return last
   })
-  useEffect(() => { if (hash && hash !== '#chart' && hash !== '#prophecy' && hash !== '#writing' && hash !== '#laws' && hash !== '#sacrifice' && hash !== '#feasts') store.set('rs-last', hash) }, [hash])
+  useEffect(() => { if (hash && hash !== '#chart' && hash !== '#prophecy' && hash !== '#writing' && hash !== '#laws' && !hash.startsWith('#map') && hash !== '#sacrifice' && hash !== '#feasts') store.set('rs-last', hash) }, [hash])
   useEffect(() => {
     const on = () => setHash(window.location.hash)
     window.addEventListener('hashchange', on)
@@ -65,6 +66,7 @@ export default function App() {
   if (hash === '#sacrifice') return <WallChart key="sacrifice" go={go} page="sacrifice" />
   if (hash === '#writing') return <WallChart key="writing" go={go} page="writing" />
   if (hash === '#laws') return <WallChart key="laws" go={go} page="laws" />
+  if (hash === '#map' || hash.startsWith('#map/')) return <BibleMap key="map" go={go} focus={(hash.split('/')[1] ?? '').split(',').filter(Boolean)} />
   if (error) return <p className="status">Could not load the Bible data: {error}</p>
   if (!data) return <p className="status">Loading the Bible…</p>
   return <Reader data={data} hash={hash} go={go} />
@@ -324,6 +326,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                 <button role="menuitem" onClick={() => showChart('fe')}>Feasts</button>
                 <button role="menuitem" onClick={() => showChart('wr')}>Writing</button>
                 <button role="menuitem" onClick={() => showChart('la')}>Laws</button>
+                <button role="menuitem" onClick={() => { setMenuOpen(false); go('#map') }}>Map</button>
               </div>
             )}
             {tlOpen && (

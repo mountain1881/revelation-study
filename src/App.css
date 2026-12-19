@@ -803,3 +803,30 @@ button.tl-row:hover { background: var(--accent-soft); }
   color: var(--ink); cursor: pointer; font: inherit; font-size: .9rem;
 }
 .charts-menu button:hover { background: var(--accent-soft); }
+
+/* Bible lands map */
+.bm-snap { display: flex; align-items: center; gap: .35rem; }
+.bm-snap select { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .2rem .4rem; color: var(--ink); font: inherit; }
+.bm-legend { display: flex; flex-wrap: wrap; gap: .2rem .8rem; font-size: .76rem; color: var(--muted); }
+.bm-legend span, .bm-rule, .bm-times li { display: flex; align-items: baseline; gap: .35rem; }
+.bm-legend i, .bm-rule i, .bm-times i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
+.bm-scroll { flex: 1; overflow: auto; background: #cfe0ea; min-height: 0; }
+.bm-svg { display: block; }
+.bm-sea { fill: #cfe0ea; }
+.bm-land { fill: #f1ead6; stroke: #b9ad8a; stroke-width: 1.2; }
+.bm-lake { fill: #cfe0ea; stroke: #9fb8c6; stroke-width: 1; }
+.bm-river { fill: none; stroke: #8fb2c8; stroke-width: 2.2; stroke-linejoin: round; }
+.bm-seaname { font: italic 15px Georgia, serif; fill: #6d8fa3; pointer-events: none; }
+.bm-name { font: 600 15px system-ui, sans-serif; fill: #2a2418; paint-order: stroke; stroke: #f1ead6; stroke-width: 3.5px; stroke-linejoin: round; pointer-events: none; }
+.bm-place { cursor: pointer; outline: none; }
+.bm-place:hover .bm-name, .bm-place.on .bm-name, .bm-place:focus-visible .bm-name { fill: #7b1d1d; }
+.bm-place.early { opacity: .35; }
+.bm-ring { fill: none; stroke: #c9a227; stroke-width: 3; }
+.bm-place.on circle:nth-of-type(2) { stroke: #7b1d1d; }
+.bm-panel { position: relative; padding: .6rem 1rem .8rem; border-top: 1px solid var(--line); max-height: 38vh; overflow-y: auto; font-size: .85rem; }
+.bm-panel h2 { margin: 0 2rem .1rem 0; font-size: 1rem; }
+.bm-panel p { margin: .25rem 0; }
+.bm-hint { color: var(--muted); }
+.bm-times { list-style: none; margin: .3rem 0; padding: 0; color: var(--muted); font-size: .8rem; }
+.bm-times li.on { color: var(--ink); font-weight: 600; }
+@media print { .bm .bm-panel { display: none; } }
