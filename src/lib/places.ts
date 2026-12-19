@@ -9,8 +9,10 @@ const K = 40
 const C = Math.cos((32 * Math.PI) / 180)
 export const project = (lat: number, lon: number): [number, number] => [(lon - W) * C * K, (N - lat) * K]
 
-export type Emp = 'sumer' | 'hittite' | 'judah' | 'assyria' | 'babylon' | 'persia' | 'greek' | 'rome' | 'parthia' | 'egypt' | 'media' | 'elam' | 'other'
+export type Emp = 'ottoman' | 'modern' | 'sumer' | 'hittite' | 'judah' | 'assyria' | 'babylon' | 'persia' | 'greek' | 'rome' | 'parthia' | 'egypt' | 'media' | 'elam' | 'other'
 export const EMPIRES: Record<Emp, { label: string; color: string }> = {
+  ottoman: { label: 'Ottoman Empire', color: '#5b7f3a' },
+  modern: { label: 'Today\u2019s country', color: '#4d5f70' },
   sumer: { label: 'Sumer and Ur', color: '#8b6d2f' },
   hittite: { label: 'Hittites', color: '#3f7f8c' },
   judah: { label: 'Judah', color: '#222222' },
@@ -33,6 +35,9 @@ export const SNAPS = [
   { key: 'b500', label: 'about 500 BC', year: -500 },
   { key: 'b300', label: 'about 300 BC', year: -300 },
   { key: 'a30', label: 'about AD 30', year: 30 },
+  { key: 'a135', label: 'about AD 135', year: 135 },
+  { key: 'a1900', label: 'about AD 1900', year: 1900 },
+  { key: 'now', label: 'today', year: 2026 },
 ] as const
 export type SnapKey = (typeof SNAPS)[number]['key']
 
@@ -58,7 +63,7 @@ export const PLACES: Place[] = [
   {
     id: 'jerusalem', name: 'Jerusalem', modern: 'Jerusalem, Israel', lat: 31.78, lon: 35.23,
     aliases: ['Jerusalem', 'Zion', 'Moriah'],
-    note: 'The temple stood on Mount Moriah, just north of the old City of David. The first temple, the second temple and Herod\u2019s temple were all on the same site.',
+    note: 'The temple stood on Mount Moriah, just north of the old City of David. The first temple, the second temple and Herod\u2019s temple were all on the same site. The temple was destroyed in AD 70. Jews lived in Jerusalem only in small numbers for most of the next 1,800 years, and there was no Jewish state there until Israel was declared in 1948. The rows below show who held the city at each time.',
     refs: [ref('2 Samuel 24:18', '2Sam', 24, 18), ref('2 Chronicles 3:1', '2Chr', 3, 1), ref('Daniel 6:10', 'Dan', 6, 10)],
     rule: {
       b700: ['judah', 'Kingdom of Judah (it paid tribute to Assyria)'],
@@ -66,6 +71,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia (the second temple was finished in 515 BC)'],
       b300: ['greek', 'Greek kingdoms (the Ptolemies of Egypt took it about 301 BC)'],
       a30: ['rome', 'Rome (the province of Judea)'],
+      a135: ['rome', 'Rome (Hadrian rebuilt it as Aelia Capitolina after the Bar Kokhba revolt and barred Jews from the city)'],
+      a1900: ['ottoman', 'Ottoman Empire (Turkish rule since 1517; Muslims, Jews and Christians lived there)'],
+      now: ['modern', 'Israel (declared in 1948; the final status of the city is disputed)'],
     },
   },
   {
@@ -79,6 +87,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms (Alexander died here in 323 BC; then the Seleucids)'],
       a30: ['parthia', 'Parthia (the city was mostly deserted)'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['ottoman', 'Ottoman Empire (German excavations of the ruins began in 1899)'],
+      now: ['modern', 'Iraq'],
     },
   },
   {
@@ -92,6 +103,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia (a royal city of the Persian kings)'],
       b300: ['greek', 'Greek kingdoms (the Seleucids)'],
       a30: ['parthia', 'Parthia'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['persia', 'Qajar Persia (French excavations began in 1884)'],
+      now: ['modern', 'Iran'],
     },
   },
   {
@@ -105,6 +119,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms'],
       a30: ['parthia', 'Parthia'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['ottoman', 'Ottoman Empire (the city of Mosul faces the ruins)'],
+      now: ['modern', 'Iraq'],
     },
   },
   {
@@ -118,6 +135,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia (the empire\u2019s heartland)'],
       b300: ['greek', 'Greek kingdoms (Alexander burned Persepolis in 330 BC)'],
       a30: ['parthia', 'Parthia'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['persia', 'Qajar Persia (Iran)'],
+      now: ['modern', 'Iran'],
     },
   },
   {
@@ -131,6 +151,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms (the Seleucids)'],
       a30: ['parthia', 'Parthia'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['persia', 'Qajar Persia (Iran)'],
+      now: ['modern', 'Iran'],
     },
   },
   {
@@ -144,6 +167,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia (it conquered Egypt in 525 BC)'],
       b300: ['greek', 'Greek kingdoms (Ptolemy I, from Alexandria)'],
       a30: ['rome', 'Rome (a province)'],
+      a135: ['rome', 'Rome (a province)'],
+      a1900: ['other', 'Ottoman in name, but Britain had held it since 1882'],
+      now: ['modern', 'Egypt'],
     },
   },
   {
@@ -164,6 +190,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms (Alexander took it in 332 BC after a seven-month siege)'],
       a30: ['rome', 'Rome'],
+      a135: ['rome', 'Rome'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Lebanon'],
     },
   },
   {
@@ -177,6 +206,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms'],
       a30: ['rome', 'Rome (the province of Syria)'],
+      a135: ['rome', 'Rome (the province of Syria)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Syria'],
     },
   },
   {
@@ -190,6 +222,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms'],
       a30: ['rome', 'Rome (Herod rebuilt it as Sebaste)'],
+      a135: ['rome', 'Rome'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'West Bank'],
     },
   },
   {
@@ -203,6 +238,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms (the Seleucids)'],
       a30: ['parthia', 'Parthia (a border kingdom, Osroene)'],
+      a135: ['other', 'A border kingdom (Osroene) between Rome and Parthia'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
     },
   },
   {
@@ -216,6 +254,9 @@ export const PLACES: Place[] = [
       b500: ['persia', 'Persia'],
       b300: ['greek', 'Greek kingdoms'],
       a30: ['parthia', 'Parthia'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Iraq'],
     },
   },
   {
@@ -229,6 +270,9 @@ export const PLACES: Place[] = [
       b500: ['other', 'Greek city-states (they fought Persia in 490 and 480 BC)'],
       b300: ['greek', 'Macedon and the successors of Alexander'],
       a30: ['rome', 'Rome (the province of Achaia)'],
+      a135: ['rome', 'Rome (the province of Achaia)'],
+      a1900: ['other', 'Kingdom of Greece (independent since 1830)'],
+      now: ['modern', 'Greece'],
     },
   },
   {
@@ -240,6 +284,9 @@ export const PLACES: Place[] = [
     rule: {
       b300: ['greek', 'Greek kingdoms (founded by Seleucus I)'],
       a30: ['rome', 'Rome (the capital of the province of Syria)'],
+      a135: ['rome', 'Rome (the capital of the province of Syria)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey (Antakya)'],
     },
   },
 ]

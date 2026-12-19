@@ -89,8 +89,8 @@ const ISRAEL_LINE: IsraelMark[] = [
     note: 'The Bible gives no date for Noah or the flood. His father named him Noah and said, \u201cThis one will comfort us in our work\u201d (Genesis 5:29). Christians read the ark and the rest it brought as a picture of Christ.',
     refs: [r('Genesis 5:29', 'Gen', 5, 29), r('Genesis 6:18', 'Gen', 6, 18), r('1 Peter 3:20', '1Pet', 3, 20)] }),
   il({ id: 'il-abraham', y: -2000, label: 'Abraham', below: true, name: 'Abraham', dates: 'about 2000 BC (very approximate)', where: 'Genesis 12:1\u20133; 17:5',
-    note: 'God calls Abraham out of Ur and Haran and promises that all the families of the earth will be blessed through him. Christians read that blessing as fulfilled in Christ and in the many nations of believers (Galatians 3:29). The first piece of the land that Abraham owned was a burial place for Sarah: he weighed out \u201cfour hundred shekels of silver\u201d for the field and cave of Machpelah (Genesis 23:16\u201320).',
-    refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 17:5', 'Gen', 17, 5), r('Genesis 23:16', 'Gen', 23, 16), r('Galatians 3:29', 'Gal', 3, 29)] }),
+    note: 'God calls Abraham out of Ur and Haran and promises that all the families of the earth will be blessed through him. Christians read that blessing as fulfilled in Christ and in the many nations of believers (Galatians 3:29). This line follows the nation\u2019s story, and the gold dots follow the promise. The Bible keeps the two apart: \u201cthey are not all Israel that are of Israel\u201d (Romans 9:6), and believers from the nations are grafted into the same tree (11:17), yet God has not rejected his people (11:1). The first piece of the land that Abraham owned was a burial place for Sarah: he weighed out \u201cfour hundred shekels of silver\u201d for the field and cave of Machpelah (Genesis 23:16\u201320).',
+    refs: [r('Genesis 12:1', 'Gen', 12, 1), r('Genesis 17:5', 'Gen', 17, 5), r('Genesis 23:16', 'Gen', 23, 16), r('Galatians 3:29', 'Gal', 3, 29), r('Romans 9:6', 'Rom', 9, 6), r('Romans 11:1', 'Rom', 11, 1)] }),
   il({ id: 'il-melchizedek', y: -1975, label: 'Melchizedek', key: true, name: 'Melchizedek', dates: 'in Abraham\u2019s time', where: 'Genesis 14:18\u201320',
     note: 'The king of Salem and priest of God Most High, who blesses Abraham. Psalm 110:4 promises a priest \u201cforever in the order of Melchizedek,\u201d and Hebrews 7 reads that priest as Jesus.',
     refs: [r('Genesis 14:18', 'Gen', 14, 18), r('Psalm 110:4', 'Ps', 110, 4), r('Hebrews 7:1', 'Heb', 7, 1)] }),
@@ -573,8 +573,8 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </div>
         {page === 'chart' && <span className="wc-legend"><i className="shared-key" /> pale start = ruled jointly with the king before</span>}
         {page === 'chart' && (
-          <button className="wc-print" aria-pressed={israelOn} title="Two lines that stay in view as you scroll: Israel and the promised line, and the empires around Israel" onClick={() => { setIsraelOn(!israelOn); store.set('rs-wc-israel', !israelOn) }}>
-            {israelOn ? 'Hide Israel lines' : 'Israel lines'}
+          <button className="wc-print" aria-pressed={israelOn} title="Two lines that stay in view as you scroll: the story of Israel with the line of the promise in gold, and the empires around Israel" onClick={() => { setIsraelOn(!israelOn); store.set('rs-wc-israel', !israelOn) }}>
+            {israelOn ? 'Hide Israel and promise' : 'Israel and promise'}
           </button>
         )}
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
