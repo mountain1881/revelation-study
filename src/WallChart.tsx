@@ -682,6 +682,9 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
                                 className={`wc-fill tl-bar lane-${e.lane}${e.end || chart.marks === 'lines' ? '' : ' dot'}${e.uncertain ? (chart.marks === 'lines' ? ' dashed' : ' uncertain') : ''}`}
                                 style={{ width: e.end ? w : chart.marks === 'lines' ? SHORT : 8 }}
                               >
+                                {e.coversFrom ? (
+                                  <i className={`wc-covers tl-bar lane-${e.lane}`} style={{ width: (e.start - e.coversFrom) * ppy, left: -(e.start - e.coversFrom) * ppy }} />
+                                ) : null}
                                 {e.sharedUntil && e.end ? (
                                   <i className="shared" style={{ width: `${((e.sharedUntil - e.start) / (e.end - e.start)) * 100}%` }} />
                                 ) : null}

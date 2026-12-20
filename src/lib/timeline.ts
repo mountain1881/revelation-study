@@ -18,6 +18,7 @@ export type TimelineEntry = {
   undated?: boolean // shown in order only, with no bar
   where?: string // where to read it in the Bible, shown beside the dates
   key?: boolean // shown highlighted until you turn it off
+  coversFrom?: number // the events told began this year, before the bar starts; drawn as a faint line
   sharedUntil?: number // the first part of the reign, up to this year, was shared with the previous king
 }
 
@@ -2021,9 +2022,10 @@ const otBooks: Chart = {
       name: "Judges, Ruth",
       start: -1050,
       end: -1000,
+      coversFrom: -1380,
       dates: "traditionally about 1050–1000 BC",
       uncertain: true,
-      note: "Judges repeats that \"there was no king in Israel\" (Judges 21:25), which points to the time of the kings. Tradition names Samuel as the author. Ruth is set in the days of the judges, and its closing genealogy reaches David (Ruth 4:17–22), so it was written in or after his time. The bar shows the traditional dating, when the Jebusites still held Jerusalem (Judges 1:21), before David took it. Many critical scholars place the final form of Judges in the exile, about 600 BC.",
+      note: "Judges repeats that \"there was no king in Israel\" (Judges 21:25), which points to the time of the kings. Tradition names Samuel as the author. Ruth is set in the days of the judges, and its closing genealogy reaches David (Ruth 4:17–22), so it was written in or after his time. The bar shows the traditional dating, when the Jebusites still held Jerusalem (Judges 1:21), before David took it. Many critical scholars place the final form of Judges in the exile, about 600 BC. The faint line before the bar shows the years the book tells about, from the end of Joshua, about 1380 BC, to the rise of the kings.",
       refs: [r("Judges 21:25", "Judg", 21, 25), r("Ruth 4:17", "Ruth", 4, 17)],
       books: ["Judg", "Ruth"],
     },

@@ -465,8 +465,9 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-item { position: absolute; height: 28px; display: block; text-align: left; background: none; border: none; padding: 0; cursor: pointer; font: inherit; color: var(--ink); }
 .wc-item:hover .wc-name, .wc-item.open .wc-name { background: var(--focus); }
 .wc-item.open .wc-fill { outline: 2px solid var(--accent); }
-.wc-fill.tl-bar { position: static; display: block; height: 8px; margin-top: 2px; min-width: 6px; }
+.wc-fill.tl-bar { position: relative; display: block; height: 8px; margin-top: 2px; min-width: 6px; }
 .wc-fill.dot { border-radius: 50%; }
+.wc-fill .wc-covers { position: absolute; top: 3px; height: 2px; min-width: 0; opacity: .45; border-radius: 0; }
 .wc-name { display: inline-block; font-size: .72rem; line-height: 1.2; white-space: nowrap; border-radius: 3px; padding: 0 2px; margin-top: 2px; }
 .wc-item.uncertain .wc-name { font-style: italic; }
 .wc-undated { margin: .1rem 0 0; padding: 0 1rem; position: sticky; left: 0; width: max-content; max-width: calc(100vw - 1.2rem); font-size: .72rem; color: var(--muted); }
