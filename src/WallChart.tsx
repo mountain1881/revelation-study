@@ -116,6 +116,19 @@ const ISRAEL_LINE: IsraelMark[] = [
     note: 'Rome burned the temple and the city, and the offerings in Jerusalem stopped. This is a sad day. Jesus wept over the city (Luke 19:41) and said, \u201cThey will not leave in you one stone on another\u201d (19:44). He had told his disciples the same thing about the temple (Matthew 24:2). Josephus dates the fire to the tenth of Av, and Jewish tradition mourns the ninth. The offerings have not been offered since.',
     refs: [r('Luke 19:41', 'Luke', 19, 41), r('Luke 19:44', 'Luke', 19, 44), r('Matthew 24:2', 'Matt', 24, 2), r('Daniel 9:26', 'Dan', 9, 26)] }),
 ]
+// How long each temple stood, and the seventy years between them. Each is a labelled stretch of the Israel line.
+const sp = (m: Omit<IsraelMark, 'lane' | 'start'> & { y: number }): IsraelMark => ({ lane: '', ...m, start: m.y })
+const ISRAEL_SPANS: IsraelMark[] = [
+  sp({ id: 'sp-first', y: -959, end: -586, label: 'about 370 years', name: 'The first temple stood about 370 years', dates: 'about 959 to 586 BC: 373 years', where: '1 Kings 8; 2 Kings 25:8\u20139',
+    note: 'From the dedication, about 959 BC, to the burning of the temple in 586 BC is 373 years. Counted from the start of the building in 966 BC it is about 380. These years are worked out from the reigns of the kings, so a year or two either way is possible. God had warned that if Israel did not keep the land\u2019s Sabbaths, the land would lie desolate and \u201cenjoy its Sabbaths\u201d (Leviticus 26:34\u201335). The next span is that rest.',
+    refs: [r('1 Kings 8:2', '1Kgs', 8, 2), r('2 Kings 25:8', '2Kgs', 25, 8), r('Leviticus 26:34', 'Lev', 26, 34)] }),
+  sp({ id: 'sp-exile', y: -586, end: -515, label: '70 years', name: 'The seventy years, and Daniel\u2019s 490', dates: '586 to 515 BC: 71 years, called seventy', where: 'Zechariah 1:12; Jeremiah 29:10; 2 Chronicles 36:21; Daniel 9',
+    note: 'From the burning of the temple in 586 BC to its completion in 515 BC is 71 years, which the Bible calls seventy (Zechariah 1:12; 7:5). Jeremiah\u2019s seventy years are counted a little differently, from about 605 to 538 BC (Jeremiah 25:11; 29:10). 2 Chronicles 36:21 says the land lay desolate until it had enjoyed its Sabbaths, \u201cto fulfill seventy years.\u201d Seventy missed Sabbath years would be 490 years, but the Bible does not state that sum. Daniel was reading Jeremiah\u2019s seventy years when he prayed (Daniel 9:2), and the answer was \u201cseventy weeks,\u201d seventy sevens, or 490 years (9:24). That is a separate count. It starts \u201cfrom the going out of the commandment to restore and build Jerusalem\u201d (9:25), not from the fall of the temple, and Christians read it as leading to Jesus: \u201cthe Anointed One will be cut off\u201d (9:26). Counting 483 years from the decree to Ezra in 457 BC (Ezra 7:12\u201326) ends about AD 27, when Jesus began his ministry. The same passage says the people of the prince to come \u201cwill destroy the city and the sanctuary,\u201d which many read as Rome in AD 70. Others start the count from Nehemiah in 444 BC (Nehemiah 2:1) or from Cyrus in 538 BC (Ezra 1:1\u20132), and reach other end years.',
+    refs: [r('Zechariah 1:12', 'Zech', 1, 12), r('Jeremiah 29:10', 'Jer', 29, 10), r('2 Chronicles 36:21', '2Chr', 36, 21), r('Daniel 9:2', 'Dan', 9, 2), r('Daniel 9:24', 'Dan', 9, 24), r('Ezra 7:12', 'Ezra', 7, 12)] }),
+  sp({ id: 'sp-second', y: -515, end: 70, label: 'about 585 years', name: 'The second temple stood about 585 years', dates: '515 BC to AD 70: 584 years', where: 'Ezra 6:15; John 2:20',
+    note: 'From its completion in March 515 BC to the burning in AD 70 is 584 years, because there is no year 0, so \u201cabout 585.\u201d Herod began to enlarge it about 20 BC, and in Jesus\u2019 day the work had gone on \u201cforty-six years\u201d (John 2:20). From the fall of the first temple to the fall of the second is about 655 years. That is not the 490 of Daniel 9; see the seventy-year span.',
+    refs: [r('Ezra 6:15', 'Ezra', 6, 15), r('John 2:20', 'John', 2, 20), r('Daniel 9:26', 'Dan', 9, 26)] }),
+]
 // A second line under it: the empires that rose and fell around Israel. The dot takes the colour of the empire that took over.
 type EmpireMark = IsraelMark & { emp: Emp }
 const em = (m: Omit<EmpireMark, 'lane' | 'start'> & { y: number }): EmpireMark => ({ lane: '', ...m, start: m.y })
@@ -547,7 +560,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
 
   const all = CHARTS.flatMap((c) => c.entries)
   const opens = boxes.flatMap((b) => {
-    const e = all.find((x) => x.id === b.id) ?? ISRAEL_LINE.find((x) => x.id === b.id) ?? EMPIRE_LINE.find((x) => x.id === b.id)
+    const e = all.find((x) => x.id === b.id) ?? ISRAEL_LINE.find((x) => x.id === b.id) ?? ISRAEL_SPANS.find((x) => x.id === b.id) ?? EMPIRE_LINE.find((x) => x.id === b.id)
     return e ? [{ e, slot: b.slot }] : []
   })
 
@@ -615,6 +628,19 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
           {showIsrael && (
             <div className="wc-israel" role="group" aria-label="Israel and the promised line" style={{ height: BAND }}>
               <i className="wc-israel-line" style={{ width }} />
+              {ISRAEL_SPANS.map((m) => (
+                <button
+                  key={m.id}
+                  className={`wc-span${isOpen(m.id) ? ' on' : ''}${ppy < 0.5 ? ' compact' : ''}`}
+                  style={{ left: (m.start - MIN_YEAR) * ppy + 9, width: (m.end! - m.start) * ppy - 18 }}
+                  title={`${m.name}, ${m.dates}. Click for more.`}
+                  aria-label={`${m.name}, ${m.dates}`}
+                  onClick={() => toggleOpen(m.id)}
+                >
+                  <i />
+                  <em>{m.label}</em>
+                </button>
+              ))}
               {ISRAEL_LINE.map((m) => (
                 <button
                   key={m.id}

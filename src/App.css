@@ -449,6 +449,12 @@ button.tl-row:hover { background: var(--accent-soft); }
 .wc-im.gold em { color: #7a5f0e; font-weight: 700; }
 .wc-im.start em { transform: none; left: -4px; }
 .wc-im.compact em { display: none; }
+.wc-span { position: absolute; top: 11px; height: 18px; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; }
+.wc-span i { position: absolute; left: 0; right: 0; top: 6px; height: 6px; border-radius: 3px; background: #cdbb85; opacity: .7; }
+.wc-span em { position: absolute; left: 50%; top: 2px; transform: translateX(-50%); font-style: normal; font-size: .6rem; line-height: 14px; color: #7a5f0e; white-space: nowrap; background: var(--paper); padding: 0 .3rem; border-radius: 7px; }
+.wc-span:hover i, .wc-span.on i { opacity: 1; }
+.wc-span:hover em, .wc-span.on em { text-decoration: underline; }
+.wc-span.compact em { display: none; }
 .wc-empires { top: calc(1.6rem + 40px); z-index: 2; }
 .wc-empires .wc-israel-line { top: 16px; background: #c9c3b4; }
 .wc-empires .wc-im b { top: 12px; background: var(--c, var(--ink)); }
