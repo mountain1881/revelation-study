@@ -112,6 +112,17 @@ const exile: Chart = {
       refs: [r('Jeremiah 40:5', 'Jer', 40, 5), r('Haggai 2:23', 'Hag', 2, 23), r('2 Kings 25:27', '2Kgs', 25, 27), r('Matthew 2:2', 'Matt', 2, 2), r('Luke 1:32', 'Luke', 1, 32)],
     },
     {
+      id: 'no-offerings',
+      lane: 'Judah',
+      name: 'No offerings in the temple',
+      start: -586,
+      end: -537,
+      dates: '586 to about 537 BC: about 50 years',
+      uncertain: true,
+      note: 'The temple was burned in 586 BC, and no offerings were made in it for about 50 years. In Babylon there was no temple, and Daniel prayed toward Jerusalem (Daniel 6:10). Even so, eighty men came from Shechem, Shiloh and Samaria soon after the fall with meal offerings and frankincense \u201cto bring them to Yahweh\u2019s house\u201d (Jeremiah 41:5). About 537 BC the altar was set up again and the morning and evening offerings began, before the foundation of the temple was laid (Ezra 3:3\u20136). The temple was finished in 515 BC. The offerings then went on, with one break under Antiochus from 167 to about 164 BC, until Rome burned the temple in AD 70. So the throne stayed empty after 586 BC, but the offerings were restored.',
+      refs: [r('Jeremiah 41:5', 'Jer', 41, 5), r('Daniel 6:10', 'Dan', 6, 10), r('Ezra 3:3', 'Ezra', 3, 3), r('Daniel 9:21', 'Dan', 9, 21)],
+    },
+    {
       id: 'nebuchadnezzar',
       lane: 'Babylon',
       name: 'Nebuchadnezzar II',
