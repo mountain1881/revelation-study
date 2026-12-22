@@ -160,6 +160,15 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     readingRef.current?.scrollTo({ top: 0 })
   }, [a.book, a.chapter, before, after]) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // On phones the whole page scrolls instead, so moving to another chapter has to scroll it back to the top.
+  const lastChapter = useRef(`${a.book}.${a.chapter}`)
+  useEffect(() => {
+    const key = `${a.book}.${a.chapter}`
+    if (key === lastChapter.current) return
+    lastChapter.current = key
+    if (window.matchMedia('(max-width: 860px)').matches) window.scrollTo({ top: 0 })
+  }, [a.book, a.chapter])
+
   // The header and trail stay pinned while you read; the side panel sits just below them.
   const headRef = useRef<HTMLDivElement>(null)
   useEffect(() => {
