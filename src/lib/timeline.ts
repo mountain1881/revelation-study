@@ -101,6 +101,17 @@ const exile: Chart = {
       refs: [r('2 Kings 24:17', '2Kgs', 24, 17), r('Jeremiah 52:1', 'Jer', 52, 1)],
     },
     {
+      id: 'no-king',
+      lane: 'Judah',
+      name: 'No king of David\u2019s line after Zedekiah',
+      start: -586,
+      end: -320,
+      dates: '586 BC onward: governors, then foreign kings, until Herod in 40 BC',
+      uncertain: true,
+      note: 'After Zedekiah no king of David\u2019s line ruled in Judah. Babylon made Gedaliah governor, and he was killed within a few years (Jeremiah 40\u201341). Under Persia the governors were Zerubbabel and Nehemiah. Zerubbabel was Jehoiachin\u2019s grandson (Matthew 1:12), and God told him, \u201cI will\u2026 make you like a signet ring\u201d (Haggai 2:23), but he was never called king. Jehoiachin himself was freed from prison in Babylon about 561 BC (2 Kings 25:27\u201330). Greek kings followed the Persians. The Hasmonean priestly family took the title king in 104 BC, and Rome made Herod the Great king in 40 BC (Matthew 2:1\u20132). The bar is cut off at the right edge of this chart. Christians read Jesus as the promised king of David\u2019s line (Luke 1:32\u201333).',
+      refs: [r('Jeremiah 40:5', 'Jer', 40, 5), r('Haggai 2:23', 'Hag', 2, 23), r('2 Kings 25:27', '2Kgs', 25, 27), r('Matthew 2:2', 'Matt', 2, 2), r('Luke 1:32', 'Luke', 1, 32)],
+    },
+    {
       id: 'nebuchadnezzar',
       lane: 'Babylon',
       name: 'Nebuchadnezzar II',
@@ -1686,7 +1697,7 @@ const kings: Chart = {
       start: -609,
       end: -608.75,
       dates: "about 609 BC (three months)",
-      note: "Josiah's son. Pharaoh Necho removed him after three months and took him to Egypt. The last three kings of Judah are on the Daniel and the exile chart.",
+      note: "Josiah's son. Pharaoh Necho removed him after three months and took him to Egypt. The last three kings of Judah, and the years after them with no king, are on the Daniel and the exile chart.",
       refs: [r("2 Kings 23:31", '2Kgs', 23, 31)],
     },
     {
