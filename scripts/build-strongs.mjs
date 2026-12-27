@@ -91,6 +91,19 @@ const ARAMAIC = {
   DAN: (c, v) => (c === 2 && v >= 5) || (c >= 3 && c <= 7),
   JER: (c, v) => c === 10 && v === 11,
 };
+// The source file does not tag the word "earth" with its Hebrew word: it is left bare, or carries a neighbour's number
+// (in Genesis 1:1 it carries the number for "heavens", and in "dust of the earth" the number for "dust"). So in the
+// Old Testament the English word "earth" is matched by rule to erets (H776), whatever the source says. A few verses
+// use another word and the English still says "earth": adamah (H127, "ground") and aphar (H6083, "dust, soil").
+// They are listed by verse and by which "earth" in the verse it is (1 is the first). This list is the ones that are
+// certain, not every one there is. In the Aramaic parts the source's own tag is kept if it fits, and nothing is added.
+const ADAMAH_EARTH = {
+  'GEN.12.3': [1], 'GEN.28.14': [2], 'EXO.20.24': [1], '2SA.1.2': [1], '2SA.15.32': [1],
+  'AMO.3.2': [1], 'AMO.9.8': [1], 'EZK.38.20': [1, 2], 'ISA.24.21': [1, 2], 'DAN.12.2': [1],
+};
+const APHAR_EARTH = {
+  'GEN.26.15': [1], 'JOB.8.19': [1], 'JOB.19.25': [1], 'JOB.28.2': [1], 'JOB.30.6': [1], 'JOB.38.38': [1], 'ISA.2.19': [1],
+};
 const translit = (e) => e.xlit ?? e.translit ?? '';
 function keep(word, num) {
   const lower = word.toLowerCase().replace(/[’']s$/, '').replace(/[^a-z]/g, '');
@@ -128,13 +141,23 @@ for (let m; (m = bookRe.exec(xml)); ) {
       if (w[1]) {
         items.push({ num: w[1], word: w[2].replace(/&(amp|lt|gt|quot|apos);/g, (e) => ENT[e]).trim() });
       } else if (w[3] && isOT) {
-        for (const g of w[3].matchAll(/\bgods?\b/gi)) items.push({ num: 'H430', word: g[0], plain: true });
+        for (const g of w[3].matchAll(/\b(gods?|earth)\b/gi)) items.push({ num: /^earth$/i.test(g[0]) ? 'H776' : 'H430', word: g[0], plain: true });
       }
     }
+    let earthN = 0;
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
       let num = it.num;
       const word = it.word;
+      if (isOT && /^earth$/i.test(word)) {
+        earthN++;
+        const where = `${m[1]}.${v[2]}.${v[3]}`;
+        if (aramaic) {
+          if (it.plain) continue;
+        } else if (ADAMAH_EARTH[where]?.includes(earthN)) num = 'H127';
+        else if (APHAR_EARTH[where]?.includes(earthN)) num = 'H6083';
+        else num = 'H776';
+      }
       if (isOT && /^god(s|[’']s)?$/i.test(word)) {
         if (aramaic) continue;
         num = word === 'God' && /^Almighty$/.test(items[i + 1]?.word ?? '') ? 'H410' : 'H430';
