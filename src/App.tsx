@@ -624,6 +624,11 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               go={go}
               lists={lists}
               onLookup={lookUp}
+              placeFor={(word, key) => {
+                if (!gaz) return null
+                const h = placeHits(word, key, gaz)
+                return h.length ? () => setPlaceCard({ place: h[0].place, verse: key }) : null
+              }}
             />
           ) : (
             <p className="empty">Select a verse to see its cross-references.</p>
@@ -652,8 +657,10 @@ function Connections({
   go,
   lists,
   onLookup,
+  placeFor,
 }: {
   onLookup: (code: string) => void
+  placeFor: (word: string, key: string) => (() => void) | null
   data: BibleData
   pos: { book: number; chapter: number; verse: number }
   go: (h: string) => void
@@ -676,6 +683,7 @@ function Connections({
         books={books}
         go={go}
         onLookup={onLookup}
+        placeFor={placeFor}
       />
       <AddToList
         api={lists}

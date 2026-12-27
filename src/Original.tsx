@@ -38,6 +38,7 @@ export function OriginalVerse({
   books,
   go,
   onLookup,
+  placeFor,
 }: {
   abbr: string
   chapter: number
@@ -48,6 +49,8 @@ export function OriginalVerse({
   books: Book[]
   go: (hash: string) => void
   onLookup?: (code: string) => void
+  /** If the tapped English word is a place name, gives what opens its place card. */
+  placeFor?: (word: string, key: string) => (() => void) | null
 }) {
   const language = greek ? 'Greek' : 'Hebrew'
   const [tags, setTags] = useState<string[] | null>(null)
@@ -95,6 +98,7 @@ export function OriginalVerse({
 
   const chosen = pick !== null ? found[pick] : null
   const entry = chosen && dict ? dict[chosen.num] : null
+  const openPlace = chosen && placeFor ? placeFor(chosen.word, `${abbr}.${chapter}.${verse}`) : null
 
   return (
     <>
@@ -117,6 +121,7 @@ export function OriginalVerse({
                 >{greek ? 'G' : 'H'}{chosen.num}</button>
               </p>
               <p className="orig-eng">English here: <b>{chosen.word}</b></p>
+              {openPlace && <p className="orig-eng"><button className="orig-num orig-numlink" onClick={openPlace}>Where was {chosen.word}? Show the place and map</button></p>}
               <p className="orig-def">{entry[2]}</p>
               {entry[3] && <p className="orig-kjv">King James renderings: {entry[3].replace(/\.$/, '')}</p>}
               {WORD_NOTES[(greek ? 'G' : 'H') + chosen.num] && <p className="orig-note"><b>Note:</b> {WORD_NOTES[(greek ? 'G' : 'H') + chosen.num]}</p>}
