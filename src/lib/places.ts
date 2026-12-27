@@ -294,6 +294,18 @@ export const PLACES: Place[] = [
     },
   },
   {
+    id: 'constantinople', name: 'Byzantium (Constantinople)', modern: 'Istanbul, Turkey', lat: 41.01, lon: 28.98,
+    aliases: ['Constantinople', 'Byzantium'],
+    note: 'Not named in the Bible. It was the Greek city of Byzantium on the strait between the Black Sea and the Sea of Marmara. In AD 330 the emperor Constantine made it his capital and called it Constantinople. It was the capital of the eastern, Byzantine, empire for over a thousand years, until the Ottomans took it in 1453, and it was the Ottoman capital until 1922. Today it is Istanbul.',
+    refs: [],
+    rule: {
+      a30: ['rome', 'Rome (the Greek city of Byzantium, in the empire)'],
+      a135: ['rome', 'Rome (the Greek city of Byzantium, in the empire)'],
+      a1900: ['ottoman', 'Ottoman Empire (the capital)'],
+      now: ['modern', 'Turkey (Istanbul)'],
+    },
+  },
+  {
     id: 'rome', name: 'Rome', modern: 'Rome, Italy', lat: 41.9, lon: 12.5,
     aliases: ['Rome'],
     note: 'The capital of the empire in the New Testament. Paul wrote his letter to the Romans to the believers here before he came, and he arrived as a prisoner and lived two years under guard, preaching to all who came to him (Acts 28:14\u201316, 30\u201331).',
