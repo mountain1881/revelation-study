@@ -214,7 +214,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
           aria-label={`${g.n}: ${best[3]}`}
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick() } }}
         >
-          <circle r="16" fill="transparent" />
+          <circle r="8" fill="transparent" />
           {hot && <circle r="13" className="bm-ring" />}
           <circle r="6" className={best[2] >= 500 ? 'bm-gdot' : 'bm-gdot unsure'} />
           <text x="9" y="4" className="bm-name">{g.n}</text>
@@ -245,7 +245,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         aria-label={`${p.name}: ${rule?.[1] ?? 'no ruler listed'}`}
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === p.id ? null : p.id) } }}
       >
-        <circle r="16" fill="transparent" />
+        <circle r="8" fill="transparent" />
         {(hot || p.throne) && <circle r="13" className="bm-ring" />}
         {p.mount ? (
           <path d="M0 -9 L8 5 L-8 5 Z" fill={color} stroke="var(--paper)" strokeWidth="2" strokeLinejoin="round" />
