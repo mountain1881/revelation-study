@@ -19,7 +19,14 @@ const LABEL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   antioch: [-9, 16, 'end'],
   egypt: [9, 4, 'start'],
   sinai: [9, 4, 'start'],
-  athens: [9, 4, 'start'],
+  athens: [-9, 4, 'end'],
+  ephesus: [9, 17, 'start'],
+  smyrna: [-9, 4, 'end'],
+  pergamum: [-9, 4, 'end'],
+  thyatira: [9, -2, 'start'],
+  sardis: [10, -3, 'start'],
+  philadelphia: [9, 5, 'start'],
+  laodicea: [9, 14, 'start'],
 }
 const SEAS: { text: string; lat: number; lon: number; rot?: number }[] = [
   { text: 'Great Sea (Mediterranean)', lat: 34.4, lon: 28.5 },
@@ -49,6 +56,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const [snap, setSnap] = useState<SnapKey>(() => store.get<SnapKey>('rs-map-snap', 'b580'))
   const [zoom, setZoom] = useState<number>(() => store.get<number>('rs-map-zoom', 1))
   const [modern, setModern] = useState<boolean>(() => store.get('rs-map-modern', true))
+  const [churches, setChurches] = useState<boolean>(() => store.get('rs-map-churches', true))
   const [sel, setSel] = useState<string | null>(focus[0] ?? null)
   const box = useRef<HTMLDivElement>(null)
   const snapDef = SNAPS.find((s) => s.key === snap)!
@@ -75,7 +83,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const used = useMemo(() => {
     const seen = new Set<string>()
     for (const p of PLACES) {
-      if (p.from !== undefined && p.from > snapDef.year) continue
+      if (p.church || (p.from !== undefined && p.from > snapDef.year)) continue
       seen.add(p.rule[snap]?.[0] ?? 'other')
     }
     return [...seen] as (keyof typeof EMPIRES)[]
@@ -89,11 +97,12 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
     const rule = p.rule[snap]
     const color = EMPIRES[rule?.[0] ?? 'other'].color
     const hot = focus.includes(p.id)
+    if (p.church && !churches && !hot && sel !== p.id) return null
     const [dx, dy, anchor] = LABEL[p.id] ?? [9, 4, 'start']
     return (
       <g
         key={p.id}
-        className={`bm-place${sel === p.id ? ' on' : ''}${hot ? ' hot' : ''}${early ? ' early' : ''}`}
+        className={`bm-place${p.church ? ' bm-church' : ''}${p.throne ? ' bm-throne' : ''}${sel === p.id ? ' on' : ''}${hot ? ' hot' : ''}${early ? ' early' : ''}`}
         transform={`translate(${x} ${y})`}
         onClick={() => setSel(sel === p.id ? null : p.id)}
         tabIndex={0}
@@ -102,8 +111,12 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSel(sel === p.id ? null : p.id) } }}
       >
         <circle r="16" fill="transparent" />
-        {hot && <circle r="13" className="bm-ring" />}
-        <circle r="6.5" fill={p.disputed ? 'var(--paper)' : color} stroke={p.disputed ? color : 'var(--paper)'} strokeWidth="2.2" strokeDasharray={p.disputed ? '3 2' : undefined} />
+        {(hot || p.throne) && <circle r="13" className="bm-ring" />}
+        {p.church ? (
+          <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" className="bm-diamond" />
+        ) : (
+          <circle r="6.5" fill={p.disputed ? 'var(--paper)' : color} stroke={p.disputed ? color : 'var(--paper)'} strokeWidth="2.2" strokeDasharray={p.disputed ? '3 2' : undefined} />
+        )}
         <text x={dx} y={dy} textAnchor={anchor} className="bm-name">{p.name}</text>
       </g>
     )
@@ -121,6 +134,9 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         <button className="wc-print" aria-pressed={modern} title="Show today’s country names, faintly, behind the places" onClick={() => { setModern(!modern); store.set('rs-map-modern', !modern) }}>
           {modern ? 'Hide modern names' : 'Modern names'}
         </button>
+        <button className="wc-print" aria-pressed={churches} title="Show the seven churches of Revelation as small grey markers, with Pergamum, where Satan\u2019s throne is, marked out" onClick={() => { setChurches(!churches); store.set('rs-map-churches', !churches) }}>
+          {churches ? 'Hide seven churches' : 'Seven churches'}
+        </button>
         <label className="bm-snap">
           Who ruled it:
           <select value={snap} onChange={(e) => changeSnap(e.target.value as SnapKey)} aria-label="Pick a time">
@@ -129,6 +145,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         </label>
         <div className="bm-legend" aria-label="Colours">
           {used.map((k) => <span key={k}><i style={{ background: EMPIRES[k].color }} />{EMPIRES[k].label}</span>)}
+          {churches && <span><i className="bm-key-church" />The seven churches of Revelation</span>}
         </div>
       </div>
       <div className="bm-scroll" ref={box}>

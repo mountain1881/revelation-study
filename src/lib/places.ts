@@ -52,6 +52,10 @@ export type Place = {
   note: string
   refs: { label: string; hash: string }[]
   disputed?: boolean
+  /** One of the seven churches of Revelation: drawn as a small grey marker that can be switched off. */
+  church?: boolean
+  /** Pergamum, where Satan's throne is: marked out from the other six. */
+  throne?: boolean
   /** Not built yet before this year. */
   from?: number
   rule: Partial<Record<SnapKey, [Emp, string]>>
@@ -287,6 +291,92 @@ export const PLACES: Place[] = [
       a135: ['rome', 'Rome (the capital of the province of Syria)'],
       a1900: ['ottoman', 'Ottoman Empire'],
       now: ['modern', 'Turkey (Antakya)'],
+    },
+  },
+  {
+    id: 'ephesus', name: 'Ephesus', modern: 'Near Selçuk, Turkey', lat: 37.94, lon: 27.34, church: true,
+    aliases: ['Ephesus'],
+    note: 'The first of the seven churches (Revelation 2:1\u20137). Christ commends their work and their patience but says, \u201cyou left your first love.\u201d Paul taught here about three years (Acts 19; 20:31).',
+    refs: [ref('Revelation 2:1', 'Rev', 2, 1),ref('Revelation 2:4', 'Rev', 2, 4),ref('Acts 19:1', 'Acts', 19, 1)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'smyrna', name: 'Smyrna', modern: 'Izmir, Turkey', lat: 38.42, lon: 27.14, church: true,
+    aliases: ['Smyrna'],
+    note: 'The second church (Revelation 2:8\u201311). Christ has nothing against it. He says, \u201cBe faithful to death, and I will give you the crown of life\u201d (2:10).',
+    refs: [ref('Revelation 2:8', 'Rev', 2, 8),ref('Revelation 2:10', 'Rev', 2, 10)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'pergamum', name: 'Pergamum (Satan\u2019s throne)', modern: 'Bergama, Turkey', lat: 39.12, lon: 27.18, church: true, throne: true,
+    aliases: ['Pergamum','Pergamos'],
+    note: 'The third church (Revelation 2:12\u201317). Christ says, \u201cI know your works and where you dwell, where Satan\u2019s throne is\u201d (2:13), and names Antipas, \u201cmy faithful one, who was killed among you.\u201d The text does not say what the throne was. Readers have pointed to the great altar of Zeus on the hill, to the worship of the Roman emperor (Pergamum had the first temple to the emperor in Asia), or to the city as the centre of pagan worship in general.',
+    refs: [ref('Revelation 2:12', 'Rev', 2, 12),ref('Revelation 2:13', 'Rev', 2, 13)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'thyatira', name: 'Thyatira', modern: 'Akhisar, Turkey', lat: 38.92, lon: 27.84, church: true,
+    aliases: ['Thyatira'],
+    note: 'The fourth church (Revelation 2:18\u201329). Christ commends its love and service but says it tolerates \u201cthe woman Jezebel\u201d who leads his servants astray (2:20). Lydia, the seller of purple whom Paul met at Philippi, was from this city (Acts 16:14).',
+    refs: [ref('Revelation 2:18', 'Rev', 2, 18),ref('Revelation 2:20', 'Rev', 2, 20),ref('Acts 16:14', 'Acts', 16, 14)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'sardis', name: 'Sardis', modern: 'Sart, near Salihli, Turkey', lat: 38.49, lon: 28.04, church: true,
+    aliases: ['Sardis'],
+    note: 'The fifth church (Revelation 3:1\u20136). Christ says, \u201cyou have a reputation of being alive, but you are dead.\u201d Sardis had been the capital of Lydia, until Cyrus of Persia took it about 547 BC.',
+    refs: [ref('Revelation 3:1', 'Rev', 3, 1)],
+    rule: {
+      b580: ['other', 'Lydia (Sardis was its capital)'],
+      b500: ['persia', 'Persia (taken by Cyrus about 547 BC)'],
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'philadelphia', name: 'Philadelphia', modern: 'Alaşehir, Turkey', lat: 38.35, lon: 28.52, church: true,
+    aliases: ['Philadelphia'],
+    note: 'The sixth church (Revelation 3:7\u201313). Christ has nothing against it. He says, \u201cbehold, I have set before you an open door, which no one can shut\u201d (3:8), and that it has \u201ca little power\u201d but kept his word.',
+    refs: [ref('Revelation 3:7', 'Rev', 3, 7),ref('Revelation 3:8', 'Rev', 3, 8)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'laodicea', name: 'Laodicea', modern: 'Near Denizli, Turkey', lat: 37.84, lon: 29.11, church: true,
+    aliases: ['Laodicea'],
+    note: 'The seventh church (Revelation 3:14\u201322). Christ says, \u201cyou are neither cold nor hot\u2026 because you are lukewarm\u201d (3:15\u201316), and then, \u201cBehold, I stand at the door and knock\u201d (3:20). Paul also wrote about this city (Colossians 4:13\u201316).',
+    refs: [ref('Revelation 3:14', 'Rev', 3, 14),ref('Revelation 3:20', 'Rev', 3, 20),ref('Colossians 4:16', 'Col', 4, 16)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Asia)'],
+      a135: ['rome', 'Rome (the province of Asia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
     },
   },
 ]
