@@ -54,6 +54,10 @@ export type Place = {
   disputed?: boolean
   /** One of the seven churches of Revelation: drawn as a small grey marker that can be switched off. */
   church?: boolean
+  /** Not named in the Bible. Kept in a group that can be switched off. */
+  extra?: boolean
+  /** Drawn as a little mountain instead of a dot. */
+  mount?: boolean
   /** Pergamum, where Satan's throne is: marked out from the other six. */
   throne?: boolean
   /** Not built yet before this year. */
@@ -296,6 +300,7 @@ export const PLACES: Place[] = [
   {
     id: 'constantinople', name: 'Byzantium (Constantinople)', modern: 'Istanbul, Turkey', lat: 41.01, lon: 28.98,
     aliases: ['Constantinople', 'Byzantium'],
+    extra: true,
     note: 'Not named in the Bible. It was the Greek city of Byzantium on the strait between the Black Sea and the Sea of Marmara. In AD 330 the emperor Constantine made it his capital and called it Constantinople. It was the capital of the eastern, Byzantine, empire for over a thousand years, until the Ottomans took it in 1453, and it was the Ottoman capital until 1922. Today it is Istanbul.',
     refs: [],
     rule: {
@@ -303,6 +308,19 @@ export const PLACES: Place[] = [
       a135: ['rome', 'Rome (the Greek city of Byzantium, in the empire)'],
       a1900: ['ottoman', 'Ottoman Empire (the capital)'],
       now: ['modern', 'Turkey (Istanbul)'],
+    },
+  },
+  {
+    id: 'cassius', name: 'Mount Cassius (Zaphon)', modern: 'Jebel Aqra, Turkey', lat: 35.95, lon: 35.97,
+    aliases: ['Mount Cassius', 'Mount Casius'],
+    extra: true, mount: true,
+    note: 'Not named in the Bible. A mountain on the Mediterranean coast, on today\u2019s border of Turkey and Syria, near the mouth of the Orontes and a little south of Antioch. In the texts from Ugarit the storm god Baal lives on Mount Zaphon, and most scholars take that to be this mountain. Zaphon is also the Hebrew word for \u201cnorth,\u201d and some readers link it to Psalm 48:2 (\u201cMount Zion, on the north sides\u201d) and Isaiah 14:13 (\u201cthe mountain of assembly, in the far north\u201d). Others read those verses as only a direction.',
+    refs: [ref('Psalm 48:2', 'Ps', 48, 2), ref('Isaiah 14:13', 'Isa', 14, 13)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Syria)'],
+      a135: ['rome', 'Rome (the province of Syria)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey (Hatay), on the Syrian border'],
     },
   },
   {

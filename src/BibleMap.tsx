@@ -16,7 +16,8 @@ const LABEL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   ecbatana: [9, 4, 'start'],
   nineveh: [-9, 4, 'end'],
   haran: [-9, 4, 'end'],
-  antioch: [-9, 16, 'end'],
+  antioch: [-9, -3, 'end'],
+  cassius: [9, 17, 'start'],
   egypt: [9, 4, 'start'],
   sinai: [9, 4, 'start'],
   athens: [9, 20, 'start'],
@@ -77,6 +78,16 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const [zoom, setZoom] = useState<number>(() => store.get<number>('rs-map-zoom', 1))
   const [modern, setModern] = useState<boolean>(() => store.get('rs-map-modern', true))
   const [churches, setChurches] = useState<boolean>(() => store.get('rs-map-churches', true))
+  // Places the Bible does not name sit in a group you can switch off, as a whole or one by one.
+  const extras = PLACES.filter((p) => p.extra)
+  const [extraOn, setExtraOn] = useState<boolean>(() => store.get('rs-map-extra', true))
+  const [extraOff, setExtraOff] = useState<string[]>(() => store.get<string[]>('rs-map-extra-off', []))
+  const toggleExtra = (on: boolean) => { setExtraOn(on); store.set('rs-map-extra', on) }
+  const toggleOne = (id: string) => {
+    const next = extraOff.includes(id) ? extraOff.filter((x) => x !== id) : [...extraOff, id]
+    setExtraOff(next)
+    store.set('rs-map-extra-off', next)
+  }
   const [sel, setSel] = useState<string | null>(focus[0] ?? null)
   const box = useRef<HTMLDivElement>(null)
   const snapDef = SNAPS.find((s) => s.key === snap)!
@@ -163,11 +174,11 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const used = useMemo(() => {
     const seen = new Set<string>()
     for (const p of PLACES) {
-      if (p.church || (p.from !== undefined && p.from > snapDef.year)) continue
+      if (p.church || (p.extra && !(extraOn && !extraOff.includes(p.id))) || (p.from !== undefined && p.from > snapDef.year)) continue
       seen.add(p.rule[snap]?.[0] ?? 'other')
     }
     return [...seen] as (keyof typeof EMPIRES)[]
-  }, [snap, snapDef.year])
+  }, [snap, snapDef.year, extraOn, extraOff])
 
   const back = () => (window.history.length > 1 ? window.history.back() : go(store.get<string>('rs-last', '') || '#Rev.1.1'))
 
@@ -178,6 +189,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
     const color = EMPIRES[rule?.[0] ?? 'other'].color
     const hot = focus.includes(p.id)
     if (p.church && !churches && !hot && sel !== p.id) return null
+    if (p.extra && !(extraOn && !extraOff.includes(p.id)) && !hot && sel !== p.id) return null
     const [dx, dy, anchor] = LABEL[p.id] ?? [9, 4, 'start']
     return (
       <g
@@ -192,7 +204,9 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
       >
         <circle r="16" fill="transparent" />
         {(hot || p.throne) && <circle r="13" className="bm-ring" />}
-        {p.church ? (
+        {p.mount ? (
+          <path d="M0 -9 L8 5 L-8 5 Z" fill={color} stroke="var(--paper)" strokeWidth="2" strokeLinejoin="round" />
+        ) : p.church ? (
           <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" className="bm-diamond" />
         ) : (
           <circle r="6.5" fill={p.disputed ? 'var(--paper)' : color} stroke={p.disputed ? color : 'var(--paper)'} strokeWidth="2.2" strokeDasharray={p.disputed ? '3 2' : undefined} />
@@ -217,6 +231,17 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         <button className="wc-print" aria-pressed={churches} title="Show the seven churches of Revelation as small grey markers, with Pergamum, where Satan\u2019s throne is, marked out" onClick={() => { setChurches(!churches); store.set('rs-map-churches', !churches) }}>
           {churches ? 'Hide seven churches' : 'Seven churches'}
         </button>
+        <details className="bm-menu">
+          <summary title="Places the Bible does not name, such as Constantinople. Switch them on or off.">Places not in the Bible</summary>
+          <div className="bm-menu-box">
+            <label><input type="checkbox" checked={extraOn} onChange={(e) => toggleExtra(e.target.checked)} /> Show this group</label>
+            {extras.map((p) => (
+              <label key={p.id} className={extraOn ? 'sub' : 'sub dim'}>
+                <input type="checkbox" disabled={!extraOn} checked={!extraOff.includes(p.id)} onChange={() => toggleOne(p.id)} /> {p.name}
+              </label>
+            ))}
+          </div>
+        </details>
         <label className="bm-snap">
           Who ruled it:
           <select value={snap} onChange={(e) => changeSnap(e.target.value as SnapKey)} aria-label="Pick a time">
