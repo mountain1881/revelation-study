@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react'
 import './App.css'
 import Search from './Search'
 import { Timeline, linkNames } from './Timeline'
@@ -10,6 +10,8 @@ import { OriginalVerse } from './Original'
 import { StrongsLookup } from './Strongs'
 import { useLists, type ListsApi } from './listsStore'
 import { store } from './lib/store'
+import { loadGaz, placeHits, type Gaz, type GPlace } from './lib/gaz'
+import { PlaceCard } from './PlaceCard'
 import {
   OT_BOOKS,
   REVELATION,
@@ -250,11 +252,47 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     setStrOpen(true)
   }
   const [tlFocus, setTlFocus] = useState<Target | null>(null)
+  // Place names in the text (Jerusalem, Mount Hermon) open a card saying where they were. The places load after the text.
+  const [gaz, setGaz] = useState<Gaz | null>(null)
+  const [showPlaces, setShowPlaces] = useState<boolean>(() => store.get('rs-place-links', true))
+  const [placeCard, setPlaceCard] = useState<{ place: GPlace; verse: string } | null>(null)
+  useEffect(() => { loadGaz().then(setGaz).catch(() => {}) }, [])
   // Tapping a name in the text (a king, Pilate, a Herod) opens the timeline already pointing at it.
   const openTimeline = (target: Target) => {
     setListsOpen(false)
     setTlFocus(target)
     setTlOpen(true)
+  }
+  // One verse: the kings and rulers link to the timeline, and the places link to a card about where they were.
+  const renderVerse = (text: string, c: number, v: number): ReactNode => {
+    const abbr = books[a.book].abbr
+    const names = (s: string) => linkNames(s, openTimeline, (n) => nameTarget(abbr, c, n, v))
+    if (!gaz || !showPlaces) return names(text)
+    const key = `${abbr}.${c}.${v}`
+    const hits = placeHits(text, key, gaz)
+    if (!hits.length) return names(text)
+    const out: ReactNode[] = []
+    let at = 0
+    hits.forEach((h, i) => {
+      if (h.start > at) out.push(<Fragment key={'t' + i}>{names(text.slice(at, h.start))}</Fragment>)
+      const open = () => setPlaceCard({ place: h.place, verse: key })
+      out.push(
+        <span
+          key={'p' + i}
+          className="place-link"
+          role="link"
+          tabIndex={0}
+          title="Where was this?"
+          onClick={(e) => { e.stopPropagation(); open() }}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); e.stopPropagation(); open() } }}
+        >
+          {text.slice(h.start, h.end)}
+        </span>,
+      )
+      at = h.end
+    })
+    if (at < text.length) out.push(<Fragment key="tend">{names(text.slice(at))}</Fragment>)
+    return out
   }
   const studyingList = lists.lists.find((l) => l.id === lists.studying?.listId)
   const studyingItem = studyingList?.items.find((i) => i.id === lists.studying?.itemId)
@@ -486,6 +524,10 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
               </select>
               chapters after
             </label>
+            <label title="Underline the names of places, and tap one to see where it was">
+              <input type="checkbox" checked={showPlaces} onChange={(e) => { setShowPlaces(e.target.checked); store.set('rs-place-links', e.target.checked); if (!e.target.checked) setPlaceCard(null) }} />
+              place names
+            </label>
             <button
               className="expand-btn"
               onClick={() => setWide(!wide)}
@@ -523,7 +565,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
                       }}
                     >
                       <sup>{v}</sup>
-                      {linkNames(text, openTimeline, (n) => nameTarget(books[a.book].abbr, c, n, v))}{' '}
+                      {renderVerse(text, c, v)}{' '}
                     </span>
                   )
                 })}
@@ -539,6 +581,8 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
             </button>
           </div>
         </section>
+
+        {placeCard && <PlaceCard key={placeCard.place.i} place={placeCard.place} verse={placeCard.verse} go={go} onClose={() => setPlaceCard(null)} />}
 
         <aside
           ref={panelRef}

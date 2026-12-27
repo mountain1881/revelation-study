@@ -313,6 +313,18 @@ sup { font-size: .7em; color: var(--accent); font-weight: bold; margin-right: .1
 
 /* ---- Timeline ---- */
 .name-link { border-bottom: 1px dotted var(--accent); cursor: help; }
+.place-link { border-bottom: 1px dotted #3f7f8c; cursor: pointer; }
+.place-link:hover, .place-link:focus-visible { background: #dcebee; outline: none; }
+.place-card { position: fixed; left: 1rem; bottom: 1rem; z-index: 30; width: min(24rem, calc(100vw - 2rem)); background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: .7rem 1rem .8rem; box-shadow: 0 8px 26px rgba(0,0,0,.22); font-size: .9rem; line-height: 1.45; }
+.place-card h3 { margin: 0 2rem .15rem 0; font-size: 1.05rem; }
+.place-card p { margin: .25rem 0; }
+.place-card .pc-verse, .place-card .pc-note { color: var(--muted); font-size: .82rem; }
+.place-card .pc-credit { margin: .5rem 0 0; font-size: .72rem; color: var(--muted); }
+.place-card .pc-credit a { color: inherit; }
+.pc-buttons { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .5rem; }
+.pc-buttons button { background: var(--paper); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .65rem; cursor: pointer; color: var(--ink); font: inherit; }
+.pc-buttons button:hover { background: var(--accent-soft); border-color: var(--accent); }
+@media print { .place-card { display: none; } }
 .name-link:hover { background: var(--focus); }
 .timeline-pop {
   position: absolute; top: calc(100% + .5rem); right: 0; width: min(50rem, calc(100vw - 2rem));
@@ -789,7 +801,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 
 /* Phones: "Also show" with both chapter pickers on one line, and the hint under it. */
 @media (max-width: 860px) {
-  .reading-opts { flex-wrap: nowrap; gap: .3rem .5rem; font-size: .78rem; white-space: nowrap; }
+  .reading-opts { flex-wrap: wrap; gap: .3rem .5rem; font-size: .78rem; white-space: nowrap; }
   .reading-opts label { gap: .25rem; }
   .reading-opts select { padding: .1rem .15rem; font-size: .78rem; }
 }
@@ -854,6 +866,16 @@ button.tl-row:hover { background: var(--accent-soft); }
 .bm-throne .bm-diamond { fill: #7b1d1d; }
 .bm-throne .bm-name { font-size: 13px; font-weight: 700; fill: #7b1d1d; }
 .bm-legend i.bm-key-church { border-radius: 0; transform: rotate(45deg) scale(.8); background: #9a948a; }
+.bm-gdot { fill: #2f7f86; stroke: var(--paper); stroke-width: 2.2; }
+.bm-gdot.unsure { fill: var(--paper); stroke: #2f7f86; stroke-width: 2.4; stroke-dasharray: 3 2; }
+.bm-alt { fill: none; stroke: #2f7f86; stroke-width: 1.6; stroke-dasharray: 2 2; opacity: .8; pointer-events: none; }
+.bm-gaz .bm-name { fill: #1f5f66; }
+.bm-gaz.on .bm-name { fill: #7b1d1d; }
+.bm-legend i.bm-key-gaz { background: #2f7f86; }
+.bm-alt-key { display: inline-block; width: .6rem; height: .6rem; border-radius: 50%; border: 1.5px dashed #2f7f86; flex: none; }
+.bm-unpin { background: none; border: 0; cursor: pointer; color: var(--muted); padding: 0 .2rem; font: inherit; }
+.bm-unpin:hover { color: #7b1d1d; }
+.bm-clear { align-self: flex-start; background: none; border: 0; cursor: pointer; color: var(--muted); text-decoration: underline; font: inherit; padding: 0; margin-top: .2rem; }
 .bm-ring { fill: none; stroke: #c9a227; stroke-width: 3; }
 .bm-place.on circle:nth-of-type(2) { stroke: #7b1d1d; }
 .bm-panel { position: relative; padding: .6rem 1rem .8rem; border-top: 1px solid var(--line); max-height: 38vh; overflow-y: auto; font-size: .85rem; }

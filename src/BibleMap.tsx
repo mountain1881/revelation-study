@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
 import { LAND, LAKES, RIVERS } from './lib/mapGeo'
+import { loadGaz, curatedFor, onMap, readPins, sureness, verseLabel, writePins, type Gaz, type GPlace } from './lib/gaz'
 import { PLACES, SNAPS, EMPIRES, MAP_W, MAP_H, project, type SnapKey, type Place } from './lib/places'
 
 // Where each name sits next to its dot: [dx, dy, anchor]. Close places keep their names apart.
@@ -66,6 +67,8 @@ const MODERN: { text: string; lat: number; lon: number }[] = [
   { text: 'Romania', lat: 45.8, lon: 24.9 },
   { text: 'Ukraine', lat: 49.2, lon: 31.5 },
   { text: 'Russia', lat: 54.2, lon: 41 },
+  { text: 'Sudan', lat: 17.5, lon: 30 },
+  { text: 'Yemen', lat: 15.8, lon: 47.5 },
 ]
 
 // The map used to end at Greece and the Persian Gulf. It opens on that part, and you can move out from there.
@@ -92,6 +95,15 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const box = useRef<HTMLDivElement>(null)
   const snapDef = SNAPS.find((s) => s.key === snap)!
   const picked = PLACES.find((p) => p.id === sel) ?? null
+
+  // Places named in the Bible but not drawn by hand: the ones you tapped in the text, and the ones you pinned.
+  const [gaz, setGaz] = useState<Gaz | null>(null)
+  const [pins, setPins] = useState<string[]>(readPins)
+  useEffect(() => { loadGaz().then(setGaz).catch(() => {}) }, [])
+  const changePins = (next: string[]) => { setPins(next); writePins(next) }
+  const gFocus = focus.filter((f) => f.startsWith('g:')).map((f) => f.slice(2))
+  const gShown: GPlace[] = gaz ? [...new Set([...pins, ...gFocus])].flatMap((id) => { const g = gaz.byId.get(id); return g && !curatedFor(g) ? [g] : [] }) : []
+  const pickedG = gaz && sel?.startsWith('g:') ? gaz.byId.get(sel.slice(2)) ?? null : null
 
   const changeSnap = (k: SnapKey) => { setSnap(k); store.set('rs-map-snap', k) }
   const keep = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
@@ -120,7 +132,8 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
 
   // Bring the first place you came for into the middle of the view. With none, open where the map used to start.
   useEffect(() => {
-    const p = PLACES.find((q) => q.id === focus[0])
+    const g0 = focus[0]?.startsWith('g:') ? gaz?.byId.get(focus[0].slice(2)) : undefined
+    const p = g0?.k[0] ? { lat: g0.k[0][0], lon: g0.k[0][1] } : PLACES.find((q) => q.id === focus[0])
     const el = box.current
     if (!el) return
     const sx = el.scrollWidth / MAP_W
@@ -132,7 +145,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
     const [x, y] = project(p.lat, p.lon)
     el.scrollTo({ left: Math.max(0, x * sx - el.clientWidth / 2), top: Math.max(0, y * sx - el.clientHeight / 2) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [focus.join(',')])
+  }, [focus.join(','), !!gaz])
 
   // Drag the map with the mouse to move it, and hold Ctrl (or Cmd) while you scroll to zoom in or out at the pointer.
   const drag = useRef<{ x: number; y: number; l: number; t: number; on: boolean; id: number } | null>(null)
@@ -179,6 +192,36 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
     }
     return [...seen] as (keyof typeof EMPIRES)[]
   }, [snap, snapDef.year, extraOn, extraOff])
+
+  const gdot = (g: GPlace) => {
+    const best = g.k[0]
+    if (!best || !onMap(best[0], best[1])) return null
+    const hot = gFocus.includes(g.i)
+    const [x, y] = project(best[0], best[1])
+    const pick = () => setSel(sel === 'g:' + g.i ? null : 'g:' + g.i)
+    return (
+      <g key={g.i}>
+        {g.k.slice(1).filter((c) => onMap(c[0], c[1])).map((c, n) => {
+          const [ax, ay] = project(c[0], c[1])
+          return <circle key={n} cx={ax} cy={ay} r="5" className="bm-alt" />
+        })}
+        <g
+          className={`bm-place bm-gaz${sel === 'g:' + g.i ? ' on' : ''}${hot ? ' hot' : ''}`}
+          transform={`translate(${x} ${y})`}
+          onClick={pick}
+          tabIndex={0}
+          role="button"
+          aria-label={`${g.n}: ${best[3]}`}
+          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick() } }}
+        >
+          <circle r="16" fill="transparent" />
+          {hot && <circle r="13" className="bm-ring" />}
+          <circle r="6" className={best[2] >= 500 ? 'bm-gdot' : 'bm-gdot unsure'} />
+          <text x="9" y="4" className="bm-name">{g.n}</text>
+        </g>
+      </g>
+    )
+  }
 
   const back = () => (window.history.length > 1 ? window.history.back() : go(store.get<string>('rs-last', '') || '#Rev.1.1'))
 
@@ -231,6 +274,22 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         <button className="wc-print" aria-pressed={churches} title="Show the seven churches of Revelation as small grey markers, with Pergamum, where Satan\u2019s throne is, marked out" onClick={() => { setChurches(!churches); store.set('rs-map-churches', !churches) }}>
           {churches ? 'Hide seven churches' : 'Seven churches'}
         </button>
+        {pins.length > 0 && gaz && (
+          <details className="bm-menu">
+            <summary title="Places you pinned from the text. Take any off here.">My places ({pins.length})</summary>
+            <div className="bm-menu-box">
+              {pins.map((id) => {
+                const g = gaz.byId.get(id)
+                return g ? (
+                  <label key={id}>
+                    <button className="bm-unpin" aria-label={`Remove ${g.n}`} onClick={() => changePins(pins.filter((x) => x !== id))}>✕</button> {g.n}
+                  </label>
+                ) : null
+              })}
+              <button className="bm-clear" onClick={() => changePins([])}>Remove all</button>
+            </div>
+          </details>
+        )}
         <details className="bm-menu">
           <summary title="Places the Bible does not name, such as Constantinople. Switch them on or off.">Places not in the Bible</summary>
           <div className="bm-menu-box">
@@ -251,6 +310,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
         <div className="bm-legend" aria-label="Colours">
           {used.map((k) => <span key={k}><i style={{ background: EMPIRES[k].color }} />{EMPIRES[k].label}</span>)}
           {churches && <span><i className="bm-key-church" />The seven churches of Revelation</span>}
+          {gShown.length > 0 && <span><i className="bm-key-gaz" />Places you looked up or pinned</span>}
         </div>
       </div>
       <div className="bm-scroll" ref={box} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); moved.current = false } }}>
@@ -268,10 +328,36 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
             return <text key={m.text} x={x} y={y} className="bm-modern" textAnchor="middle">{m.text}</text>
           })}
           {PLACES.map(dot)}
+          {gShown.map(gdot)}
         </svg>
       </div>
       <div className="bm-panel">
-        {picked ? (
+        {pickedG ? (
+          <>
+            <button className="wc-x" aria-label="Close" onClick={() => setSel(null)}>✕</button>
+            <h2>{pickedG.n}</h2>
+            <p className="wc-dates">{pickedG.k[0] ? `Today: ${pickedG.k[0][3]}` : 'No site is known'}</p>
+            <p>{sureness(pickedG)}</p>
+            {pickedG.k.length > 1 && (
+              <ul className="bm-times">
+                {pickedG.k.slice(1).map((c, n) => <li key={n}><i className="bm-alt-key" />Other proposal: {c[3]}</li>)}
+              </ul>
+            )}
+            {pickedG.k[0] && !onMap(pickedG.k[0][0], pickedG.k[0][1]) && <p className="bm-rule">This place lies outside the area the map covers.</p>}
+            <p className="bm-rule">
+              <button className="wc-print" onClick={() => changePins(pins.includes(pickedG.i) ? pins.filter((x) => x !== pickedG.i) : [...pins, pickedG.i])}>
+                {pins.includes(pickedG.i) ? 'Unpin from my map' : 'Pin to my map'}
+              </button>
+            </p>
+            <p className="tl-refs">
+              {pickedG.r.split(' ').slice(0, 12).map((o) => {
+                const h = '#' + o
+                return <a key={o} href={h} onClick={(ev) => { ev.preventDefault(); go(h) }}>{verseLabel(o)}</a>
+              })}
+              {pickedG.r.split(' ').length > 12 && <span> and {pickedG.r.split(' ').length - 12} more</span>}
+            </p>
+          </>
+        ) : picked ? (
           <>
             <button className="wc-x" aria-label="Close" onClick={() => setSel(null)}>✕</button>
             <h2>{picked.name}</h2>
@@ -294,7 +380,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
             </p>
           </>
         ) : (
-          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Drag the map to move it. On a computer, hold Ctrl while you scroll to zoom; the + and − buttons also work. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. Today’s countries are named faintly behind the places, with no borders drawn, and can be switched off at the top. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed. The map reaches west to Spain and north past the Black Sea, and the farther north it goes the wider the land is stretched.</p>
+          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Drag the map to move it. On a computer, hold Ctrl while you scroll to zoom; the + and − buttons also work. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. Today’s countries are named faintly behind the places, with no borders drawn, and can be switched off at the top. The outline is drawn from public-domain map data, and the main places are placed by hand. Other places named in the Bible, which you can tap in the text, come from the OpenBible.info Bible Geocoding data (CC BY 4.0, openbible.info/geo); the scholars\u2019 proposed sites are shown, with dashed circles where the site is uncertain. Mount Sinai is dashed because its site is disputed. The map reaches west to Spain and north past the Black Sea, and the farther north it goes the wider the land is stretched.</p>
         )}
       </div>
     </div>
