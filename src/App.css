@@ -829,6 +829,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .bm-legend i, .bm-rule i, .bm-times i { display: inline-block; width: .7rem; height: .7rem; border-radius: 50%; flex: none; }
 .bm-scroll { flex: 1; overflow: auto; background: #cfe0ea; min-height: 0; }
 .bm-svg { display: block; }
+@media (min-width: 861px) { .bm-scroll { cursor: grab; } .bm-scroll.grabbing { cursor: grabbing; user-select: none; } .bm-scroll .bm-place { cursor: pointer; } }
 .bm-sea { fill: #cfe0ea; }
 .bm-land { fill: #f1ead6; stroke: #b9ad8a; stroke-width: 1.2; }
 .bm-lake { fill: #cfe0ea; stroke: #9fb8c6; stroke-width: 1; }

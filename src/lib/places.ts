@@ -3,8 +3,8 @@ import { MAP_W, MAP_H } from './mapGeo'
 export { MAP_W, MAP_H }
 
 // Same projection as the outline in mapGeo.ts.
-const W = 19
-const N = 42
+const W = -10
+const N = 56
 const K = 40
 const C = Math.cos((32 * Math.PI) / 180)
 export const project = (lat: number, lon: number): [number, number] => [(lon - W) * C * K, (N - lat) * K]
@@ -291,6 +291,90 @@ export const PLACES: Place[] = [
       a135: ['rome', 'Rome (the capital of the province of Syria)'],
       a1900: ['ottoman', 'Ottoman Empire'],
       now: ['modern', 'Turkey (Antakya)'],
+    },
+  },
+  {
+    id: 'rome', name: 'Rome', modern: 'Rome, Italy', lat: 41.9, lon: 12.5,
+    aliases: ['Rome'],
+    note: 'The capital of the empire in the New Testament. Paul wrote his letter to the Romans to the believers here before he came, and he arrived as a prisoner and lived two years under guard, preaching to all who came to him (Acts 28:14\u201316, 30\u201331).',
+    refs: [ref('Acts 28:14', 'Acts', 28, 14),ref('Romans 1:7', 'Rom', 1, 7)],
+    rule: {
+      a30: ['rome', 'Rome (the capital of the empire)'],
+      a135: ['rome', 'Rome (the capital of the empire)'],
+      a1900: ['other', 'Kingdom of Italy (Rome became its capital in 1871)'],
+      now: ['modern', 'Italy'],
+    },
+  },
+  {
+    id: 'corinth', name: 'Corinth', modern: 'Corinth, Greece', lat: 37.91, lon: 22.88,
+    aliases: ['Corinth'],
+    note: 'Paul started the church here on his second journey and stayed a year and a half (Acts 18:1\u201311). He wrote two letters to it.',
+    refs: [ref('Acts 18:1', 'Acts', 18, 1),ref('1 Corinthians 1:2', '1Cor', 1, 2)],
+    rule: {
+      a30: ['rome', 'Rome (the capital of the province of Achaia)'],
+      a135: ['rome', 'Rome (the capital of the province of Achaia)'],
+      a1900: ['other', 'Kingdom of Greece (independent since 1830)'],
+      now: ['modern', 'Greece'],
+    },
+  },
+  {
+    id: 'thessalonica', name: 'Thessalonica', modern: 'Thessaloniki, Greece', lat: 40.64, lon: 22.94,
+    aliases: ['Thessalonica'],
+    note: 'Paul preached in the synagogue here for three Sabbaths, and a crowd drove him out (Acts 17:1\u201310). He wrote two letters to the church.',
+    refs: [ref('Acts 17:1', 'Acts', 17, 1),ref('1 Thessalonians 1:1', '1Thess', 1, 1)],
+    rule: {
+      a30: ['rome', 'Rome (the capital of the province of Macedonia)'],
+      a135: ['rome', 'Rome (the capital of the province of Macedonia)'],
+      a1900: ['ottoman', 'Ottoman Empire (Salonica)'],
+      now: ['modern', 'Greece'],
+    },
+  },
+  {
+    id: 'philippi', name: 'Philippi', modern: 'Near Kavala, Greece', lat: 41.01, lon: 24.29,
+    aliases: ['Philippi'],
+    note: 'The first city in Europe where Paul preached, after a vision of a man of Macedonia (Acts 16:9\u201312). Lydia and the jailer believed here. He later wrote the letter to the Philippians.',
+    refs: [ref('Acts 16:12', 'Acts', 16, 12),ref('Philippians 1:1', 'Phil', 1, 1)],
+    rule: {
+      a30: ['rome', 'Rome (a Roman colony in Macedonia)'],
+      a135: ['rome', 'Rome (a Roman colony in Macedonia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Greece'],
+    },
+  },
+  {
+    id: 'tarsus', name: 'Tarsus', modern: 'Tarsus, Turkey', lat: 36.92, lon: 34.89,
+    aliases: ['Tarsus'],
+    note: 'Paul\u2019s home city. He says, \u201cI am a Jew from Tarsus in Cilicia, a citizen of no insignificant city\u201d (Acts 21:39).',
+    refs: [ref('Acts 21:39', 'Acts', 21, 39),ref('Acts 22:3', 'Acts', 22, 3)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Cilicia)'],
+      a135: ['rome', 'Rome (the province of Cilicia)'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Turkey'],
+    },
+  },
+  {
+    id: 'malta', name: 'Malta', modern: 'Malta', lat: 35.9, lon: 14.5,
+    aliases: ['Malta','Melita'],
+    note: 'Paul\u2019s ship ran aground here on the way to Rome, and he spent the winter on the island (Acts 27:39\u201328:11). The viper that fastened on his hand is in Acts 28:3\u20135.',
+    refs: [ref('Acts 27:39', 'Acts', 27, 39),ref('Acts 28:1', 'Acts', 28, 1)],
+    rule: {
+      a30: ['rome', 'Rome (part of the empire)'],
+      a135: ['rome', 'Rome (part of the empire)'],
+      a1900: ['other', 'British colony (since 1814)'],
+      now: ['modern', 'Malta'],
+    },
+  },
+  {
+    id: 'spain', name: 'Spain (Tarraco)', modern: 'Tarragona, Spain', lat: 41.12, lon: 1.25,
+    aliases: ['Spain'],
+    note: 'Paul planned to go to Spain after Rome: \u201cwhenever I travel to Spain, I will come to you\u201d (Romans 15:24, 28). The Bible does not say whether he reached it. Some early writings suggest he did. The dot is at Tarraco, the Roman capital of that part of Spain.',
+    refs: [ref('Romans 15:24', 'Rom', 15, 24),ref('Romans 15:28', 'Rom', 15, 28)],
+    rule: {
+      a30: ['rome', 'Rome (the province of Hispania)'],
+      a135: ['rome', 'Rome (the province of Hispania)'],
+      a1900: ['other', 'Kingdom of Spain'],
+      now: ['modern', 'Spain'],
     },
   },
   {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
 import { LAND, LAKES, RIVERS } from './lib/mapGeo'
 import { PLACES, SNAPS, EMPIRES, MAP_W, MAP_H, project, type SnapKey, type Place } from './lib/places'
@@ -19,7 +19,14 @@ const LABEL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   antioch: [-9, 16, 'end'],
   egypt: [9, 4, 'start'],
   sinai: [9, 4, 'start'],
-  athens: [-9, 4, 'end'],
+  athens: [9, 20, 'start'],
+  corinth: [-9, 5, 'end'],
+  thessalonica: [-9, 4, 'end'],
+  philippi: [9, 4, 'start'],
+  tarsus: [9, 4, 'start'],
+  malta: [9, 4, 'start'],
+  rome: [9, 4, 'start'],
+  spain: [9, 4, 'start'],
   ephesus: [9, 17, 'start'],
   smyrna: [-9, 4, 'end'],
   pergamum: [-9, 4, 'end'],
@@ -50,7 +57,20 @@ const MODERN: { text: string; lat: number; lon: number }[] = [
   { text: 'Iraq', lat: 33.9, lon: 41.2 },
   { text: 'Iran', lat: 33.4, lon: 54.6 },
   { text: 'Azerbaijan', lat: 40.3, lon: 45.6 },
+  { text: 'Italy', lat: 43.2, lon: 12.2 },
+  { text: 'Spain', lat: 39.6, lon: -3.6 },
+  { text: 'France', lat: 46.8, lon: 2.4 },
+  { text: 'Algeria', lat: 30.5, lon: 2.5 },
+  { text: 'Tunisia', lat: 33.8, lon: 9.4 },
+  { text: 'Romania', lat: 45.8, lon: 24.9 },
+  { text: 'Ukraine', lat: 49.2, lon: 31.5 },
+  { text: 'Russia', lat: 54.2, lon: 41 },
 ]
+
+// The map used to end at Greece and the Persian Gulf. It opens on that part, and you can move out from there.
+const OLD_W = 1323
+const MIN_ZOOM = 0.58
+const MAX_ZOOM = 3.5
 
 export default function BibleMap({ go, focus }: { go: (h: string) => void; focus: string[] }) {
   const [snap, setSnap] = useState<SnapKey>(() => store.get<SnapKey>('rs-map-snap', 'b580'))
@@ -63,22 +83,82 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
   const picked = PLACES.find((p) => p.id === sel) ?? null
 
   const changeSnap = (k: SnapKey) => { setSnap(k); store.set('rs-map-snap', k) }
-  const changeZoom = (z: number) => {
-    const next = Math.min(3, Math.max(1, z))
+  const keep = useRef<{ x: number; y: number; ox: number; oy: number } | null>(null)
+  const changeZoom = (z: number, at?: [number, number]) => {
+    const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, z))
+    const el = box.current
+    if (el && next !== zoom) {
+      // keep the same spot under the pointer (or in the middle) while the size changes
+      const sx = el.scrollWidth / MAP_W
+      const ox = at ? at[0] : el.clientWidth / 2
+      const oy = at ? at[1] : el.clientHeight / 2
+      keep.current = { x: (el.scrollLeft + ox) / sx, y: (el.scrollTop + oy) / sx, ox, oy }
+    }
     setZoom(next)
     store.set('rs-map-zoom', next)
   }
 
-  // Bring the first place you came for into the middle of the view.
+  useLayoutEffect(() => {
+    const el = box.current
+    const k = keep.current
+    if (!el || !k) return
+    keep.current = null
+    const sx = el.scrollWidth / MAP_W
+    el.scrollTo({ left: Math.max(0, k.x * sx - k.ox), top: Math.max(0, k.y * sx - k.oy) })
+  }, [zoom])
+
+  // Bring the first place you came for into the middle of the view. With none, open where the map used to start.
   useEffect(() => {
     const p = PLACES.find((q) => q.id === focus[0])
     const el = box.current
-    if (!p || !el) return
-    const [x, y] = project(p.lat, p.lon)
+    if (!el) return
     const sx = el.scrollWidth / MAP_W
+    if (!p) {
+      const [x0, y0] = project(42, 19)
+      el.scrollTo({ left: x0 * sx, top: y0 * sx })
+      return
+    }
+    const [x, y] = project(p.lat, p.lon)
     el.scrollTo({ left: Math.max(0, x * sx - el.clientWidth / 2), top: Math.max(0, y * sx - el.clientHeight / 2) })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focus.join(',')])
+
+  // Drag the map with the mouse to move it, and hold Ctrl (or Cmd) while you scroll to zoom in or out at the pointer.
+  const drag = useRef<{ x: number; y: number; l: number; t: number; on: boolean; id: number } | null>(null)
+  const moved = useRef(false)
+  useEffect(() => {
+    const el = box.current
+    if (!el) return
+    const wheel = (e: WheelEvent) => {
+      if (!e.ctrlKey && !e.metaKey) return
+      e.preventDefault()
+      const r = el.getBoundingClientRect()
+      changeZoom(zoom * (e.deltaY < 0 ? 1.15 : 1 / 1.15), [e.clientX - r.left, e.clientY - r.top])
+    }
+    el.addEventListener('wheel', wheel, { passive: false })
+    return () => el.removeEventListener('wheel', wheel)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [zoom])
+  const onDown = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || e.button !== 0) return
+    const el = box.current!
+    drag.current = { x: e.clientX, y: e.clientY, l: el.scrollLeft, t: el.scrollTop, on: false, id: e.pointerId }
+    moved.current = false
+  }
+  const onMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const d = drag.current
+    const el = box.current
+    if (!d || !el) return
+    const dx = e.clientX - d.x
+    const dy = e.clientY - d.y
+    if (!d.on && Math.hypot(dx, dy) > 5) { d.on = true; moved.current = true; el.setPointerCapture(d.id); el.classList.add('grabbing') }
+    if (d.on) el.scrollTo({ left: d.l - dx, top: d.t - dy })
+  }
+  const onUp = () => {
+    const el = box.current
+    if (drag.current?.on && el) el.classList.remove('grabbing')
+    drag.current = null
+  }
 
   const used = useMemo(() => {
     const seen = new Set<string>()
@@ -148,8 +228,8 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
           {churches && <span><i className="bm-key-church" />The seven churches of Revelation</span>}
         </div>
       </div>
-      <div className="bm-scroll" ref={box}>
-        <svg className="bm-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} style={{ width: `${zoom * 100}%`, minWidth: `${zoom * 720}px` }} role="img" aria-label="Map of the Bible lands from Greece to Persia and from Egypt to the Black Sea">
+      <div className="bm-scroll" ref={box} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} onClickCapture={(e) => { if (moved.current) { e.stopPropagation(); moved.current = false } }}>
+        <svg className="bm-svg" viewBox={`0 0 ${MAP_W} ${MAP_H}`} style={{ width: `${zoom * (MAP_W / OLD_W) * 100}%`, minWidth: `${zoom * 720 * (MAP_W / OLD_W)}px` }} role="img" aria-label="Map of the Bible lands from Greece to Persia and from Egypt to the Black Sea">
           <rect width={MAP_W} height={MAP_H} className="bm-sea" />
           <path d={LAND} className="bm-land" fillRule="evenodd" />
           <path d={LAKES} className="bm-lake" fillRule="evenodd" />
@@ -189,7 +269,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
             </p>
           </>
         ) : (
-          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. Today’s countries are named faintly behind the places, with no borders drawn, and can be switched off at the top. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed.</p>
+          <p className="bm-hint">Tap a dot to see the place, its modern name and who ruled it. Drag the map to move it. On a computer, hold Ctrl while you scroll to zoom; the + and − buttons also work. Change the time at the top to see the same place under Assyria, Babylon, Persia, Greece or Rome. Today’s countries are named faintly behind the places, with no borders drawn, and can be switched off at the top. The outline is drawn from public-domain map data, and the places are placed by hand. Mount Sinai is dashed because its site is disputed. The map reaches west to Spain and north past the Black Sea, and the farther north it goes the wider the land is stretched.</p>
         )}
       </div>
     </div>
