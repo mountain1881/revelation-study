@@ -58,6 +58,10 @@ export type Place = {
   extra?: boolean
   /** Drawn as a little mountain instead of a dot. */
   mount?: boolean
+  /** The Tower of Babel: drawn as a little stepped tower. */
+  tower?: boolean
+  /** Drawn this many screen pixels off its true spot, when it would sit on top of a neighbour. */
+  nudge?: [number, number]
   /** Pergamum, where Satan's throne is: marked out from the other six. */
   throne?: boolean
   /** Not built yet before this year. */
@@ -321,6 +325,23 @@ export const PLACES: Place[] = [
       a135: ['rome', 'Rome (the province of Syria)'],
       a1900: ['ottoman', 'Ottoman Empire'],
       now: ['modern', 'Turkey (Hatay), on the Syrian border'],
+    },
+  },
+  {
+    id: 'babel', name: 'Tower of Babel', modern: 'near Hillah, Iraq (the ruins of Babylon)', lat: 32.54, lon: 44.42,
+    aliases: ['Tower of Babel'],
+    tower: true, nudge: [-15, -15],
+    note: 'Genesis 11:1\u20139. After the flood, people settled in the plain of Shinar and began to build a city and a tower \u201cwhose top reaches to the sky.\u201d God confused their language and scattered them, \u201cand therefore its name was called Babel.\u201d Babel is the Hebrew name of Babylon. The usual guess for the tower is the great stepped temple tower of Babylon, called Etemenanki, though some point to the one at nearby Borsippa. It is drawn beside Babylon here only so the two do not sit on top of each other. Others hold that the story is not about one particular ziggurat at all.',
+    refs: [ref('Genesis 10:10', 'Gen', 10, 10), ref('Genesis 11:4', 'Gen', 11, 4), ref('Genesis 11:9', 'Gen', 11, 9)],
+    rule: {
+      b700: ['assyria', 'Assyria (the city of Babylon; Sennacherib destroyed it in 689 BC)'],
+      b580: ['babylon', 'Babylon (Nebuchadnezzar rebuilt the great tower here)'],
+      b500: ['persia', 'Persia'],
+      b300: ['greek', 'Greek kingdoms'],
+      a30: ['parthia', 'Parthia (the city was mostly deserted)'],
+      a135: ['parthia', 'Parthia'],
+      a1900: ['ottoman', 'Ottoman Empire'],
+      now: ['modern', 'Iraq'],
     },
   },
   {

@@ -11,6 +11,7 @@ const LABEL: Record<string, [number, number, 'start' | 'end' | 'middle']> = {
   tyre: [-9, 4, 'end'],
   damascus: [9, 4, 'start'],
   babylon: [9, 18, 'start'],
+  babel: [-18, 4, 'end'],
   susa: [9, 4, 'start'],
   ur: [9, 4, 'start'],
   persia: [9, 4, 'start'],
@@ -238,7 +239,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
       <g
         key={p.id}
         className={`bm-place${p.church ? ' bm-church' : ''}${p.throne ? ' bm-throne' : ''}${sel === p.id ? ' on' : ''}${hot ? ' hot' : ''}${early ? ' early' : ''}`}
-        transform={`translate(${x} ${y})`}
+        transform={`translate(${x + (p.nudge?.[0] ?? 0)} ${y + (p.nudge?.[1] ?? 0)})`}
         onClick={() => setSel(sel === p.id ? null : p.id)}
         tabIndex={0}
         role="button"
@@ -247,7 +248,9 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
       >
         <circle r="8" fill="transparent" />
         {(hot || p.throne) && <circle r="13" className="bm-ring" />}
-        {p.mount ? (
+        {p.tower ? (
+          <path d="M-8 6 L8 6 L8 2 L5 2 L5 -2 L3 -2 L3 -6 L-3 -6 L-3 -2 L-5 -2 L-5 2 L-8 2 Z" fill={color} stroke="var(--paper)" strokeWidth="2" strokeLinejoin="round" />
+        ) : p.mount ? (
           <path d="M0 -9 L8 5 L-8 5 Z" fill={color} stroke="var(--paper)" strokeWidth="2" strokeLinejoin="round" />
         ) : p.church ? (
           <rect x="-5" y="-5" width="10" height="10" transform="rotate(45)" className="bm-diamond" />
