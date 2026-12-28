@@ -74,18 +74,17 @@ function build(steps: Step[]): { rows: Row[]; flood: number; abraham: number } {
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-const SHORT: Record<string, string> = { 'Kenan (the second)': 'Greek text only', Noah: 'to the flood' }
+const SHORT: Record<string, string> = { 'Kenan (the second)': 'Greek only', Noah: 'to the flood' }
 const AXIS = 58
 const PAD_L = 24
 const PAD_R = 70
 
 export default function GenesisCount({ go }: { go: (h: string) => void }) {
   const [greek, setGreek] = useState<boolean>(() => store.get('rs-gen-greek', false))
-  const [zoom, setZoom] = useState(1) // 1 = the whole chart fits the width
   const [abr, setAbr] = useState<number>(() => Number(store.get('rs-gen-abr', 2000)) || 2000)
   const [view, setView] = useState({ w: 1200, h: 600 })
   const scroller = useRef<HTMLDivElement>(null)
-  const pick = (g: boolean) => { setGreek(g); store.set('rs-gen-greek', g); setZoom(1) }
+  const pick = (g: boolean) => { setGreek(g); store.set('rs-gen-greek', g) }
   const { rows, flood, abraham } = build(greek ? GREEK : HEBREW)
   const total = abraham
   const back = () => (window.history.length > 1 ? window.history.back() : go('#Gen.1.1'))
@@ -103,25 +102,15 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
     return () => window.removeEventListener('resize', measure)
   }, [])
   const fit = (view.w - PAD_L - PAD_R) / total
-  const ppy = fit * zoom
+  const ppy = fit
   const ROW = Math.min(30, Math.max(19, Math.floor((view.h - AXIS - 8) / rows.length)))
   const x = (year: number) => PAD_L + year * ppy
-  const width = Math.max(view.w, PAD_L + total * ppy + PAD_R)
+  const width = view.w
   const height = AXIS + rows.length * ROW + 8
   const step = [50, 100, 200, 500, 1000].find((n) => n * ppy >= 62) ?? 1000
   const ticks: number[] = []
   for (let b = 0; b <= total; b += step) ticks.push(b)
   const end = (i: number) => (rows[i].name === 'Noah' ? flood : rows[i + 1]?.year ?? rows[i].year)
-
-  // Drag the chart sideways with the mouse when it is zoomed in.
-  const drag = useRef<{ x: number; left: number } | null>(null)
-  const down = (e: React.PointerEvent) => {
-    if (e.pointerType !== 'mouse' || (e.target as HTMLElement).closest('a')) return
-    drag.current = { x: e.clientX, left: scroller.current!.scrollLeft }
-    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
-  }
-  const move = (e: React.PointerEvent) => { if (drag.current) scroller.current!.scrollLeft = drag.current.left - (e.clientX - drag.current.x) }
-  const up = () => { drag.current = null }
 
   return (
     <div className="gc">
@@ -133,10 +122,6 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
           <button aria-pressed={!greek} onClick={() => pick(false)}>Hebrew text</button>
           <button aria-pressed={greek} onClick={() => pick(true)}>Greek Old Testament</button>
         </div>
-        <div className="wc-zoom">
-          <button onClick={() => setZoom(Math.max(1, zoom / 1.4))} aria-label="Zoom out">−</button>
-          <button onClick={() => setZoom(Math.min(8, zoom * 1.4))} aria-label="Zoom in">+</button>
-        </div>
         <label className="gc-abr" title="Only for the second row of dates. The count itself does not use it.">
           Abraham about <input type="number" step={50} min={1000} max={3000} value={abr} onChange={(e) => { const n = Number(e.target.value); if (n) { setAbr(n); store.set('rs-gen-abr', n) } }} /> BC
         </label>
@@ -146,7 +131,7 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
         <span><b>{fmt(abraham - flood)}</b> years from the flood to Abraham{greek ? '' : ' (about 352 if Terah was 130, Acts 7:4)'}</span>
         <span><b>{fmt(total)}</b> years from Adam to Abraham</span>
       </div>
-      <div className="gc-scroll" ref={scroller} style={{ height: view.h }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
+      <div className="gc-scroll" ref={scroller}>
         <div className="gc-chart" style={{ width, height }}>
           <div className="gc-axis" style={{ height: AXIS }}>
             <span className="gc-axisnote" style={{ left: PAD_L }}>years before Abraham</span>
@@ -175,7 +160,7 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
                 title={tip}
                 onClick={(e) => { e.preventDefault(); go(r.verse) }}
               >
-                <em>{isAbraham ? '' : Math.round(end(i) - r.year)}</em>
+                <em>{isAbraham || w < 24 ? '' : Math.round(end(i) - r.year)}</em>
                 <span className="gc-label">{r.name}{SHORT[r.name] ? ' \u00b7 ' + SHORT[r.name] : ''}</span>
               </a>
             )
