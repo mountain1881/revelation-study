@@ -124,6 +124,7 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
         </div>
         <label className="gc-abr" title="Only for the second row of dates. The count itself does not use it.">
           Abraham about <input type="number" step={50} min={1000} max={3000} value={abr} onChange={(e) => { const n = Number(e.target.value); if (n) { setAbr(n); store.set('rs-gen-abr', n) } }} /> BC
+          {abr !== 2000 && <button type="button" className="gc-reset" onClick={() => { setAbr(2000); store.set('rs-gen-abr', 2000) }}>Reset to 2000</button>}
         </label>
       </div>
       <div className="gc-sums">

@@ -897,6 +897,7 @@ button.tl-row:hover { background: var(--accent-soft); }
 .gc-sums { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; padding: .35rem 1rem; font-size: .82rem; color: var(--muted, #555); }
 .gc-sums b { color: var(--ink); font-size: 1rem; }
 .gc-abr { font-size: .8rem; color: var(--muted, #555); margin-left: auto; }
+.gc-reset { margin-left: .5rem; font: inherit; font-size: .78rem; padding: .1rem .45rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--accent); cursor: pointer; }
 .gc-abr input { width: 4.2rem; font: inherit; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
 .gc-scroll { overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #faf6ec; }
 .gc-chart { position: relative; }
