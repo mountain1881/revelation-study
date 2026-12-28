@@ -886,3 +886,28 @@ button.tl-row:hover { background: var(--accent-soft); }
 .bm-times li.on { color: var(--ink); font-weight: 600; }
 @media print { .bm .bm-panel { display: none; } }
 .bm-throne.on .bm-ring { stroke: #c9a227; }
+
+/* Counting back from Abraham */
+.gc { min-height: 100vh; font-family: system-ui, sans-serif; font-size: .9rem; background: var(--paper); color: var(--ink); }
+.gc-body { max-width: 52rem; margin: 0 auto; padding: .75rem 1rem 3rem; }
+.gc-intro { color: var(--muted, #555); line-height: 1.5; }
+.gc-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+.gc-switch button { border: 0; background: transparent; padding: .35rem .7rem; font: inherit; cursor: pointer; color: inherit; }
+.gc-switch button[aria-pressed='true'] { background: var(--accent); color: #fff; }
+.gc-sums { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 1rem; }
+.gc-sums div { flex: 1 1 11rem; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; display: flex; flex-direction: column; }
+.gc-sums b { font-size: 1.35rem; }
+.gc-sums span { font-size: .8rem; color: var(--muted, #555); }
+.gc-list { list-style: none; margin: 0; padding: 0; }
+.gc-list li { display: grid; grid-template-columns: 10.5rem 1fr; gap: .1rem .8rem; padding: .45rem 0; border-bottom: 1px solid var(--line); align-items: center; }
+.gc-list li.flood { background: #e7f0f8; margin: 0 -.5rem; padding-left: .5rem; padding-right: .5rem; }
+.gc-list li.abram { font-weight: 600; }
+.gc-name { color: var(--accent); text-decoration: none; font-weight: 600; }
+.gc-name:hover { text-decoration: underline; }
+.gc-when { color: var(--ink); }
+.gc-track { grid-column: 2; position: relative; height: 6px; background: #e6dfd0; border-radius: 3px; }
+.gc-track i { position: absolute; top: -3px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); }
+.flood .gc-track i { background: #2f66a8; }
+.gc-note { grid-column: 2; font-size: .8rem; color: var(--muted, #555); }
+.gc-notes { margin-top: 1.2rem; line-height: 1.5; }
+@media (max-width: 860px) { .gc-list li { grid-template-columns: 1fr; } .gc-track, .gc-note { grid-column: 1; } }
