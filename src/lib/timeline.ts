@@ -8080,10 +8080,13 @@ const sacr: Chart = {
   intro:
     'How sacrifice runs through the Bible, in the order of the text. The top row marks dated events around it: the Passover, the temples, and the crucifixion. Many of those dates are debated, so they are drawn as estimates. The rows below follow the text from Genesis to Revelation, and the last row shows what records outside the Bible say about sacrifice. Where readers differ on what a passage means, the note says so and does not choose.',
   axis: {
-    start: -1500,
+    start: -2100,
     end: 200,
     ticks: [
-      { year: -1400, label: '1400 BC' },
+      { year: -2000, label: '2000 BC' },
+      { year: -1800, label: '1800' },
+      { year: -1600, label: '1600' },
+      { year: -1400, label: '1400' },
       { year: -1200, label: '1200' },
       { year: -1000, label: '1000' },
       { year: -800, label: '800' },
@@ -8204,9 +8207,9 @@ const sacr: Chart = {
       lane: 'SA1',
       key: true,
       name: 'Abraham and Isaac: “God will provide himself the lamb”',
-      start: 0,
-      undated: true,
-      dates: 'Undated',
+      start: -2000,
+      uncertain: true,
+      dates: 'about 2000 BC (very approximate; the text gives no date)',
       where: 'Genesis 22:1–14',
       note: 'Abraham is told to offer Isaac “as a burnt offering” in the land of Moriah. He says, “God will provide himself the lamb for a burnt offering, my son.” Then he sees “a ram caught in the thicket by his horns” and offers it “instead of his son.” This is the first time in the Bible that an animal is offered in place of a person. Abraham calls the place “Yahweh Will Provide,” and it is said to this day, “On Yahweh’s mountain, it will be provided” (22:14). Abraham said God would provide the lamb, but what is provided is a ram. Many Christians read the true lamb as still to come, the one John the Baptist points to in “Behold, the Lamb of God” (John 1:29), and read the whole story as a picture of the Father giving his Son (Romans 8:32). Second Chronicles 3:1 places the temple on Mount Moriah. Hebrews 11:17–19 reads the story as faith. Readers differ on how it relates to the later offerings.',
       refs: [r('Genesis 22:2', 'Gen', 22, 2), r('Genesis 22:8', 'Gen', 22, 8), r('Genesis 22:13', 'Gen', 22, 13), r('Genesis 22:14', 'Gen', 22, 14), r('John 1:29', 'John', 1, 29), r('Romans 8:32', 'Rom', 8, 32), r('Hebrews 11:17–19', 'Heb', 11, 17), r('2 Chronicles 3:1', '2Chr', 3, 1)],
