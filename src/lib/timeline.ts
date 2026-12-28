@@ -1318,8 +1318,8 @@ const kings: Chart = {
       end: -970,
       dates: 'about 1010–970 BC (40 years)',
       uncertain: true,
-      note: 'He reigned seven years at Hebron and thirty-three at Jerusalem (2 Samuel 5:4–5). God promises that his throne \u201cwill be established forever\u201d (2 Samuel 7:16), which Christians read as pointing to Jesus, the son of David (Luke 1:32–33).',
-      refs: [r('2 Samuel 5:4', '2Sam', 5, 4), r('2 Samuel 7:16', '2Sam', 7, 16), r('1 Kings 2:11', '1Kgs', 2, 11)],
+      note: 'A shepherd boy, the youngest son of Jesse, whom the prophet Samuel anointed (1 Samuel 16:13). He killed Goliath and was hunted by Saul for years. He reigned seven years at Hebron and thirty-three at Jerusalem (2 Samuel 5:4–5), took the city from the Jebusites and brought the ark there (2 Samuel 5–6). God promises that his throne \u201cwill be established forever\u201d (2 Samuel 7:16), which Christians read as pointing to Jesus, the son of David (Luke 1:32–33; Revelation 22:16). His sin with Bathsheba brought Nathan\u2019s rebuke (2 Samuel 11–12), and Absalom\u2019s revolt followed (2 Samuel 15–18). He gathered materials for the temple that Solomon built (1 Chronicles 22), and seventy-three psalms carry his name. The Tel Dan Stele, about 840 BC, is the earliest mention of his dynasty outside the Bible.',
+      refs: [r('1 Samuel 16:13', '1Sam', 16, 13), r('2 Samuel 5:4', '2Sam', 5, 4), r('2 Samuel 7:16', '2Sam', 7, 16), r('1 Kings 2:11', '1Kgs', 2, 11)],
       books: ['2Sam', '1Chr'],
     },
     {
