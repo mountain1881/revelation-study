@@ -166,6 +166,7 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
 
   // On phones the whole page scrolls instead, so moving to another chapter has to scroll it back to the top.
   const lastChapter = useRef(`${a.book}.${a.chapter}`)
+  const landed = useRef('')
   useEffect(() => {
     const key = `${a.book}.${a.chapter}`
     if (key === lastChapter.current) return
@@ -193,7 +194,19 @@ function Reader({ data, hash, go }: { data: BibleData; hash: string; go: (h: str
     const el = document.getElementById(`v-${pos.chapter}-${pos.verse}`)
     if (!el) return
     if (!window.matchMedia('(max-width: 860px)').matches) {
-      el.scrollIntoView({ block: 'nearest' })
+      // Scroll only the reading box (scrollIntoView would also move the whole page and push the side panel's top out of sight).
+      // Arriving at a chapter, the chosen verse goes to the middle; after that it moves only if it has scrolled out of view.
+      const box = readingRef.current
+      const arriving = landed.current !== `${pos.book}.${pos.chapter}`
+      landed.current = `${pos.book}.${pos.chapter}`
+      if (arriving) window.scrollTo({ top: 0 })
+      if (box) {
+        const e = el.getBoundingClientRect()
+        const r = box.getBoundingClientRect()
+        if (arriving || e.top < r.top || e.bottom > r.bottom) {
+          box.scrollTop += e.top - r.top - (box.clientHeight - e.height) / 2
+        }
+      }
     } else if (el.getBoundingClientRect().bottom > window.innerHeight * 0.42) {
       el.scrollIntoView({ block: 'start' })
     }
