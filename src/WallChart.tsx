@@ -68,6 +68,7 @@ const PAGES = {
     zoom: 1,
     allCentred: true,
     single: true,
+    fixed: true,
   },
   laws: {
     title: 'Laws chart',
