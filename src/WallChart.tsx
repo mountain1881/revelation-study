@@ -45,6 +45,7 @@ const PAGES = {
     zoom: 1,
     allCentred: true,
     single: true,
+    fixed: true,
   },
   feasts: {
     title: 'Feasts chart',
@@ -79,7 +80,7 @@ const PAGES = {
     allCentred: true,
     single: true,
   },
-} satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean }>
+} satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean; fixed?: boolean }>
 type Page = keyof typeof PAGES
 // The Israel line on the Timeline page: Israel's own story in dark, and the promised line (Noah, Melchizedek, David, Jesus) in gold.
 // The labels sit above or below the line so close dates do not run into each other.
@@ -243,6 +244,8 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   const cfg = PAGES[page]
   const CHARTS = cfg.charts
   const single = cfg.single
+  // A page that fits the width of a laptop screen: no zoom controls and nothing to scroll sideways there. A phone is too narrow, so it keeps both.
+  const fixed = 'fixed' in cfg && cfg.fixed === true
   const OLD_END = cfg.oldEnd
   const START_YEAR = cfg.start
   // The prophecy page keeps its own view for each list, apart from the history page.
@@ -569,7 +572,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
             for {lists.lists.find((l) => l.id === listId)?.name}
           </span>
         )}
-        <div className="wc-zoom" role="group" aria-label="Zoom">
+        <div className={`wc-zoom${fixed ? ' wide-hide' : ''}`} role="group" aria-label="Zoom">
           <button onClick={() => setZoom(ppy / 1.4)} aria-label="Zoom out">−</button>
           <input
             type="range" min={0.3} max={24} step={0.1} value={ppy}
@@ -608,7 +611,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </div>}
       </header>
 
-      <div className="wc-scroll" ref={scroller} onScroll={onScroll}>
+      <div className={`wc-scroll${fixed ? ' nofit' : ''}`} ref={scroller} onScroll={onScroll}>
         <div className="wc-canvas" style={{ width: width + (single ? 0 : pad) }}>
           <div className="wc-axis">
             {ticks.map((y) => (
