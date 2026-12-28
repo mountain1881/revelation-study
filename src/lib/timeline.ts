@@ -7700,7 +7700,7 @@ const writ: Chart = {
       end: -3200,
       uncertain: true,
       dates: 'about 3400\u20133200 BC',
-      note: 'The earliest known writing, from the city of Uruk in Sumer, the Erech of Genesis 10:10. Uruk is not Ur, the city Abraham\u2019s family came from (Genesis 11:28, 31), but the two lay in the same land of southern Mesopotamia, with Ur a short way to the southeast. It began as accounts of grain, beer, sheep and workers, then grew to carry laws, letters, stories and prayers. It was pressed into clay with a reed, and it stayed in use for over three thousand years.',
+      note: 'The earliest known writing, from the city of Uruk in Sumer, the Erech of Genesis 10:10. Uruk is not Ur, the city Abraham\u2019s family came from (Genesis 11:28, 31), but the two lay in the same land of southern Mesopotamia, with Ur a short way to the southeast. It began as accounts of grain, beer, sheep and workers, then grew to carry laws, letters, stories and prayers. It was pressed into clay with a reed, and it stayed in use for about 3,500 years. The last dated cuneiform tablet that scholars cite is an astronomical text from about AD 75, by which time it was kept alive mostly by scribes and astronomers in the Babylonian temples. The bar here shows only when it appeared, not how long it lasted.',
       refs: [r('Genesis 10:10', 'Gen', 10, 10), r('Genesis 11:31', 'Gen', 11, 31)],
     },
     {
@@ -7712,7 +7712,7 @@ const writ: Chart = {
       end: -3200,
       uncertain: true,
       dates: 'about 3320\u20133200 BC',
-      note: 'The oldest Egyptian writing is on tags, pots and seal impressions from tomb U-j at Abydos, about 3320 BC. Hieroglyphs were used on monuments, and the cursive hieratic on papyrus for daily use. Scholars differ on whether Egyptian writing began on its own or was inspired by Mesopotamia. Since the Abydos finds of the 1990s, many favor an independent origin, but the evidence is not conclusive.',
+      note: 'The oldest Egyptian writing is on tags, pots and seal impressions from tomb U-j at Abydos, about 3320 BC. Hieroglyphs were used on monuments, and the cursive hieratic on papyrus for daily use. Hieroglyphs lasted about 3,700 years, until the last known inscription, at the temple of Philae, in about AD 394. The bar here shows only when they appeared. Scholars differ on whether Egyptian writing began on its own or was inspired by Mesopotamia. Since the Abydos finds of the 1990s, many favor an independent origin, but the evidence is not conclusive.',
       refs: [],
     },
     {
