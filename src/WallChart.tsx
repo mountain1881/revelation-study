@@ -522,7 +522,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   // On a single-chart page the labels follow the zoom: the smallest step that leaves about 70px between them.
   const step = single ? ([10, 20, 50, 100, 200, 500].find((n) => n * ppy >= 70) ?? 500) : ppy < 0.5 ? 200 : ppy < 3 ? 100 : 50
   const ticks: number[] = []
-  for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) if (!fixed || (y - MIN_YEAR) * ppy >= 30) ticks.push(y)
+  for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) if (!single || (y - MIN_YEAR) * ppy >= 30) ticks.push(y)
 
   const groups = useMemo(
     () =>
@@ -611,7 +611,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         </div>}
       </header>
 
-      <div className={`wc-scroll${fixed ? ' nofit' : ''}`} ref={scroller} onScroll={onScroll}>
+      <div className={`wc-scroll${fixed ? ' nofit' : ''}${['sacrifice', 'writing', 'laws', 'feasts'].includes(page) ? ' nopad' : ''}`} ref={scroller} onScroll={onScroll}>
         <div className="wc-canvas" style={{ width: width + (single ? 0 : pad) }}>
           <div className="wc-axis">
             {ticks.map((y) => (
