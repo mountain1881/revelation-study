@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { store } from './lib/store'
 import PageSwitch from './PageSwitch'
 
@@ -74,32 +74,55 @@ function build(steps: Step[]): { rows: Row[]; flood: number; abraham: number } {
 
 const fmt = (n: number) => n.toLocaleString('en-US')
 
-const SHORT: Record<string, string> = { Peleg: 'the earth was divided (10:25)', 'Kenan (the second)': 'Greek text only', Noah: 'to the flood (age 600)' }
-const ROW = 30
+const SHORT: Record<string, string> = { 'Kenan (the second)': 'Greek text only', Noah: 'to the flood' }
+const AXIS = 58
 const PAD_L = 24
-const PAD_R = 220
-const AXIS = 42
+const PAD_R = 70
 
 export default function GenesisCount({ go }: { go: (h: string) => void }) {
   const [greek, setGreek] = useState<boolean>(() => store.get('rs-gen-greek', false))
-  const [ppy, setPpy] = useState<number>(() => Math.min(3, Math.max(0.12, Number(store.get('rs-gen-zoom', 0.45)) || 0.45)))
-  const pick = (g: boolean) => { setGreek(g); store.set('rs-gen-greek', g) }
-  const zoom = (z: number) => { const n = Math.min(3, Math.max(0.12, z)); setPpy(n); store.set('rs-gen-zoom', n) }
+  const [zoom, setZoom] = useState(1) // 1 = the whole chart fits the width
+  const [abr, setAbr] = useState<number>(() => Number(store.get('rs-gen-abr', 2000)) || 2000)
+  const [view, setView] = useState({ w: 1200, h: 600 })
+  const scroller = useRef<HTMLDivElement>(null)
+  const pick = (g: boolean) => { setGreek(g); store.set('rs-gen-greek', g); setZoom(1) }
   const { rows, flood, abraham } = build(greek ? GREEK : HEBREW)
   const total = abraham
   const back = () => (window.history.length > 1 ? window.history.back() : go('#Gen.1.1'))
+
+  // Fit the whole chart in the window: the width sets the years' scale, the height sets how tall each row is.
+  useEffect(() => {
+    const measure = () => {
+      const el = scroller.current
+      if (!el) return
+      const top = el.getBoundingClientRect().top + window.scrollY
+      setView({ w: el.clientWidth, h: Math.max(420, window.innerHeight - top - 10) })
+    }
+    measure()
+    window.addEventListener('resize', measure)
+    return () => window.removeEventListener('resize', measure)
+  }, [])
+  const fit = (view.w - PAD_L - PAD_R) / total
+  const ppy = fit * zoom
+  const ROW = Math.min(30, Math.max(19, Math.floor((view.h - AXIS - 8) / rows.length)))
   const x = (year: number) => PAD_L + year * ppy
-  const width = PAD_L + total * ppy + PAD_R
-  const height = AXIS + rows.length * ROW + 12
-  // Year marks counted back from Abraham, spaced so the labels do not crowd.
-  const step = [50, 100, 200, 500, 1000].find((n) => n * ppy >= 70) ?? 1000
+  const width = Math.max(view.w, PAD_L + total * ppy + PAD_R)
+  const height = AXIS + rows.length * ROW + 8
+  const step = [50, 100, 200, 500, 1000].find((n) => n * ppy >= 62) ?? 1000
   const ticks: number[] = []
   for (let b = 0; b <= total; b += step) ticks.push(b)
-  const end = (i: number) => {
-    const r = rows[i]
-    if (r.name === 'Noah') return flood
-    return rows[i + 1]?.year ?? r.year
+  const end = (i: number) => (rows[i].name === 'Noah' ? flood : rows[i + 1]?.year ?? rows[i].year)
+
+  // Drag the chart sideways with the mouse when it is zoomed in.
+  const drag = useRef<{ x: number; left: number } | null>(null)
+  const down = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse' || (e.target as HTMLElement).closest('a')) return
+    drag.current = { x: e.clientX, left: scroller.current!.scrollLeft }
+    ;(e.currentTarget as HTMLElement).setPointerCapture(e.pointerId)
   }
+  const move = (e: React.PointerEvent) => { if (drag.current) scroller.current!.scrollLeft = drag.current.left - (e.clientX - drag.current.x) }
+  const up = () => { drag.current = null }
+
   return (
     <div className="gc">
       <div className="wc-bar">
@@ -111,31 +134,31 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
           <button aria-pressed={greek} onClick={() => pick(true)}>Greek Old Testament</button>
         </div>
         <div className="wc-zoom">
-          <button onClick={() => zoom(ppy / 1.4)} aria-label="Zoom out">−</button>
-          <button onClick={() => zoom(ppy * 1.4)} aria-label="Zoom in">+</button>
+          <button onClick={() => setZoom(Math.max(1, zoom / 1.4))} aria-label="Zoom out">−</button>
+          <button onClick={() => setZoom(Math.min(8, zoom * 1.4))} aria-label="Zoom in">+</button>
         </div>
+        <label className="gc-abr" title="Only for the second row of dates. The count itself does not use it.">
+          Abraham about <input type="number" step={50} min={1000} max={3000} value={abr} onChange={(e) => { const n = Number(e.target.value); if (n) { setAbr(n); store.set('rs-gen-abr', n) } }} /> BC
+        </label>
       </div>
-      <div className="gc-body">
-        <div className="gc-sums">
-          <div><b>{fmt(flood)}</b><span>years from Adam to the flood</span></div>
-          <div><b>{fmt(abraham - flood)}</b><span>years from the flood to Abraham{greek ? '' : ' (about 352 if Terah was 130, Acts 7:4)'}</span></div>
-          <div><b>{fmt(total)}</b><span>years from Adam to Abraham</span></div>
-        </div>
-        <p className="gc-intro">
-          No dates are fixed. Each bar runs from a man’s birth to the birth of the next man in the line, so its length is his age when that son was born. The
-          years are counted back from Abraham. Click a name to read the verse.
-        </p>
+      <div className="gc-sums">
+        <span><b>{fmt(flood)}</b> years from Adam to the flood</span>
+        <span><b>{fmt(abraham - flood)}</b> years from the flood to Abraham{greek ? '' : ' (about 352 if Terah was 130, Acts 7:4)'}</span>
+        <span><b>{fmt(total)}</b> years from Adam to Abraham</span>
       </div>
-      <div className="gc-scroll">
+      <div className="gc-scroll" ref={scroller} style={{ height: view.h }} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up}>
         <div className="gc-chart" style={{ width, height }}>
           <div className="gc-axis" style={{ height: AXIS }}>
+            <span className="gc-axisnote" style={{ left: PAD_L }}>years before Abraham</span>
             {ticks.map((b) => (
               <span key={b} className="gc-tick" style={{ left: x(total - b) }}>{b === 0 ? 'Abraham' : fmt(b)}</span>
             ))}
-            <span className="gc-axisnote" style={{ left: PAD_L }}>years before Abraham</span>
+            {ticks.map((b) => (
+              <span key={'d' + b} className="gc-tick bc" style={{ left: x(total - b) }}>{fmt(abr + b)} BC</span>
+            ))}
           </div>
           {ticks.map((b) => <i key={'g' + b} className="gc-grid" style={{ left: x(total - b), top: AXIS, height: height - AXIS }} />)}
-          <i className="gc-floodline" style={{ left: x(flood), top: AXIS - 14, height: height - AXIS + 14 }} />
+          <i className="gc-floodline" style={{ left: x(flood), top: AXIS - 4, height: height - AXIS + 4 }} />
           <span className="gc-floodlabel" style={{ left: x(flood) + 5, top: 2 }}>The flood</span>
           {rows.map((r, i) => {
             const isAbraham = r.name === 'Abraham'
@@ -148,18 +171,22 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
                 key={r.name}
                 href={r.verse}
                 className={`gc-bar${isAbraham ? ' abram' : ''}${r.name === 'Noah' || r.name === 'Shem' ? ' noah' : ''}`}
-                style={{ left: x(r.year), top: AXIS + i * ROW + 4, width: isAbraham ? 14 : w }}
+                style={{ left: x(r.year), top: AXIS + i * ROW + (isAbraham ? 6 : 2), width: isAbraham ? 14 : w, height: isAbraham ? 14 : Math.min(22, ROW - 6) }}
                 title={tip}
                 onClick={(e) => { e.preventDefault(); go(r.verse) }}
               >
                 <em>{isAbraham ? '' : Math.round(end(i) - r.year)}</em>
-                <span className="gc-label">{r.name}{SHORT[r.name] ? ' · ' + SHORT[r.name] : ''}</span>
+                <span className="gc-label">{r.name}{SHORT[r.name] ? ' \u00b7 ' + SHORT[r.name] : ''}</span>
               </a>
             )
           })}
         </div>
       </div>
       <div className="gc-body">
+        <p className="gc-intro">
+          No dates are fixed. Each bar runs from a man’s birth to the birth of the next man in the line, so its length is his age when that son was born. The
+          years are counted back from Abraham. The second row of dates assumes the Abraham date in the box at the top, which you can change. Click a name to read the verse.
+        </p>
         <div className="gc-notes">
           <p><b>Which text.</b> The Hebrew text (the one our Bibles follow) and the Greek Old Testament (the Septuagint) give different ages. The Greek is longer, and it has one more man in the line after the flood. Some Greek manuscripts differ among themselves too: one reading has Methuselah 187 at his son’s birth and Nahor 179, which would add about 120 years. The numbers here are the common Greek reading.</p>
           <p><b>The traditional Jewish count.</b> The Jewish calendar numbers years from creation, and it is worked out by this same adding of the Hebrew-text ages. On it Abraham was born in the year 1948 after creation, which is the number above. In late 2026 the year is about 5787.</p>

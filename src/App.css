@@ -894,19 +894,20 @@ button.tl-row:hover { background: var(--accent-soft); }
 .gc-switch { display: inline-flex; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
 .gc-switch button { border: 0; background: transparent; padding: .35rem .7rem; font: inherit; cursor: pointer; color: inherit; }
 .gc-switch button[aria-pressed='true'] { background: var(--accent); color: #fff; }
-.gc-sums { display: flex; flex-wrap: wrap; gap: .6rem; margin: .8rem 0 1rem; }
-.gc-sums div { flex: 1 1 11rem; border: 1px solid var(--line); border-radius: 8px; padding: .5rem .7rem; display: flex; flex-direction: column; }
-.gc-sums b { font-size: 1.35rem; }
-.gc-sums span { font-size: .8rem; color: var(--muted, #555); }
-.gc-scroll { overflow-x: auto; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #faf6ec; }
+.gc-sums { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; padding: .35rem 1rem; font-size: .82rem; color: var(--muted, #555); }
+.gc-sums b { color: var(--ink); font-size: 1rem; }
+.gc-abr { font-size: .8rem; color: var(--muted, #555); margin-left: auto; }
+.gc-abr input { width: 4.2rem; font: inherit; padding: .1rem .25rem; border: 1px solid var(--line); border-radius: 4px; background: var(--paper); color: var(--ink); }
+.gc-scroll { overflow: auto; cursor: grab; user-select: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #faf6ec; }
 .gc-chart { position: relative; }
 .gc-axis { position: absolute; left: 0; right: 0; top: 0; border-bottom: 1px solid var(--line); }
-.gc-tick { position: absolute; top: 20px; transform: translateX(-50%); font-size: .75rem; color: var(--muted, #555); white-space: nowrap; }
+.gc-tick { position: absolute; top: 18px; transform: translateX(-50%); font-size: .75rem; color: var(--muted, #555); white-space: nowrap; }
+.gc-tick.bc { top: 38px; color: #7a5a1a; font-weight: 600; }
 .gc-axisnote { position: absolute; top: 2px; font-size: .72rem; color: var(--muted, #555); font-style: italic; }
 .gc-grid { position: absolute; width: 1px; background: #e6dfd0; }
 .gc-floodline { position: absolute; width: 2px; margin-left: -1px; background: #2f66a8; opacity: .7; }
 .gc-floodlabel { position: absolute; font-size: .72rem; font-weight: 600; color: #2f66a8; white-space: nowrap; }
-.gc-bar { position: absolute; height: 22px; background: var(--accent); border-radius: 4px; color: #fff; text-decoration: none; display: flex; align-items: center; }
+.gc-bar { position: absolute; cursor: pointer; background: var(--accent); border-radius: 4px; color: #fff; text-decoration: none; display: flex; align-items: center; }
 .gc-bar em { font-style: normal; font-size: .7rem; padding-left: 4px; overflow: hidden; }
 .gc-bar.noah { background: #2f66a8; }
 .gc-bar.abram { background: #b8860b; border-radius: 50%; width: 14px; height: 14px; margin-top: 4px; }
