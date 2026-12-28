@@ -38,10 +38,10 @@ const PAGES = {
   sacrifice: {
     title: 'Sacrifice chart',
     charts: SACRIFICE_CHARTS,
-    min: -2100,
+    min: -2300,
     max: 200,
     oldEnd: 200,
-    start: -2000,
+    start: -2250,
     zoom: 1,
     allCentred: true,
     single: true,

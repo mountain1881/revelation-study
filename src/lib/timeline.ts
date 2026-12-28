@@ -8080,10 +8080,11 @@ const sacr: Chart = {
   intro:
     'How sacrifice runs through the Bible, in the order of the text. The top row marks dated events around it: the Passover, the temples, and the crucifixion. Many of those dates are debated, so they are drawn as estimates. The rows below follow the text from Genesis to Revelation, and the last row shows what records outside the Bible say about sacrifice. Where readers differ on what a passage means, the note says so and does not choose.',
   axis: {
-    start: -2100,
+    start: -2300,
     end: 200,
     ticks: [
-      { year: -2000, label: '2000 BC' },
+      { year: -2200, label: '2200 BC' },
+      { year: -2000, label: '2000' },
       { year: -1800, label: '1800' },
       { year: -1600, label: '1600' },
       { year: -1400, label: '1400' },
@@ -8186,7 +8187,7 @@ const sacr: Chart = {
       name: 'Abel’s offering: the firstborn and the fat',
       start: 0,
       undated: true,
-      dates: 'Undated',
+      dates: 'Undated. Before Seth was born, in Adam’s first 130 years: about 1,800 to 1,950 years before Abraham on the Hebrew numbers, off the left edge of this chart',
       where: 'Genesis 4:3–5',
       note: '“Abel also brought some of the firstborn of his flock and of its fat.” “Yahweh respected Abel and his offering, but he didn’t respect Cain and his offering.” The text does not say why. Hebrews 11:4 says Abel offered “by faith.”',
       refs: [r('Genesis 4:3–5', 'Gen', 4, 3), r('Hebrews 11:4', 'Heb', 11, 4)],
@@ -8195,11 +8196,11 @@ const sacr: Chart = {
       id: 'sa-noah',
       lane: 'SA1',
       name: 'Noah’s burnt offerings after the flood',
-      start: 0,
-      undated: true,
-      dates: 'Undated',
+      start: -2290,
+      uncertain: true,
+      dates: 'about 290 years before Abraham on the Hebrew numbers, which is about 2290 BC if Abraham is about 2000 BC',
       where: 'Genesis 8:20–21',
-      note: '“Noah built an altar to Yahweh, and took of every clean animal, and of every clean bird, and offered burnt offerings on the altar. Yahweh smelled the pleasant aroma.” Yahweh then promises never again to strike every living thing.',
+      note: '“Noah built an altar to Yahweh, and took of every clean animal, and of every clean bird, and offered burnt offerings on the altar. Yahweh smelled the pleasant aroma.” Yahweh then promises never again to strike every living thing. The Bible gives no date. This place is only the sum of the ages in Genesis 11, counted back from Abraham: about 292 years on the Hebrew text, or about 1,070 on the Greek Old Testament, which would be far to the left of this chart. Many Christians read those lists as able to skip generations, so treat it as a rough place, not a date. The Counting from Abraham chart shows the sums.',
       refs: [r('Genesis 8:20–21', 'Gen', 8, 20)],
     },
     {
