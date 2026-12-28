@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { store } from './lib/store'
+import PageSwitch from './PageSwitch'
 
 type Step = { name: string; age?: number; verse: string; note?: string }
 
@@ -88,6 +89,7 @@ export default function GenesisCount({ go }: { go: (h: string) => void }) {
       <div className="wc-bar">
         <a className="wc-back" href="#chart" onClick={(e) => { e.preventDefault(); back() }}>← Back</a>
         <h1>Counting back from Abraham</h1>
+        <PageSwitch page="genesis" go={go} />
         <div className="gc-switch" role="group" aria-label="Which text to count from">
           <button aria-pressed={!greek} onClick={() => pick(false)}>Hebrew text</button>
           <button aria-pressed={greek} onClick={() => pick(true)}>Greek Old Testament</button>

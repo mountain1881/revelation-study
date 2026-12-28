@@ -1,3 +1,4 @@
+import PageSwitch from './PageSwitch'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from 'react'
 import { store } from './lib/store'
 import { CHARTS, PROPHECY_CHARTS, WRITING_CHARTS, LAWS_CHARTS, SACRIFICE_CHARTS, FEAST_CHARTS, r, type Chart, type TimelineEntry } from './lib/timeline'
@@ -175,15 +176,6 @@ const EMPIRE_LINE: EmpireMark[] = [
 ]
 const BAND = 40 // height of the Israel line, in pixels
 const EBAND = 34 // height of the empires line under it
-// The pages in the order of the Charts menu, for the switcher in the header.
-const PAGE_LIST: { key: Page; label: string }[] = [
-  { key: 'chart', label: 'Timeline' },
-  { key: 'prophecy', label: 'Prophecy' },
-  { key: 'sacrifice', label: 'Sacrifice' },
-  { key: 'feasts', label: 'Feasts' },
-  { key: 'writing', label: 'Writing' },
-  { key: 'laws', label: 'Laws' },
-]
 const ROW_H = 30
 const GAP = 6
 
@@ -594,10 +586,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
         <button className="wc-print" onClick={() => showNotes(!notesOpen)} aria-expanded={notesOpen}>
           {notesOpen ? 'Hide notes' : 'My notes'}
         </button>
-        <select className="wc-pagesel" value={page} aria-label="Switch to another chart" onChange={(e) => go('#' + e.target.value)}>
-          {PAGE_LIST.map((p) => <option key={p.key} value={p.key}>{p.label}</option>)}
-          <option value="map">Map</option>
-        </select>
+        <PageSwitch page={page} go={go} auto />
         {CHARTS.length > 1 && <div className="wc-chips" role="tablist" aria-label="Jump to a chart">
           {CHARTS.filter((c) => single || !hidden.includes(c.id)).map((c) => (
             <button

@@ -1,3 +1,4 @@
+import PageSwitch from './PageSwitch'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { store } from './lib/store'
 import { LAND, LAKES, RIVERS } from './lib/mapGeo'
@@ -267,6 +268,7 @@ export default function BibleMap({ go, focus }: { go: (h: string) => void; focus
       <div className="wc-bar">
         <a className="wc-back" href="#chart" onClick={(e) => { e.preventDefault(); back() }}>← Back</a>
         <h1>Bible lands</h1>
+        <PageSwitch page="map" go={go} />
         <div className="wc-zoom">
           <button onClick={() => changeZoom(zoom / 1.4)} aria-label="Zoom out">−</button>
           <button onClick={() => changeZoom(zoom * 1.4)} aria-label="Zoom in">+</button>
