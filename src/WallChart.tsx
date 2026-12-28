@@ -57,6 +57,7 @@ const PAGES = {
     zoom: 1,
     allCentred: true,
     single: true,
+    fixed: true,
   },
   writing: {
     title: 'Writing chart',
@@ -80,6 +81,7 @@ const PAGES = {
     zoom: 1,
     allCentred: true,
     single: true,
+    fixed: true,
   },
 } satisfies Record<string, { title: string; charts: Chart[]; min: number; max: number; oldEnd: number; start: number; zoom: number; allCentred: boolean; single: boolean; fixed?: boolean }>
 type Page = keyof typeof PAGES
