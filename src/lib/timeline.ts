@@ -8080,10 +8080,13 @@ const sacr: Chart = {
   intro:
     'How sacrifice runs through the Bible, in the order of the text. The top row marks dated events around it: the Passover, the temples, and the crucifixion. Many of those dates are debated, so they are drawn as estimates. The rows below follow the text from Genesis to Revelation, and the last row shows what records outside the Bible say about sacrifice. Where readers differ on what a passage means, the note says so and does not choose.',
   axis: {
-    start: -2300,
-    end: 200,
+    start: -4000,
+    end: 500,
     ticks: [
-      { year: -2200, label: '2200 BC' },
+      { year: -3500, label: '3500 BC' },
+      { year: -3000, label: '3000' },
+      { year: -2500, label: '2500' },
+      { year: -2200, label: '2200' },
       { year: -2000, label: '2000' },
       { year: -1800, label: '1800' },
       { year: -1600, label: '1600' },
@@ -8185,11 +8188,12 @@ const sacr: Chart = {
       id: 'sa-abel',
       lane: 'SA1',
       name: 'Abel’s offering: the firstborn and the fat',
-      start: 0,
-      undated: true,
-      dates: 'Undated. Before Seth was born, in Adam’s first 130 years: about 1,800 to 1,950 years before Abraham on the Hebrew numbers, off the left edge of this chart',
+      start: -3947,
+      end: -3818,
+      uncertain: true,
+      dates: 'in Adam’s first 130 years: about 1,820 to 1,950 years before Abraham on the Hebrew numbers, which is about 3950 to 3820 BC if Abraham is about 2000 BC',
       where: 'Genesis 4:3–5',
-      note: '“Abel also brought some of the firstborn of his flock and of its fat.” “Yahweh respected Abel and his offering, but he didn’t respect Cain and his offering.” The text does not say why. Hebrews 11:4 says Abel offered “by faith.”',
+      note: '“Abel also brought some of the firstborn of his flock and of its fat.” “Yahweh respected Abel and his offering, but he didn’t respect Cain and his offering.” The text does not say why. Hebrews 11:4 says Abel offered “by faith.” The Bible gives no date. The bar covers the first 130 years of Adam’s life, because Seth was born when Adam was 130, “instead of Abel” (Genesis 4:25), so Abel’s offering and death came before that. The bar is Genesis 5 added up from Abraham on the Hebrew text. The Greek Old Testament’s numbers put Adam about 1,370 years further back. Many Christians read these lists as able to skip generations, and some read these chapters as more than plain history, so treat it as a rough place, not a date. The Counting from Abraham chart shows the sums.',
       refs: [r('Genesis 4:3–5', 'Gen', 4, 3), r('Hebrews 11:4', 'Heb', 11, 4)],
     },
     {

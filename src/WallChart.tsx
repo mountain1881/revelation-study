@@ -38,10 +38,10 @@ const PAGES = {
   sacrifice: {
     title: 'Sacrifice chart',
     charts: SACRIFICE_CHARTS,
-    min: -2300,
-    max: 200,
-    oldEnd: 200,
-    start: -2250,
+    min: -4000,
+    max: 500,
+    oldEnd: 500,
+    start: -3950,
     zoom: 1,
     allCentred: true,
     single: true,
@@ -397,7 +397,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
       const el = scroller.current
       if (!el) return
       const years = MAX_YEAR - MIN_YEAR
-      const z = Math.min(24, Math.max(0.3, Math.floor(((el.clientWidth - 24) / years) * 100) / 100))
+      const z = Math.min(24, Math.max(fixed ? 0.1 : 0.3, Math.floor(((el.clientWidth - 24) / years) * 100) / 100))
       setPpy(z)
       centreChart(active, z)
     }
@@ -522,7 +522,7 @@ export default function WallChart({ go, page = 'chart' }: { go: (h: string) => v
   // On a single-chart page the labels follow the zoom: the smallest step that leaves about 70px between them.
   const step = single ? ([10, 20, 50, 100, 200, 500].find((n) => n * ppy >= 70) ?? 500) : ppy < 0.5 ? 200 : ppy < 3 ? 100 : 50
   const ticks: number[] = []
-  for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) ticks.push(y)
+  for (let y = Math.ceil(MIN_YEAR / step) * step; y <= MAX_YEAR; y += step) if (!fixed || (y - MIN_YEAR) * ppy >= 30) ticks.push(y)
 
   const groups = useMemo(
     () =>

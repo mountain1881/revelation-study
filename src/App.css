@@ -916,4 +916,4 @@ button.tl-row:hover { background: var(--accent-soft); }
 .gc-label { position: absolute; left: 100%; margin-left: 6px; color: var(--ink); font-size: .8rem; white-space: nowrap; }
 .gc-bar.abram .gc-label { left: auto; right: 100%; margin: 0 6px 0 0; font-weight: 600; }
 
-@media (min-width: 861px) { .wc-scroll.nofit { overflow-x: hidden; } .wc-zoom.wide-hide { display: none; } }
+@media (min-width: 861px) { .wc-scroll.nofit { overflow-x: hidden; } .wc-scroll.nofit .wc-canvas { padding-bottom: .5rem; } .wc-zoom.wide-hide { display: none; } }
